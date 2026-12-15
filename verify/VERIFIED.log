@@ -1,0 +1,6 @@
+PASS  exact real algebra, nonagon, distinct dual arcs modulo antipodes
+PASS  nine positive dual curvatures, seven flat reflection laws, two edge sums
+PASS  curved normals, constant action 9, both derivatives, open phase rank
+PASS  both rational forward constructions close identically (all nine chords)
+Exact checks complete. Smooth gluing and continuity arguments are analytic.
+Exit status 0

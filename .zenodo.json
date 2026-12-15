@@ -1,0 +1,27 @@
+{
+  "title": "An open set of periodic orbits in a smooth convex Minkowski billiard",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "version": "1.0.0",
+  "publication_date": "2026-12-16",
+  "creators": [
+    {
+      "name": "Wu, Peiwei",
+      "orcid": "0009-0008-3096-1669",
+      "affiliations": []
+    },
+    {
+      "name": "Peng, Qian",
+      "orcid": "0009-0009-2486-2485",
+      "affiliations": []
+    }
+  ],
+  "description": "We construct a reversible, strongly convex Minkowski norm on the plane and a bounded convex domain with smooth boundary for which the ninth iterate of the billiard map is the identity on a nonempty open set. The norm is smooth off the origin and its unit circle has everywhere positive curvature. The trajectories have least period nine and common Minkowski perimeter nine. They meet two strictly convex arcs and seven straight segments transversely. The construction assigns separate momentum parameters to two chains of a regular nonagon. A cubic support function at the curved contacts eliminates the mixed dependence of the signed action. Corrections on the two chains make the action constant, and its derivatives force the closing chords. The periodic trajectories fill open sets of positive measure both on the collision section and in the unit interior phase space.",
+  "keywords": [
+    "Minkowski billiards",
+    "periodic orbits",
+    "convex geometry",
+    "Ivrii's conjecture"
+  ],
+  "language": "eng"
+}

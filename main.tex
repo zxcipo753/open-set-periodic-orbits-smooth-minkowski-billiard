@@ -1,0 +1,699 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,textwidth=6.14in,textheight=9.05in,centering,footskip=29pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc}
+\usepackage[font=small,labelfont=bf]{caption}
+\usepackage{hyperref}
+\definecolor{ink}{RGB}{27,67,105}
+\definecolor{ochre}{RGB}{163,67,25}
+\hypersetup{colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,
+  pdftitle={An open set of periodic orbits in a smooth convex Minkowski billiard},
+  pdfauthor={Peiwei Wu and Qian Peng}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\A}{\mathcal A}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\id}{\mathrm{id}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\setlength{\parindent}{1.25em}
+\setlength{\emergencystretch}{1em}
+\raggedbottom
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\makeatletter
+\renewcommand{\@maketitle}{%
+  \begin{center}
+  \begin{minipage}{0.80\linewidth}
+    \centering\LARGE\bfseries\@title\par
+  \end{minipage}\par
+  \vskip 1.2em
+  {\large\lineskip .5em\begin{tabular}[t]{c}\@author\end{tabular}\par}
+  \vskip .75em
+  {\normalsize\@date\par}
+  \end{center}\vskip .65em}
+\makeatother
+
+\title{An open set of periodic orbits in a smooth convex Minkowski billiard}
+\author{Peiwei Wu \and Qian Peng\thanks{Corresponding author. \href{mailto:qianpeng@student.unimelb.edu.au}{qianpeng@student.unimelb.edu.au}.}}
+\date{December 16, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We construct a reversible, strongly convex, smooth norm on the plane and a
+bounded convex table with smooth boundary for which the ninth iterate of
+the billiard map is the identity on a nonempty open set. Every orbit in
+this set is transverse, has least period nine and has Minkowski perimeter
+nine. The orbits meet two strictly convex arcs and seven straight segments.
+We prescribe the momenta of two chains of edges independently. A cubic
+support function at the two curved contacts makes the signed action
+separable. After we cancel the two remaining terms, stationarity
+closes both chains.
+\end{abstract}
+
+\section{Introduction}
+
+In Ivrii's two-term Weyl law for the Laplace--Beltrami operator on a
+manifold with boundary \cite{Ivrii}, a key hypothesis is that the periodic
+billiard trajectories have measure zero. In a Euclidean billiard, reflection at a
+fixed tangent line is an orthogonal involution \cite{Tab}. How much of
+the measure-zero assertion depends on this specific law? We keep the
+flights straight, measure every chord by the same norm, and use the
+variational reflection law of Gutkin and Tabachnikov \cite{GT}.
+Even with reversibility and positive curvature of the norm ball, the
+periodic set can have interior.
+
+\begin{theorem}\label{thm:main}
+There exist a reversible, strongly convex Minkowski norm \(F\)
+on \(\R^2\), \(C^\infty\) off the origin, and a bounded convex domain
+\(\Omega\subset\R^2\) with globally \(C^\infty\) boundary having the
+following properties.
+The unit ball \(K=\{F\leq 1\}\) satisfies \(K=-K\), its boundary is
+\(C^\infty\) with strictly positive curvature everywhere, and
+\(\dd^2(F^2/2)\) is positive definite off the origin.
+
+There is a two-parameter family filling a nonempty open set of the
+outgoing collision space. Its trajectories are transverse and have least period \(9\) and Minkowski perimeter \(9\).
+Each of these trajectories visits nine disjoint boundary arcs in order,
+two of positive curvature and seven locally straight. The periodic sets
+in the collision space and in the unit interior phase space both contain
+open sets of positive measure.
+\end{theorem}
+
+Thus the analogue of Ivrii's measure-zero assertion for smooth Minkowski
+billiards fails already in the plane. The construction leaves open the
+question for strictly convex tables.
+
+\paragraph{Reflection in momentum space.}
+Write \(L=K^\circ\) for the dual unit ball. We use the Euclidean pairing
+to represent covectors by vectors. For \(v\ne0\) the unique maximizer in
+\(F(v)=\max_{p\in L}p\cdot v\) is the differential of this support
+function. Thus
+\begin{equation}\label{eq:duality}
+ p=\dd F(v)\quad\Longleftrightarrow\quad
+ v\text{ is an outward normal to }\partial L\text{ at }p.
+\end{equation}
+Differentiating the two adjacent lengths at a contact with tangent \(T\)
+gives
+\begin{equation}\label{eq:reflection}
+ (p_{\rm in}-p_{\rm out})\cdot T=0.
+\end{equation}
+The velocities must cross the tangent in opposite senses. At transverse
+incidence the line of fixed tangential momentum cuts \(\partial L\)
+in two points. Strict convexity gives uniqueness of the other point,
+and the two outward normals have opposite components perpendicular to
+\(T\). This is the Minkowski reflection law.
+
+For comparison, a projective billiard prescribes a transverse line at
+each impact point and reflects directions by the linear involution fixing
+the tangent and negating the transverse line. Fierobe's polygonal
+examples admit open families of periodic trajectories
+\cite[Proposition~3.7]{Fthesis}, \cite{Fierobe}.
+For strictly convex \(C^1\) tables and strictly convex \(C^1\) dual balls,
+Glutsyuk and Matveev \cite[Theorem~1]{GM} proved that global agreement
+with a projective billiard forces the dual ball to be an ellipsoid.
+Our task is to realize all the reflections by chords of a single dual oval.
+
+\paragraph{The closing problem.}
+A regular nonagon supplies nine directions, distinct even up to sign.
+We can therefore vary the dual curve near the nine corresponding momenta
+independently and impose antipodal symmetry afterwards. Split the nonagon
+at two vertices into chains of five and four edges. Let the momenta on
+one chain depend on \(t\), those on the other on \(s\).
+At the two common endpoints the jumps of momentum determine the contact
+normals. The difficulty is to make both chains reach the prescribed
+endpoints for \emph{every} nearby pair \((t,s)\).
+
+We impose the reflection equations first. Seven contacts remain free
+on straight lines and drop out of the signed action. We arrange for
+its mixed derivative to vanish and cancel the two one-variable terms
+separately. After forward intersection locates the seven contacts,
+each derivative of the action reduces to the missing direction
+equation for one chain.
+
+\section{The reference nonagon and dual momentum arcs}
+
+Let \(J\) be counterclockwise rotation through \(\pi/2\), and take
+indices modulo \(9\). Set
+\[
+ \alpha=\frac{\pi}{9},\quad b=\sin\alpha,\quad c=\cos\alpha,\quad
+ r=\frac bc,\quad R=\frac1{2b},\quad h=\frac{2b^2}{c},\quad
+ k=2hc=4b^2.
+\]
+The positively oriented reference nonagon has vertices \(q_j\) and
+unit edge vectors \(v_j\) given by
+\[
+ e_j=(\cos 2j\alpha,\sin 2j\alpha),\quad w_j=Je_j,\quad
+ q_j=-Rw_j,\quad v_j=ce_j+bw_j.
+\]
+Indeed \(q_{j+1}-q_j=v_j\) and \(v_{j-1}=ce_j-bw_j\).
+At \(q_j\) the table will be tangent to \(e_j\) with inward normal
+\(w_j\). The edge leaving this point has index \(j\).
+The directions \(v_j\) have angles \((2j+1)\alpha\), so no two are
+antipodal (Figure~\ref{fig:chains}).
+
+\begin{figure}[!ht]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,>=Stealth,font=\small,line cap=round]
+  \foreach \j in {0,...,8}{
+    \coordinate (q\j) at ({40*\j-90}:1.73);
+    \node at ({40*\j-90}:2.08) {$q_{\j}$};
+  }
+  \foreach \j/\l/\col in {0/1/ink,1/2/ink,2/3/ink,3/4/ink,4/5/ink,
+                           5/6/ochre,6/7/ochre,7/8/ochre,8/0/ochre}{
+    \draw[\col,line width=.94pt] (q\j)--(q\l);
+    \draw[\col,line width=.94pt,-{Stealth[length=4.6pt]}]
+           (q\j)--($(q\j)!.60!(q\l)$);
+  }
+  \foreach \j in {1,2,3,4,6,7,8}{
+    \draw[black!80,line width=1.05pt]
+      ($(q\j)+({40*\j}:.30)$)--($(q\j)+({40*\j+180}:.30)$);
+    \fill (q\j) circle (1.25pt);
+  }
+  \foreach \j in {0,5}{
+    \begin{scope}[shift={(q\j)},rotate={40*\j}]
+    \draw[line width=1.25pt] (-.42,.045) .. controls (-.14,-.015)
+       and (.14,-.015) .. (.42,.045);
+    \fill (0,0) circle (1.65pt);
+    \end{scope}
+  }
+  \node[ink] at (.76,.25) {$t$};
+  \node[ochre] at (-.76,-.25) {$s$};
+  \begin{scope}[xshift=6.05cm]
+    \draw[black!28,thin] (0,0) circle (1.73);
+    \foreach \j in {0,...,8}{
+      \pgfmathsetmacro{\ang}{40*\j+20}
+      \draw[black!48,line width=1.6pt] ({\ang+174}:1.73)
+         arc[start angle={\ang+174},delta angle=12,radius=1.73];
+      \ifnum\j<5\def\col{ink}\else\def\col{ochre}\fi
+      \draw[\col,line width=1.6pt] ({\ang-6}:1.73)
+         arc[start angle={\ang-6},delta angle=12,radius=1.73];
+      \fill[\col] (\ang:1.73) circle (1.6pt);
+      \node at (\ang:2.08) {$v_{\j}$};
+    }
+    \node at (0,0) {$S^1$};
+  \end{scope}
+\end{tikzpicture}
+\caption{The two chains meet at \(q_0\) and \(q_5\) (left, contact
+arcs schematic). On the circle of normal directions (right), the nine
+angular intervals alternate with their antipodal copies in gray.}
+\label{fig:chains}
+\end{figure}
+
+\paragraph{Two blocks of momenta.}
+Take \(t\) near \(0\), \(s\) near \(1\), and write \(z=s-1\).
+The center of the family is \((t,z)=(0,0)\). Put
+\[
+ \ell=k(1-r^2/2),\qquad m=\frac{k}{2}(3-r^2),\qquad
+ a=\frac{k}{2}(5-r^2),\qquad
+ (k_j)_{j=0}^8=(k,\ell,k,\ell,k,\,k,m,m,k).
+\]
+All these constants are positive since \(r^2<1/3\).
+In either block \(\sum k_j=2a\).
+For a block with first edge \(i\) and last edge \(d\), use the data
+\[
+\begin{array}{c c c c l}
+ i&d&u&\epsilon&C_i(u)\\ \hline
+ 0&4&t&-1& at^4/3\\
+ 5&8&z&+1& -a(4z^3+z^4)/3.
+\end{array}
+\]
+The tangential quadratic coefficients are determined recursively by
+\[
+ \tau_i=kr,\qquad
+ \tau_j=\frac{k_{j-1}-k_j}{r}-\tau_{j-1}\quad(i<j\leq d).
+\]
+Our dual arcs are the polynomial curves
+\begin{equation}\label{eq:arcs}
+ p_j=v_j+2r\epsilon(-1)^{j-i}u\,Jv_j
+       +\frac{u^2}{2}(-k_jv_j+\tau_jJv_j)+E_j,\qquad i\le j\le d,
+\end{equation}
+where the only nonzero corrections in each block are
+\begin{equation}\label{eq:corrections}
+ E_{i+1}=\frac{C_i(u)}{2b}w_{i+1},\qquad
+ E_{i+2}=-\frac{C_i(u)}{2b}w_{i+3}.
+\end{equation}
+A prime on \(p_j\) denotes differentiation in its block parameter.
+Since \(C_i\) vanishes to order at least three,
+\begin{equation}\label{eq:jets}
+ p_j(0)=v_j,\qquad p_j'(0)=2r\epsilon(-1)^{j-i}Jv_j,\qquad
+ p_j''(0)\cdot v_j=-k_j<0.
+\end{equation}
+Thus each arc has nonzero curvature and admits the choice of outer
+normal \(v_j\) at its center. Already at \(j=0\) one sees the freedom
+used here. A Euclidean unit momentum would satisfy
+\(-p_0''(0)\cdot v_0=|p_0'(0)|^2=4r^2\), whereas \(k=4b^2<4r^2\).
+
+\begin{lemma}\label{lem:identities}
+The seven straight contacts satisfy
+\begin{equation}\label{eq:flat}
+ (p_{j-1}-p_j)\cdot e_j=0\qquad(j\ne 0,5).
+\end{equation}
+With \(P_j(U)=[c+hU(1-U)]e_j+b(1-2U)w_j\), the four end momenta are
+\begin{equation}\label{eq:parabolas}
+ p_0=P_0(t),\quad p_4=P_5(1+t),\quad
+ p_5=P_5(1-s),\quad p_8=P_0(s).
+\end{equation}
+The two sums on the reference polygon are
+\begin{equation}\label{eq:sums}
+ \begin{aligned}
+ S_0(t)&=\sum_{j=0}^4 p_j\cdot v_j=5-at^2+at^4/3,\\
+ S_5(z)&=\sum_{j=5}^8 p_j\cdot v_j=4-az^2-a(4z^3+z^4)/3.
+ \end{aligned}
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+At a straight contact the constant tangential components are both \(c\).
+The alternating signs compensate for \(Jv_{j-1}\cdot e_j=b\) and
+\(Jv_j\cdot e_j=-b\). Equality of the quadratic coefficients is
+\(b(\tau_{j-1}+\tau_j)=c(k_{j-1}-k_j)\).
+The corrections affect only the jumps at \(i+1,i+2,i+3\).
+At the two outer indices they are normal to the respective lines,
+and at the middle index we use
+\(w_{i+1}+w_{i+3}=2\cos(2\alpha)w_{i+2}\).
+This proves \eqref{eq:flat} regardless of the choice of \(C_i\).
+
+In the first block the successive \(\tau_j\) are
+\(kr(1,-1/2,0,1/2,-1)\). In the second, \(\tau_7=-\tau_6\) and
+\(\tau_8=-kr\). Hence the second derivatives at the two ends of
+each block are
+\[
+ -k v_i+krJv_i=-2h e_i,\qquad
+ -k v_d-krJv_d=-2h e_{d+1}.
+\]
+Using \(2rb=h\) and \(2rc=2b\) in the linear terms gives
+\eqref{eq:parabolas}. Finally \(w_{i+1}\cdot v_{i+1}=b\) and
+\(w_{i+3}\cdot v_{i+2}=-b\), so each correction contributes \(C_i/2\)
+to the sum. The uncorrected quadratic contribution is \(-au^2\)
+in either block, proving \eqref{eq:sums}.
+\end{proof}
+
+\section{Curved contacts and constant signed action}
+
+Put \(x=s+t\) and \(y=s-t\). Both are near \(1\).
+For \(j=0,5\) let \(\sigma_0=-1\), \(\sigma_5=1\) and define
+\[
+ D_j(U)=\sigma_j h(U-1)e_j-2b w_j .
+\]
+Subtracting two values of \(P_j\) factors out the difference of their
+arguments, leaving a vector depending only on their sum. In particular,
+\eqref{eq:parabolas} gives
+\begin{equation}\label{eq:jumps}
+ p_8-p_0=yD_0(x),\qquad p_4-p_5=xD_5(y).
+\end{equation}
+Thus a single variable determines the normal direction at each curved
+contact even though both momenta enter the jump.
+
+\paragraph{Choosing the support values.}
+For the seven straight contacts let \(X_j\) be arbitrary points on
+\(q_j+\R e_j\). At the other two contacts we seek points \(X_0(x)\)
+and \(X_5(y)\) with normals \(D_0(x)\) and \(D_5(y)\), respectively.
+Use \(X_9=X_0\) and form the signed action
+\begin{equation}\label{eq:action}
+ \A=\sum_{j=0}^8 (p_{j-1}-p_j)\cdot X_j
+   =\sum_{j=0}^8 p_j\cdot(X_{j+1}-X_j).
+\end{equation}
+The first expression is independent of the seven free choices by
+\eqref{eq:flat}. The second becomes the perimeter once each edge is
+an outward normal to its momentum arc.
+
+Give the two curved arcs the same support value
+\(D_j(U)\cdot X_j(U)=f(U)\), with \(f(1)=1\) and \(f'(1)=0\).
+Since \(D_j(U)\cdot q_j=1\), evaluating first at the reference vertices
+and then moving the two contacts gives
+\begin{equation}\label{eq:split}
+ \A=S_0(t)+S_5(z)+y\bigl(f(x)-1\bigr)+x\bigl(f(y)-1\bigr).
+\end{equation}
+Only the last two terms can couple the parameters. In fact
+\[
+ \partial_s\partial_t \A
+ =(\partial_x^2-\partial_y^2)\bigl(yf(x)+xf(y)\bigr)
+ =y f''(x)-x f''(y).
+\]
+Since \(x,y\) vary independently near \(1\), this vanishes precisely
+when \(f''(U)/U\) is constant. With the constant \(a\) of
+\eqref{eq:sums} the normalized solution is
+\begin{equation}\label{eq:cubic}
+ f(U)=1+\frac a6(U^3-3U+2).
+\end{equation}
+Indeed, the change in \eqref{eq:split} is now
+\begin{align*}
+ y\bigl(f(x)-1\bigr)+x\bigl(f(y)-1\bigr)
+ &=\frac a3\bigl(s^4-t^4-3s^2+3t^2+2s\bigr)\\
+ &=a(t^2+z^2)-\frac a3t^4+\frac a3(4z^3+z^4).
+\end{align*}
+The quadratic terms explain the choice of \(a\), and the remaining
+terms are exactly \(-C_0(t)-C_5(z)\). By \eqref{eq:sums},
+\begin{equation}\label{eq:nine}
+ \A(t,s)\equiv 9.
+\end{equation}
+
+\paragraph{Realizing the two supports.}
+The equations \(D_j\cdot X_j=f\) and \(D_j'\cdot X_j=f'\)
+have the unique solution
+\begin{equation}\label{eq:curves}
+ X_j(U)=\frac{\sigma_j f'(U)}{h}\,e_j
+       +\frac{(U-1)f'(U)-f(U)}{2b}\,w_j .
+\end{equation}
+Differentiation gives \(D_j\cdot X_j'=0\) and
+\(D_j\cdot X_j''=-D_j'\cdot X_j'=-aU\).
+At \(U=1\) the point is \(q_j\) and the tangent vector is
+\(\sigma_j(a/h)e_j\). Hence each arc is a smooth graph
+\(q_j+\xi e_j+g_j(\xi)w_j\). Since \(\xi'(1)=\sigma_j a/h\)
+and \(w_j\cdot X_j''(1)=a/(2b)\),
+\begin{equation}\label{eq:tablecurvature}
+ g_j(0)=g_j'(0)=0,\qquad
+ g_j''(0)=\frac{h^2}{2ba}
+ =\frac{b}{c^2(5-r^2)}<2b=\frac1R .
+\end{equation}
+Here \(c^2>3/4\) and \(r^2<1/3\). Both graphs are strictly convex
+near zero and the \(D_j\) point outwards. For the other seven graphs
+set \(g_j=0\). The strict upper bound in \eqref{eq:tablecurvature}
+will allow a circular completion of the table.
+
+\section{Forward chain closure and transversality}
+
+The action identity holds before the seven free contacts are located.
+This permits us to differentiate it while choosing those contacts
+along the chains.
+
+\begin{lemma}\label{lem:close}
+For all \((t,s)\) near \((0,1)\) there are smooth choices of the seven
+straight contacts, equal to \(q_j\) at the center, such that each
+\(X_{j+1}-X_j\) points along the outward normal at \(p_j\).
+All nine contacts are transverse.
+\end{lemma}
+
+\begin{proof}
+Write \(\Delta_j=X_{j+1}-X_j\). For any smooth choices on the
+seven lines, differentiation of \eqref{eq:action} gives
+\[
+ \dd\A=\sum_{j=0}^8 \dd p_j\cdot\Delta_j
+       +\sum_{j=0}^8(p_{j-1}-p_j)\cdot\dd X_j .
+\]
+Every term of the second sum vanishes by \eqref{eq:flat},
+\eqref{eq:jumps} and \(D_j\cdot X_j'=0\) at the curved contacts.
+Taking the two coefficients of \(\dd t,\dd s\) in \eqref{eq:nine}
+therefore gives
+\begin{equation}\label{eq:stationary}
+ \sum_{j=0}^4 p_j'\cdot\Delta_j=0,\qquad
+ \sum_{j=5}^8 p_j'\cdot\Delta_j=0.
+\end{equation}
+
+Start at \(X_0(x)\). For \(j=0,1,2,3\) follow the line through
+\(X_j\) perpendicular to \(p_j'\) to its intersection with the next
+contact line. Explicitly,
+\begin{equation}\label{eq:forward}
+ X_{j+1}=q_{j+1}+
+ \frac{p_j'\cdot(X_j-q_{j+1})}{p_j'\cdot e_{j+1}}\,e_{j+1}.
+\end{equation}
+At the center the denominator has absolute value \(2rb>0\)
+by \eqref{eq:jets}, and \(p_j'(0)\cdot v_j=0\). Thus the
+construction reaches \(q_{j+1}\) at each step and is smooth nearby.
+The first four terms in the first sum of
+\eqref{eq:stationary} now vanish. Consequently
+\(p_4'\cdot(X_5(y)-X_4)=0\), with \(X_5(y)\) already prescribed.
+
+Starting at \(X_5(y)\), use \eqref{eq:forward} for \(j=5,6,7\).
+The same denominator test applies. Now the second sum in
+\eqref{eq:stationary} gives \(p_8'\cdot(X_0(x)-X_8)=0\).
+All nine displacements are therefore normal to their dual arcs.
+
+At the center \(\Delta_j=v_j\), the chosen unit outer normal.
+By continuity the displacements stay nonzero and point outwards
+on a common neighborhood. At contact \(j\) their incoming and
+outgoing components along the inward table normal are initially
+\(v_{j-1}\cdot w_j=-b\) and \(v_j\cdot w_j=b\).
+These strict signs persist as the points and normals vary.
+\end{proof}
+
+\section{Smooth completion of the dual oval and the table}
+
+The closing identities use whole arcs. We therefore need extensions
+that agree with each local prescription on a neighborhood of its center.
+Matching finitely many derivatives there would give no control of the
+return map on an open set.
+
+\subsection{The dual oval}
+
+Let \(n(\theta)=(\cos\theta,\sin\theta)\). On the \(j\)-th momentum
+arc choose the unit normal \(n(\theta(u))\) equal to \(v_j\) at \(u=0\).
+Differentiating \(p_j'\cdot n=0\) at zero gives
+\[
+ \theta'(0)\,p_j'(0)\cdot Jv_j=k_j.
+\]
+In particular the normal angle is a smooth coordinate on a smaller arc.
+Write \(\theta_j=\theta(0)\) and
+\(H_j(\theta)=p_j(u(\theta))\cdot n(\theta)\).
+Primes on support functions denote angular derivatives. Then
+\[
+ p_j=H_j n+H_j'Jn,\qquad
+ \frac{\dd p_j}{\dd\theta}=(H_j+H_j'')Jn.
+\]
+At \(\theta_j\) the first two support data are \(H_j=1\), \(H_j'=0\),
+and the radius of curvature is
+\begin{equation}\label{eq:radius}
+ (H_j+H_j'')(\theta_j)
+   =\frac{p_j'(0)\cdot Jv_j}{\theta'(0)}
+   =\frac{4r^2}{k_j}>0 .
+\end{equation}
+
+Choose \(\eta>0\) so that the intervals of radius \(\eta\) about
+the nine angles and their antipodes are pairwise disjoint. Shrink
+\(\eta\) so that on each closed interval the local support is defined,
+\(H_j>0\) and \(H_j+H_j''\geq\lambda>0\), using the translated
+support at each antipode. In the local angular coordinate
+\(u=\theta-\theta_j\), put \(G(u)=H_j(\theta_j+u)-1\). Then
+\(|G(u)|\leq C u^2\) and \(|G'(u)|\leq C|u|\) with one constant
+for all intervals.
+
+\paragraph{A logarithmic cutoff.}
+An ordinary rescaling of a fixed cutoff to width \(\eta\) can give an
+error of order one in the second derivative. Instead, fix a smooth
+\(\chi\colon\R\to[0,1]\) equal to \(1\) on \((-\infty,0]\) and
+\(0\) on \([1,\infty)\). For \(M\geq1\) set
+\[
+ \psi(u)=\chi\!\left(1+\frac{\log(|u|/\eta)}{M}\right)
+ \quad(u\ne0),\qquad \psi(0)=1 .
+\]
+This is identically one on \(|u|\leq\eta e^{-M}\) and zero on
+\(|u|\geq\eta\). On the transition interval, with \(\chi\) evaluated
+at the displayed argument, we have
+\[
+ u\psi'=\frac{\chi'}M,\qquad
+ u^2\psi''=\frac{\chi''}{M^2}-\frac{\chi'}M .
+\]
+Set \(H=1+\psi G\) in each interval, using the same rule at antipodes,
+and \(H=1\) elsewhere. This gives a positive, \(\pi\)-periodic smooth
+function. Moreover
+\[
+ H+H''=(1-\psi)+\psi(H_j+H_j'')+2\psi'G'+\psi''G .
+\]
+The first two terms sum to at least \(\min(1,\lambda)\), while
+the last two are uniformly \(O(M^{-1})\). Fixing \(M\) sufficiently
+large gives \(H+H''>0\) everywhere and preserves all nine support
+functions on smaller open intervals.
+
+\paragraph{The norm.}
+Set \(\gamma(\theta)=Hn+H'Jn\). For every fixed \(\phi\),
+\[
+ \frac{\dd}{\dd\theta}\bigl(\gamma(\theta)\cdot n(\phi)\bigr)
+     =(H+H'')\sin(\phi-\theta).
+\]
+Thus the maximum occurs uniquely at \(\theta=\phi\) modulo \(2\pi\)
+and equals \(H(\phi)\). The convex hull \(L\) of the curve has exactly
+these support points, so \(\partial L=\gamma(S^1)\).
+Since \(\min H>0\), the origin is interior to \(L\), and
+\(L=-L\) by antipodal symmetry. The derivative
+\(\gamma'=(H+H'')Jn\) gives strictly positive curvature.
+
+The support function \(F(v)=|v|H(\arg v)\) for \(v\ne0\), with
+\(F(0)=0\), is a reversible norm with unit ball \(K=L^\circ\).
+For \(v=|v|n(\theta)\) and \(w\in\R^2\), differentiation gives
+\[
+ \dd F(v)=\gamma(\theta),\qquad
+ \dd^2F(v)[w,w]=\frac{H+H''}{|v|}(w\cdot Jn)^2.
+\]
+The latter form has radial kernel, and \(\dd F(v)\cdot v=F(v)>0\).
+It follows that
+\(\dd^2(F^2/2)=\dd F\otimes\dd F+F\dd^2 F\) is positive definite.
+In particular \(F=1\) is a smooth regular level curve whose curvature,
+given on a unit tangent \(T\) by \(\dd^2F[T,T]/|\nabla F|\),
+is everywhere positive. Restrict the parameters so that all \(p_j\)
+lie in the preserved portions of \(\partial L\).
+
+\subsection{The convex table}
+
+In the chart \(q_j+\xi e_j+\zeta w_j\), the near side of the circle
+centered at the origin with radius \(R+\delta\) is
+\[
+ \zeta=G_\delta(\xi)=R-\sqrt{(R+\delta)^2-\xi^2}.
+\]
+For \(\delta=0\) this graph and \(g_j\) have the same value and slope
+at zero, but \(G_0''(0)=1/R>g_j''(0)\) at every contact by
+\eqref{eq:tablecurvature} and flatness elsewhere.
+Choose disjoint small charts and a common width \(d>0\) so that
+\(G_0>g_j\) for \(0<|\xi|\leq d\), and all \(g_j\) are convex.
+For small \(\delta>0\) the gap stays positive on
+\(d/2\leq|\xi|\leq d\), whereas \(G_\delta(0)=-\delta<g_j(0)\).
+
+Let \(\rho_\varepsilon\) be the convolution of \(|\cdot|\) with
+a smooth even nonnegative probability density supported in
+\((-\varepsilon,\varepsilon)\). Then \(\rho_\varepsilon\) is convex,
+\(|\rho_\varepsilon'|\leq1\), and \(\rho_\varepsilon(u)=|u|\) for
+\(|u|\geq\varepsilon\). The smooth maximum
+\[
+ M_\varepsilon(u,v)=\tfrac12
+      \bigl(u+v+\rho_\varepsilon(u-v)\bigr)
+\]
+is jointly convex and nondecreasing in each variable. Replace the
+circular graph by \(M_\varepsilon(G_\delta,g_j)\) on \([-d,d]\).
+Choose \(\varepsilon\) smaller than \(\delta\) and than the minimum
+gap on the collars. Each new graph is convex, agrees with \(g_j\)
+near zero and joins the circle identically on both collars.
+The smoothing moves the ordinary maximum by at most
+\(\varepsilon/2\). Thus for sufficiently small choices the replacements
+stay in their disjoint charts and give a smooth simple closed curve.
+
+Oriented with \(w_j\) inward at the contacts, the tangent angle is
+nondecreasing. Each replacement preserves the total turn between its
+endpoints, since both graphs have angles in the same interval of
+length \(\pi\) and agree at the ends. The total turn is therefore
+\(2\pi\). Starting at any point with tangent angle \(\beta\),
+the derivative of the projection onto its inward normal with respect
+to arclength is \(\sin(\theta-\beta)\), where \(\theta\) is the current
+tangent angle. This projection first increases and then decreases to
+its starting value, allowing constant intervals. Hence every tangent
+supports the curve. It bounds a bounded convex domain \(\Omega\)
+with the required \(C^\infty\) boundary.
+
+\subsection{First collisions}
+
+Shrink the parameter neighborhood once more so that every \(X_j\)
+belongs to its retained graph. Convexity puts each closed chord in
+\(\overline\Omega\). If an interior point of that chord were on
+\(\partial\Omega\), a support functional there would attain its maximum
+at a strict convex combination of the endpoints. It would attain the
+same maximum at both endpoints, contradicting transversality in
+Lemma~\ref{lem:close}. Hence \(X_{j+1}\) is the first collision after
+\(X_j\).
+
+For \(\Delta_j=X_{j+1}-X_j\), equation~\eqref{eq:duality} and
+Lemma~\ref{lem:close} give \(p_j=\dd F(\Delta_j)\) for all \(j\). The tangential identities and
+opposite normal signs give the reflection law also at the closing
+contact \(X_0\). The signed action is now the physical perimeter,
+\[
+ \sum_{j=0}^8 F(\Delta_j)
+   =\sum_{j=0}^8 p_j\cdot\Delta_j=\A=9 .
+\]
+
+\section{Openness in phase space and verification}
+
+\begin{proof}[Conclusion of the proof of Theorem~\ref{thm:main}]
+Use the coordinate \(\xi\) on the first contact graph
+\(Q(\xi)=q_0+\xi e_0+g_0(\xi)w_0\).
+An outgoing unit state is determined locally by \(\xi\) and
+\(\mu=p\cdot Q'(\xi)\), the tangential component of its momentum.
+Indeed this projection on \(\partial L\) has nonzero derivative at a
+transverse ray. Use \((x,t)\) as independent parameters. By
+\eqref{eq:curves}, the family has
+\[
+ \xi=-f'(x)/h,\qquad \mu=p_0(t)\cdot Q'(\xi).
+\]
+At \((x,t)=(1,0)\) its Jacobian is
+\[
+ \det\frac{\partial(\xi,\mu)}{\partial(x,t)}
+ =-\frac ah\,p_0'(0)\cdot e_0=-a\ne0 .
+\]
+The inverse function theorem gives a nonempty open set on which
+the collision map \(B\) satisfies \(B^9=\id\). The nine disjoint
+contact neighborhoods exclude every earlier return.
+
+For completeness, write \(V\) for the outgoing \(F\)-unit velocity
+of this state. The free flight
+\[
+ (\xi,\mu,\tau)\longmapsto (Q(\xi)+\tau V,V)
+       \quad\text{in }\Omega\times\partial K
+\]
+is defined for \(0<\tau<\tau_0\) with a common \(\tau_0>0\)
+after shrinking the open set. Its pullback of the canonical one-form
+\(p\cdot\dd q\) is \(\mu\,\dd\xi+\dd\tau\), since
+\(p\cdot V=1\) and \(p\cdot\dd V=0\).
+Wedging this form with its exterior derivative gives
+\(\dd\tau\wedge\dd\mu\wedge\dd\xi\), up to sign.
+Thus the flight map is locally invertible and its image is open.
+All these interior states return after time \(9\) at unit speed.
+The respective open sets have positive Liouville measure in the interior
+and positive collision measure \(|\dd\mu\wedge\dd\xi|\) on the section.
+\end{proof}
+
+\paragraph{Exact verification.}
+The accompanying script \texttt{verify/verify.py} checks the algebra
+by exact arithmetic. Write \(\rho=2\cos(\pi/18)\). The triple-angle identity
+gives \(\rho^3-3\rho=\sqrt3\). Its minimal polynomial is
+\[
+ P(X)=(X^3-3X)^2-3=X^6-6X^4+9X^2-3,
+\]
+irreducible by Eisenstein's criterion at \(3\). On \([7/4,2]\)
+it is strictly increasing and changes sign. Bisection isolates the
+desired root, and rational bounds on powers of this positive root
+certify the strict signs used at the center. The recurrence
+\(c_0=1\), \(c_1=\rho/2\), \(c_{n+1}=\rho c_n-c_{n-1}\)
+gives \(c_n=\cos(n\pi/18)\), hence all reference vectors.
+
+The calculations use polynomials in \(t,z\) over \(\mathbb Q(\rho)\).
+They check the nonagon, the central curvature and transversality data,
+Lemma~\ref{lem:identities}, the curved support equations, the action
+identity and the two sums in \eqref{eq:stationary} with the free points
+at \(q_j\). Separately, clearing denominators in \eqref{eq:forward}
+checks every chord equation, including both closing chords, and the
+denominators are tested at the center. The script checks the two
+nonzero factors in the phase-space Jacobian there. The extensions,
+the persistence of strict signs, the first-collision argument and
+openness are proved analytically above.
+
+\section*{Author contributions and use of AI}
+Peiwei Wu and Qian Peng conceived the research program, shaped the mathematical framework and proof strategy, and take responsibility for the content of the paper. An AI assistant (Antigravity) contributed to proof exploration, verification scripting, and manuscript drafting.
+
+\begin{thebibliography}{9}
+\bibitem{Fthesis}
+C.~Fierobe, \href{https://arxiv.org/abs/2107.01888}{\emph{Projective
+and complex billiards, periodic orbits and Pfaffian systems}},
+Ph.D. thesis, 2021, arXiv:2107.01888.
+
+\bibitem{Fierobe}
+C.~Fierobe, \href{https://doi.org/10.3934/dcds.2024059}{Examples of
+projective billiards with open sets of periodic orbits},
+\emph{Discrete Contin. Dyn. Syst.} \textbf{44} (2024), no.~11, 3287--3301.
+
+\bibitem{GM}
+A.~A. Glutsyuk and V.~S. Matveev,
+\href{https://doi.org/10.4213/sm10182e}{If a Minkowski billiard is
+projective, then it is the standard billiard},
+\emph{Sb. Math.} \textbf{216} (2025), no.~5, 638--653.
+
+\bibitem{GT}
+E.~Gutkin and S.~Tabachnikov,
+\href{https://doi.org/10.1016/S0393-0440(01)00039-0}{Billiards in
+Finsler and Minkowski geometries},
+\emph{J. Geom. Phys.} \textbf{40} (2002), nos.~3--4, 277--301.
+
+\bibitem{Ivrii}
+V.~Ya. Ivrii,
+\href{https://doi.org/10.1007/BF01086550}{Second term of the spectral
+asymptotic expansion of the Laplace--Beltrami operator on manifolds
+with boundary}, \emph{Funct. Anal. Appl.} \textbf{14} (1980), no.~2,
+98--106.
+
+\bibitem{Tab}
+S.~Tabachnikov, \emph{Geometry and Billiards}, Student Mathematical
+Library, vol.~30, American Mathematical Society, Providence, RI, 2005.
+\end{thebibliography}
+
+\end{document}
