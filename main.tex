@@ -448,7 +448,8 @@ Differentiating \(p_j'\cdot n=0\) at zero gives
 \[
  \theta'(0)\,p_j'(0)\cdot Jv_j=k_j.
 \]
-In particular the normal angle is a smooth coordinate on a smaller arc.
+By \eqref{eq:jets}, \(\theta\) is a local coordinate with orientation sign
+\(\epsilon(-1)^{j-i}\).
 Write \(\theta_j=\theta(0)\) and
 \(H_j(\theta)=p_j(u(\theta))\cdot n(\theta)\).
 Primes on support functions denote angular derivatives. Then
@@ -469,8 +470,8 @@ the nine angles and their antipodes are pairwise disjoint. Shrink
 \(\eta\) so that on each closed interval the local support is defined,
 \(H_j>0\) and \(H_j+H_j''\geq\lambda>0\), using the translated
 support at each antipode. In the local angular coordinate
-\(u=\theta-\theta_j\), put \(G(u)=H_j(\theta_j+u)-1\). Then
-\(|G(u)|\leq C u^2\) and \(|G'(u)|\leq C|u|\) with one constant
+\(\tau=\theta-\theta_j\), put \(G(\tau)=H_j(\theta_j+\tau)-1\). Then
+\(|G(\tau)|\leq C\tau^2\) and \(|G'(\tau)|\leq C|\tau|\) with one constant
 for all intervals.
 
 \paragraph{A logarithmic cutoff.}
@@ -479,15 +480,15 @@ error of order one in the second derivative. Instead, fix a smooth
 \(\chi\colon\R\to[0,1]\) equal to \(1\) on \((-\infty,0]\) and
 \(0\) on \([1,\infty)\). For \(M\geq1\) set
 \[
- \psi(u)=\chi\!\left(1+\frac{\log(|u|/\eta)}{M}\right)
- \quad(u\ne0),\qquad \psi(0)=1 .
+ \psi(\tau)=\chi\!\left(1+\frac{\log(|\tau|/\eta)}{M}\right)
+ \quad(\tau\ne0),\qquad \psi(0)=1 .
 \]
-This is identically one on \(|u|\leq\eta e^{-M}\) and zero on
-\(|u|\geq\eta\). On the transition interval, with \(\chi\) evaluated
+This is identically one on \(|\tau|\leq\eta e^{-M}\) and zero on
+\(|\tau|\geq\eta\). On the transition interval, with \(\chi\) evaluated
 at the displayed argument, we have
 \[
- u\psi'=\frac{\chi'}M,\qquad
- u^2\psi''=\frac{\chi''}{M^2}-\frac{\chi'}M .
+ \tau\psi'=\frac{\chi'}M,\qquad
+ \tau^2\psi''=\frac{\chi''}{M^2}-\frac{\chi'}M .
 \]
 Set \(H=1+\psi G\) in each interval, using the same rule at antipodes,
 and \(H=1\) elsewhere. This gives a positive, \(\pi\)-periodic smooth
@@ -634,29 +635,35 @@ and positive collision measure \(|\dd\mu\wedge\dd\xi|\) on the section.
 \end{proof}
 
 \paragraph{Exact verification.}
-The accompanying script \texttt{verify/verify.py} checks the algebra
-by exact arithmetic. Write \(\rho=2\cos(\pi/18)\). The triple-angle identity
+The script verifies identities in two variables by exact arithmetic and certifies strict inequalities at the central configuration.
+Write \(\rho=2\cos(\pi/18)\). The triple-angle identity
 gives \(\rho^3-3\rho=\sqrt3\). Its minimal polynomial is
 \[
  P(X)=(X^3-3X)^2-3=X^6-6X^4+9X^2-3,
 \]
-irreducible by Eisenstein's criterion at \(3\). On \([7/4,2]\)
-it is strictly increasing and changes sign. Bisection isolates the
-desired root, and rational bounds on powers of this positive root
-certify the strict signs used at the center. The recurrence
+irreducible by Eisenstein's criterion at \(3\). The relation \(P(\rho)=0\)
+is automatic in \(\mathbb Q[X]/(P)\). Since \(P\) increases strictly on
+\([\sqrt3,2]\) and changes sign on \([7/4,2]\), rational bisection
+isolates the desired root and bounds its powers for the sign tests. The recurrence
 \(c_0=1\), \(c_1=\rho/2\), \(c_{n+1}=\rho c_n-c_{n-1}\)
 gives \(c_n=\cos(n\pi/18)\), hence all reference vectors.
 
-The calculations use polynomials in \(t,z\) over \(\mathbb Q(\rho)\).
-They check the nonagon, the central curvature and transversality data,
-Lemma~\ref{lem:identities}, the curved support equations, the action
-identity and the two sums in \eqref{eq:stationary} with the free points
-at \(q_j\). Separately, clearing denominators in \eqref{eq:forward}
-checks every chord equation, including both closing chords, and the
-denominators are tested at the center. The script checks the two
-nonzero factors in the phase-space Jacobian there. The extensions,
-the persistence of strict signs, the first-collision argument and
-openness are proved analytically above.
+Working in \(\mathbb Q(\rho)[t,z]\), \texttt{verify/verify.py} checks
+the nonagon, the central curvature and transversality data,
+the momentum identities \eqref{eq:flat}--\eqref{eq:jumps} and the support identities
+\(D_j\cdot X_j=f\), \(D_j\cdot X_j'=0\), \(D_j\cdot X_j''=-aU\).
+With the seven free contacts at \(q_j\), it verifies \(\A=9\) and both
+sums in \eqref{eq:stationary}. Sections~3 and~4 derive the cubic and
+justify these identities for arbitrary choices on the seven lines.
+
+The script checks that the denominators in \eqref{eq:forward} are nonzero
+at the center and verifies all nine chord equations after clearing them.
+Seven hold by construction. The two terminal equations impose genuine
+closure constraints because \(X_5(y)\) and \(X_0(x)\) are prescribed
+independently of the forward intersections. At the center the script
+also verifies the signed Jacobian factors \(-a/h\) and \(h\) and their product \(-a\).
+The extensions, persistence of signs, first collisions and openness
+are proved analytically above.
 
 \section*{Author contributions and use of AI}
 Peiwei Wu and Qian Peng conceived the research program, shaped the mathematical framework and proof strategy, and take responsibility for the content of the paper. An AI assistant (Antigravity) contributed to proof exploration, verification scripting, and manuscript drafting.

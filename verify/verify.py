@@ -1,14 +1,11 @@
 #!/usr/bin/env python3
 """Exact checks for the period-nine counterexample. Standard library only."""
 from fractions import Fraction as Q
-from itertools import product
-from math import comb
-import sys
 
 if not __debug__:
     raise SystemExit("Assertions must be enabled.")
 
-# R = Q[r]/(r^6 - 6r^4 + 9r^2 - 3), r = 2 cos(pi/18).
+# R = Q[X]/(X^6 - 6X^4 + 9X^2 - 3), with X mapped to rho = 2 cos(pi/18).
 # Vectors below are pairs of ordinary bivariate polynomials over R.
 def reduce6(a):
     a = list(a)
@@ -65,9 +62,9 @@ class R:
         return self.a==R(v).a
     def __pow__(self,n):
         assert n>=0
-        z=R(1)
-        for _ in range(n): z=z*self
-        return z
+        power=R(1)
+        for _ in range(n): power=power*self
+        return power
     def __repr__(self): return str(self.a)
 
 class Poly:
@@ -87,17 +84,17 @@ class Poly:
     def __mul__(self,y):
         d={}
         for (i,j),x in self.d.items():
-            for (u,v),z in Poly(y).d.items():
+            for (u,v),coef in Poly(y).d.items():
                 k=(i+u,j+v)
-                d[k]=x*z+d.get(k,0)
+                d[k]=x*coef+d.get(k,0)
         return Poly(d)
     __rmul__=__mul__
     def __truediv__(self,k): return self*R(k).inv()
     def __pow__(self,n):
         assert n>=0
-        z=Poly(1)
-        for _ in range(n): z=z*self
-        return z
+        power=Poly(1)
+        for _ in range(n): power=power*self
+        return power
     def __eq__(self,v): return self.d==Poly(v).d
     def diff(self,n):
         return Poly({(i-(n==0),j-(n==1)):v*(i,j)[n]
@@ -114,8 +111,8 @@ def det(u,v): return dot(J(u),v)
 def diff(v,n): return tuple(Poly(x).diff(n) for x in v)
 def center(v): return tuple(Poly(x).at() for x in v)
 
-# Isolate r.  On [sqrt(3),2] the modulus is strictly increasing in
-# the interior, and 2*cos(pi/18) lies there by the triple-angle identity.
+# Isolate rho.  The modulus is strictly increasing on [sqrt(3), 2],
+# where the triple-angle identity identifies rho as its unique root.
 def modulus(x): return (x**3-3*x)**2-3
 lo,hi=Q(7,4),Q(2)
 assert lo**2>3 and modulus(lo)<0<modulus(hi)
@@ -127,19 +124,19 @@ def positive(x):
     lower=sum(k*(lo if k>=0 else hi)**i for i,k in enumerate(R(x).a))
     assert lower>0, R(x)
 rho=R([0,1])
-assert modulus(rho)==0
+assert modulus(rho)==0  # Automatic in the quotient. The bracket selects the real root.
 C=[R(1),rho/2]
 for i in range(2,37): C.append(rho*C[-1]-C[-2])
 def unit(n): return (C[n%36],C[(9-n)%36])
 c,b=unit(2)
-z=b/c
+r=b/c
 h=2*b*b/c
 k=2*h*c
-ell=k*(1-z*z/2)
-m=k*(3-z*z)/2
-a=k*(5-z*z)/2
+ell=k*(1-r*r/2)
+m=k*(3-r*r)/2
+a=k*(5-r*r)/2
 radius=1/(2*b)
-for value in (c,b,h,k,ell,m,a,1-3*z*z,2*b-h*h/(2*b*a)):
+for value in (c,b,h,k,ell,m,a,1-3*r*r,2*b-h*h/(2*b*a)):
     positive(value)
 e=[unit(4*j) for j in range(9)]
 w=[J(x) for x in e]
@@ -154,26 +151,26 @@ for j in range(9):
         positive(1-dot(v[i],v[j])**2)
         positive(dot(w[j],sub(q[i],q[j])))
         positive(dot(w[i],sub(q[j],q[i])))
-print("PASS  exact real algebra, nonagon, distinct dual arcs modulo antipodes")
+print("PASS  exact real algebra, nonagon, distinct central directions modulo sign")
 
-# Variables t and zeta=s-1, so the orbit center is (0,0).
+# Variables t and z=s-1, so the orbit center is (0,0).
 t=Poly({(1,0):1})
-Z=Poly({(0,1):1})
-s=1+Z
+z=Poly({(0,1):1})
+s=1+z
 ks=[k,ell,k,ell,k,k,m,m,k]
 p=[None]*9
 def parabola(j,u):
     return add(scale(c+h*u*(1-u),e[j]),scale(b*(1-2*u),w[j]))
 for start,end,sign,u,correction in (
         (0,4,-1,t,a*t**4/3),
-        (5,8,1,Z,-a*(4*Z**3+Z**4)/3)):
-    tau=k*z
+        (5,8,1,z,-a*(4*z**3+z**4)/3)):
+    tau=k*r
     for j in range(start,end+1):
-        if j>start: tau=(ks[j-1]-ks[j])/z-tau
-        d=sign*(-1)**(j-start)*2*z
+        if j>start: tau=(ks[j-1]-ks[j])/r-tau
+        d=sign*(-1)**(j-start)*2*r
         p[j]=add(v[j],scale(d*u,J(v[j])),
                  scale(u*u/2,add(scale(-ks[j],v[j]),scale(tau,J(v[j])))))
-    assert tau==-k*z
+    assert tau==-k*r
     p[start+1]=add(p[start+1],scale(correction/(2*b),w[start+1]))
     p[start+2]=add(p[start+2],scale(-correction/(2*b),w[start+3]))
 assert p[0]==parabola(0,t) and p[8]==parabola(0,s)
@@ -185,17 +182,17 @@ for j in range(9):
     assert center(p[j])==v[j]
     assert diff(p[j],1-var)==(0,0)
     assert dot(center(dp[j]),v[j])==0
-    assert dot(center(dp[j]),center(dp[j]))==4*z*z
+    assert dot(center(dp[j]),center(dp[j]))==4*r*r
     assert dot(center(diff(dp[j],var)),v[j])==-ks[j]
-    positive(ks[j])
+    positive(ks[j])  # The central curvature magnitude is k_j/(4*r^2).
     if j not in (0,5):
         assert dot(jumps[j],e[j])==0
         assert dot(center(jumps[j]),w[j])==-2*b
 St=sum(dot(p[j],v[j]) for j in range(5))
 Ss=sum(dot(p[j],v[j]) for j in range(5,9))
 assert St==5-a*t*t+a*t**4/3
-assert Ss==4-a*Z*Z-a*(4*Z**3+Z**4)/3
-print("PASS  nine positive dual curvatures, seven flat reflection laws, two edge sums")
+assert Ss==4-a*z*z-a*(4*z**3+z**4)/3
+print("PASS  nine positive central curvature magnitudes, seven flat reflection laws, two edge sums")
 
 def curved(j,u,sgn):
     f=1+a*(u**3-3*u+2)/6
@@ -218,11 +215,16 @@ assert action==9
 for n in (0,1):
     assert sum(dot(dp[j],sub(X[(j+1)%9],X[j]))
                for j in (range(5) if n==0 else range(5,9)))==0
-# Coordinates on the outgoing section at A are longitudinal position and
-# tangential momentum.  The Jacobian along constant s+t is nonzero.
-positive(dot(center(diff(A,1)),e[0])**2)
-positive(dot(center(dp[0]),e[0])**2)
-print("PASS  curved normals, constant action 9, both derivatives, open phase rank")
+# In (x,t) with x=1+z+t, varying x at fixed t differentiates A in z.
+# At fixed x, dz/dt=-1, so the two partial derivatives of A cancel and xi stays fixed.
+assert diff(A,0)==diff(A,1)
+dxi_dx=dot(center(diff(A,1)),e[0])
+# At fixed x only p_0(t) varies in mu=p_0(t) dot Q'(xi), and Q'(0)=e_0.
+dmu_dt=dot(center(dp[0]),e[0])
+assert dxi_dx==-a/h
+assert dmu_dt==h
+assert dxi_dx*dmu_dt==-a
+print("PASS  curved normals, constant action 9, both stationarity sums, central Jacobian -a")
 
 # Independently propagate each chord by rational line intersections.
 # If the previous position is Y/D, the next is q_j+e_j*l/Dnew.
@@ -237,8 +239,9 @@ for start,end in ((0,4),(5,8)):
         Ynew=add(scale(Dnew,q[j]),scale(L,e[j]))
         assert center(Ynew)==scale(Dnew.at(),q[j])
         assert dot(jumps[j],sub(Ynew,scale(Dnew,q[j])))==0
-        assert dot(prev,sub(scale(D,Ynew),scale(Dnew,Y)))==0
+        assert dot(prev,sub(scale(D,Ynew),scale(Dnew,Y)))==0  # By construction.
         Y,D=Ynew,Dnew
+    # The terminal point was prescribed independently of these intersections.
     assert dot(dp[end],sub(scale(D,X[(end+1)%9]),Y))==0
-print("PASS  both rational forward constructions close identically (all nine chords)")
+print("PASS  both terminal chord equations hold identically after forward intersection")
 print("Exact checks complete. Smooth gluing and continuity arguments are analytic.")

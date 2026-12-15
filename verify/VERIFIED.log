@@ -1,6 +1,15 @@
-PASS  exact real algebra, nonagon, distinct dual arcs modulo antipodes
-PASS  nine positive dual curvatures, seven flat reflection laws, two edge sums
-PASS  curved normals, constant action 9, both derivatives, open phase rank
-PASS  both rational forward constructions close identically (all nine chords)
+$ python3 verify/verify.py
+PASS  exact real algebra, nonagon, distinct central directions modulo sign
+PASS  nine positive central curvature magnitudes, seven flat reflection laws, two edge sums
+PASS  curved normals, constant action 9, both stationarity sums, central Jacobian -a
+PASS  both terminal chord equations hold identically after forward intersection
+Exact checks complete. Smooth gluing and continuity arguments are analytic.
+Exit status 0
+
+$ ./verify/verify.py
+PASS  exact real algebra, nonagon, distinct central directions modulo sign
+PASS  nine positive central curvature magnitudes, seven flat reflection laws, two edge sums
+PASS  curved normals, constant action 9, both stationarity sums, central Jacobian -a
+PASS  both terminal chord equations hold identically after forward intersection
 Exact checks complete. Smooth gluing and continuity arguments are analytic.
 Exit status 0

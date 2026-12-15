@@ -15,13 +15,14 @@ The trajectories meet two strictly convex arcs and seven straight segments. The 
 
 ## Reproduction
 
-Run the following commands from the repository root. The verifier requires Python 3.8 or later with assertions enabled and uses only the standard library. The paper builds with Tectonic.
+The verifier requires Python 3.8 or later with assertions enabled and uses only the standard library. Run it from the repository root.
 
 ```sh
 python3 verify/verify.py
-tectonic -X compile main.tex
 ```
 
-The [verifier](verify/verify.py) works over $\mathbb{Q}(2\cos(\pi/18))$ with polynomial variables $t$ and $z=s-1$. It checks the reference geometry, central signs, momentum and support identities, constant action and both stationarity sums. It also propagates both chains with denominators cleared, checks the final chords, and tests the two nonzero factors of the collision-coordinate Jacobian at the center.
+On macOS and Linux, `./verify/verify.py` runs the same checks using `python3` on your `PATH`. The [run log](verify/VERIFIED.log) records the output and exit status of both commands.
 
-Sections 5 and 6 give the analytic arguments for smooth extension, convexity, first collisions, openness and positive measure. The proof in the paper is self-contained.
+The [verifier](verify/verify.py) works in $\mathbb{Q}(\rho)[t,z]$ with $\rho=2\cos(\pi/18)$ and $z=s-1$. The geometric ratio is $r=b/c$. The script checks the reference geometry, central signs, and momentum and support identities. With the seven free contacts at $q_j$, it verifies the constant action and both stationarity sums. It also propagates the two chains with denominators cleared and tests each closing chord against its prescribed endpoint. At the center it verifies the signed Jacobian factors $-a/h$ and $h$ and their product $-a$.
+
+Sections 5 and 6 give the analytic arguments for smooth extension, convexity, first collisions, openness and positive measure. The proof in the paper is self-contained. To rebuild the paper, run `tectonic -X compile main.tex` from the repository root.
