@@ -10,13 +10,14 @@
 \definecolor{ink}{RGB}{27,67,105}
 \definecolor{ochre}{RGB}{163,67,25}
 \hypersetup{colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,
-  pdftitle={An open set of periodic orbits in a smooth convex Minkowski billiard},
+  pdftitle={Open sets of periodic orbits in smooth Minkowski billiards},
   pdfauthor={Peiwei Wu and Qian Peng}}
 \newcommand{\R}{\mathbb R}
 \newcommand{\A}{\mathcal A}
 \newcommand{\dd}{\mathrm d}
 \newcommand{\id}{\mathrm{id}}
 \newtheorem{theorem}{Theorem}
+\renewcommand{\thetheorem}{1\alph{theorem}}
 \newtheorem{lemma}{Lemma}
 \setlength{\parindent}{1.25em}
 \setlength{\emergencystretch}{1em}
@@ -34,10 +35,10 @@
   {\large\lineskip .5em\begin{tabular}[t]{c}\@author\end{tabular}\par}
   \vskip .75em
   {\normalsize\@date\par}
-  \end{center}\vskip .65em}
+  \end{center}\vskip -.45em}
 \makeatother
 
-\title{An open set of periodic orbits in a smooth convex Minkowski billiard}
+\title{Open sets of periodic orbits in\\smooth Minkowski billiards}
 \author{Peiwei Wu \and Qian Peng\thanks{Corresponding author. \href{mailto:qianpeng@student.unimelb.edu.au}{qianpeng@student.unimelb.edu.au}.}}
 \date{December 16, 2026}
 
@@ -45,98 +46,133 @@
 \maketitle
 
 \begin{abstract}
-We construct a reversible, strongly convex, smooth norm on the plane and a
-bounded convex table with smooth boundary for which the ninth iterate of
-the billiard map is the identity on a nonempty open set. Every orbit in
-this set is transverse, has least period nine and has Minkowski perimeter
-nine. The orbits meet two strictly convex arcs and seven straight segments.
-We prescribe the momenta of two chains of edges independently. A cubic
-support function at the two curved contacts makes the signed action
-separable. After we cancel the two remaining terms, stationarity
-closes both chains.
+For every \(d\ge2\) we construct smooth reversible strongly convex
+norms converging to the Euclidean norm in \(C^\infty(S^{d-1})\).
+For each norm some iterate of the billiard map on a smooth bounded
+domain is the identity on a nonempty open set. The boundary can be
+connected for \(d\ge3\). In the plane we obtain \(C^2\) convergence
+with convex tables. Separate examples have least period nine on a
+convex planar table and at most \(2(d-1)(10d+1)\) in higher dimensions.
+A constant action supplies the missing chord equations. For smooth
+approximation, repeated flat reflections accumulate a prescribed
+coordinate change on finitely many small patches of the dual sphere.
 \end{abstract}
 
 \section{Introduction}
 
-In Ivrii's two-term Weyl law for the Laplace--Beltrami operator on a
-manifold with boundary \cite{Ivrii}, a key hypothesis is that the periodic
-billiard trajectories have measure zero. In a Euclidean billiard, reflection at a
-fixed tangent line is an orthogonal involution \cite{Tab}. How much of
-the measure-zero assertion depends on this specific law? We keep the
-flights straight, measure every chord by the same norm, and use the
-variational reflection law of Gutkin and Tabachnikov \cite{GT}.
-Even with reversibility and positive curvature of the norm ball, the
-periodic set can have interior.
+Ivrii's two-term Weyl law for the Laplace--Beltrami operator on a
+manifold with boundary \cite{Ivrii} assumes that periodic billiard
+trajectories have measure zero. Does the analogous assertion hold
+when one measures all chords by a single smooth norm and reflects
+by stationarity of the total length \cite{GT}? We give counterexamples
+arbitrarily close to the Euclidean norm.
 
-\begin{theorem}\label{thm:main}
-There exist a reversible, strongly convex Minkowski norm \(F\)
-on \(\R^2\), \(C^\infty\) off the origin, and a bounded convex domain
-\(\Omega\subset\R^2\) with globally \(C^\infty\) boundary having the
-following properties.
-The unit ball \(K=\{F\leq 1\}\) satisfies \(K=-K\), its boundary is
-\(C^\infty\) with strictly positive curvature everywhere, and
-\(\dd^2(F^2/2)\) is positive definite off the origin.
+Throughout, a smooth norm \(F\) is \(C^\infty\) off the origin,
+reversible (\(F(-v)=F(v)\)) and strongly convex
+(\(\dd^2(F^2/2)>0\) off the origin). A table is a bounded connected
+open set \(\Omega\subset\R^d\) with \(C^\infty\) boundary.
+Write \(B\) for the billiard map between outgoing unit states.
+An \emph{open family of period \(q\)} fills a nonempty open subset
+of this \(2(d-1)\)-dimensional section on which \(B^q=\id\).
+Every orbit is regular (all collisions are transverse first hits) and
+has least period \(q\).
 
-There is a two-parameter family filling a nonempty open set of the
-outgoing collision space. Its trajectories are transverse and have least period \(9\) and Minkowski perimeter \(9\).
-Each of these trajectories visits nine disjoint boundary arcs in order,
-two of positive curvature and seven locally straight. The periodic sets
-in the collision space and in the unit interior phase space both contain
-open sets of positive measure.
+\begin{theorem}[Convex planar table]\label{thm:main}
+For some smooth norm on \(\R^2\), a convex table admits an open
+family of period nine and Minkowski perimeter nine. Each orbit meets
+two arcs of positive curvature and seven straight segments in nine
+disjoint boundary neighborhoods.
 \end{theorem}
 
-Thus the analogue of Ivrii's measure-zero assertion for smooth Minkowski
-billiards fails already in the plane. The construction leaves open the
-question for strictly convex tables.
+\begin{theorem}[Bounded period in higher dimensions]\label{thm:bounded}
+For every \(d\ge3\) a smooth norm on \(\R^d\) and a table with
+connected boundary can be chosen to admit an open family of period
+\(q\le 2(d-1)(10d+1)\). In dimension three one can take \(q=50\).
+\end{theorem}
+
+\begin{theorem}[Planar approximation]\label{thm:plane}
+There are smooth norms on \(\R^2\) converging to the Euclidean norm
+in \(C^2(S^1)\), each with an open family on a convex table. The
+periods can be taken to be \(4n+1\), \(n\ge2\). With interior obstacles
+one can achieve \(C^\infty(S^1)\) convergence, with periods \(16N+25\)
+for all sufficiently large integers \(N\).
+\end{theorem}
+
+\begin{theorem}[Smooth approximation in higher dimensions]\label{thm:sphere}
+For each \(d\ge3\) there is a sequence of smooth norms on \(\R^d\)
+converging to the Euclidean norm in \(C^\infty(S^{d-1})\), each
+admitting an open family of periodic orbits on a table with connected
+boundary.
+\end{theorem}
+
+The open sets have positive collision measure and suspend to open
+sets of positive Liouville measure in the unit interior phase space.
+In the approximation theorems the tables and periods vary. We obtain
+no uniform lower bound on the size of the open sets. These constructions do
+not settle the measure-zero question for strictly convex tables or for
+the Euclidean norm.
 
 \paragraph{Reflection in momentum space.}
-Write \(L=K^\circ\) for the dual unit ball. We use the Euclidean pairing
-to represent covectors by vectors. For \(v\ne0\) the unique maximizer in
-\(F(v)=\max_{p\in L}p\cdot v\) is the differential of this support
-function. Thus
+Write \(K=\{F\le1\}\) and \(L=K^\circ\) for the unit ball and its polar.
+We use the Euclidean pairing to represent covectors by vectors.
+For \(v\ne0\) the unique maximizer in \(F(v)=\max_{p\in L}p\cdot v\)
+is the differential of this support function. Thus
 \begin{equation}\label{eq:duality}
  p=\dd F(v)\quad\Longleftrightarrow\quad
  v\text{ is an outward normal to }\partial L\text{ at }p.
 \end{equation}
-Differentiating the two adjacent lengths at a contact with tangent \(T\)
-gives
+Differentiating the adjacent lengths at a contact \(X\) gives
 \begin{equation}\label{eq:reflection}
- (p_{\rm in}-p_{\rm out})\cdot T=0.
+ (p_{\rm in}-p_{\rm out})\cdot T=0
+       \qquad(T\in T_X\partial\Omega).
 \end{equation}
-The velocities must cross the tangent in opposite senses. At transverse
-incidence the line of fixed tangential momentum cuts \(\partial L\)
-in two points. Strict convexity gives uniqueness of the other point,
-and the two outward normals have opposite components perpendicular to
-\(T\). This is the Minkowski reflection law.
+At transverse incidence the line of fixed tangential momentum cuts
+\(\partial L\) in two points. Strict convexity gives uniqueness of the
+other point, and the two outward normals cross the contact hyperplane
+in opposite senses. This is the variational law of Gutkin and
+Tabachnikov \cite{GT}. For a Euclidean sphere it reflects velocities
+orthogonally in the tangent hyperplane \cite{Tab}. More generally
+\(F(v)=|Cv|\) for invertible \(C\) reduces to that case under
+\((X,p)\mapsto(CX,C^{-\mathsf T}p)\).
 
-For comparison, a projective billiard prescribes a transverse line at
-each impact point and reflects directions by the linear involution fixing
-the tangent and negating the transverse line. Fierobe's polygonal
-examples admit open families of periodic trajectories
+A projective billiard prescribes a transverse line at each
+impact and reflects directions by the linear involution fixing the
+tangent and negating the transverse line. Fierobe's polygonal examples
+have open families of periodic trajectories
 \cite[Proposition~3.7]{Fthesis}, \cite{Fierobe}.
 For strictly convex \(C^1\) tables and strictly convex \(C^1\) dual balls,
 Glutsyuk and Matveev \cite[Theorem~1]{GM} proved that global agreement
 with a projective billiard forces the dual ball to be an ellipsoid.
-Our task is to realize all the reflections by chords of a single dual oval.
+Here all the local reflection laws must be realized simultaneously by
+chords of one smooth, positively curved, centrally symmetric dual body.
 
-\paragraph{The closing problem.}
-A regular nonagon supplies nine directions, distinct even up to sign.
-We can therefore vary the dual curve near the nine corresponding momenta
-independently and impose antipodal symmetry afterwards. Split the nonagon
-at two vertices into chains of five and four edges. Let the momenta on
-one chain depend on \(t\), those on the other on \(s\).
-At the two common endpoints the jumps of momentum determine the contact
-normals. The difficulty is to make both chains reach the prescribed
-endpoints for \emph{every} nearby pair \((t,s)\).
+\paragraph{How the orbits close.}
+Split a regular nonagon into chains of five and four edges. Vary the
+momenta on each chain with its own parameter. At their common endpoints
+the momentum jumps determine two curved contacts. Even after imposing
+all the reflection laws there is a problem. Following the normals to
+the momentum arcs through the seven flat contacts could miss either
+prescribed endpoint. We choose the curved contacts to separate the
+signed action into two one-variable terms and cancel each term by
+changing two intermediate momentum arcs. The two derivatives of the
+constant action then force both final chords to arrive at their targets.
+Sections~\ref{sec:nonagon}--\ref{sec:planarend} carry this out and
+extend the construction to long odd polygons.
 
-We impose the reflection equations first. Seven contacts remain free
-on straight lines and drop out of the signed action. We arrange for
-its mixed derivative to vanish and cancel the two one-variable terms
-separately. After forward intersection locates the seven contacts,
-each derivative of the action reduces to the missing direction
-equation for one chain.
+In higher dimensions a planar orbit leaves transverse velocities
+unaccounted for. We let a cylindrical contact exchange one momentum
+parameter at a time. Differentiation of the action supplies exactly
+the dependencies in a linear system for the impact positions
+(Sections~\ref{sec:assembly} and~\ref{sec:bounded}).
+For smooth approximation, shrinking the support of a perturbation
+can make higher derivatives large. Instead we revisit a fixed set of
+momentum patches. Many small changes of coordinates produce a finite
+change on the middle flights of a chain, and the reverse sequence
+restores the original coordinates. The short flights used to do this
+have positive length. Accounting for their action exactly is the last
+step in Sections~\ref{sec:circular} and~\ref{sec:highsmooth}.
 
-\section{The reference nonagon and dual momentum arcs}
+\section{The reference nonagon and dual momentum arcs}\label{sec:nonagon}
 
 Let \(J\) be counterclockwise rotation through \(\pi/2\), and take
 indices modulo \(9\). Set
@@ -294,7 +330,7 @@ to the sum. The uncorrected quadratic contribution is \(-au^2\)
 in either block, proving \eqref{eq:sums}.
 \end{proof}
 
-\section{Curved contacts and constant signed action}
+\section{Curved contacts and constant signed action}\label{sec:curves}
 
 Put \(x=s+t\) and \(y=s-t\). Both are near \(1\).
 For \(j=0,5\) let \(\sigma_0=-1\), \(\sigma_5=1\) and define
@@ -377,7 +413,7 @@ near zero and the \(D_j\) point outwards. For the other seven graphs
 set \(g_j=0\). The strict upper bound in \eqref{eq:tablecurvature}
 will allow a circular completion of the table.
 
-\section{Forward chain closure and transversality}
+\section{Forward chain closure and transversality}\label{sec:closure}
 
 The action identity holds before the seven free contacts are located.
 This permits us to differentiate it while choosing those contacts
@@ -433,7 +469,7 @@ outgoing components along the inward table normal are initially
 These strict signs persist as the points and normals vary.
 \end{proof}
 
-\section{Smooth completion of the dual oval and the table}
+\section{Smooth completion of the dual oval and the table}\label{sec:oval}
 
 The closing identities use whole arcs. We therefore need extensions
 that agree with each local prescription on a neighborhood of its center.
@@ -594,7 +630,9 @@ contact \(X_0\). The signed action is now the physical perimeter,
    =\sum_{j=0}^8 p_j\cdot\Delta_j=\A=9 .
 \]
 
-\section{Openness in phase space and verification}
+\section{Openness and convex planar approximation}\label{sec:planarend}
+
+\subsection{The collision section and the flow}
 
 \begin{proof}[Conclusion of the proof of Theorem~\ref{thm:main}]
 Use the coordinate \(\xi\) on the first contact graph
@@ -634,7 +672,1214 @@ The respective open sets have positive Liouville measure in the interior
 and positive collision measure \(|\dd\mu\wedge\dd\xi|\) on the section.
 \end{proof}
 
-\paragraph{Exact verification.}
+\subsection{Convex tables with two derivatives of control}\label{sec:convexlimit}
+
+\begin{proof}[Proof of the convex assertion in Theorem~\ref{thm:plane}]
+The radii in \eqref{eq:radius} suggest letting the turning angle
+decrease. We must still make the two chains end on the same parabolas
+and give them equal quadratic contributions to the action.
+
+Let \(q=4n+1\), \(n\ge2\), and repeat the regular polygon construction
+with \(\alpha=\pi/q\) and switches at \(0\) and \(2n+1\).
+Use the same formulas for \(b,c,r,R,h,k\), and put
+\(2a=(2n+1-r^2)k\). Number the edges of each block locally from \(0\)
+to \(K\). Use \(k_0=k_K=k\) in this local numbering and give the
+internal edges the coefficients
+\[
+\begin{array}{c|c|c|c}
+ &K& k_j/k\ (j\text{ odd})& k_j/k\ (j\text{ even})\\ \hline
+ \text{first}&2n& 1-r^2/n & 1\\[2pt]
+ \text{second}&2n-1& 1+(1-r^2)/(2n-2)&1+(1-r^2)/(2n-2).
+\end{array}
+\]
+These positive coefficients sum to \(2a\) in each block, including
+the endpoints. Write \(S=\sum_{j=1}^{K-1}(-1)^{j-1}k_j\).
+The recurrence for \(\tau_j\) with \(\tau_0=kr\) gives
+\[
+ \tau_K=(-1)^Kkr+\frac{(-1)^{K-1}k+2(-1)^K S-k}{r}.
+\]
+In the first block \(S=k(1-r^2)\), and in the second \(S=0\).
+Thus both terminal coefficients are \(-kr\). The initial linear signs
+in \eqref{eq:arcs} are again \(-,+\), respectively, and both terminal
+signs are negative. The end momenta are therefore
+\(P_0(t),P_{2n+1}(1+t)\) on the first block and
+\(P_{2n+1}(1-s),P_0(s)\) on the second.
+
+Use \eqref{eq:corrections} at local indices \(1,2\), both internal,
+with \(C=at^4/3\) and \(C=-a(4z^3+z^4)/3\), respectively.
+The same three flat laws hold and the reference sum is
+\[
+ q-a(t^2+z^2)+\tfrac a3(t^4-4z^3-z^4).
+\]
+The displacement terms from \eqref{eq:cubic} cancel its variable
+part. The intersections in \eqref{eq:forward} still have central
+denominator of magnitude \(2rb\), and the two action derivatives
+close the final chords. At the curved contacts the graph comparison is
+\[
+ g''(0)=\frac{h^2}{2ba}
+       =\frac{b}{c^2(2n+1-r^2)}<2b.
+\]
+Consequently the convex completion and the first-hit argument of
+Section~\ref{sec:oval} apply. The initial Jacobian is again \(-a\),
+and the \(q\) contact neighborhoods are disjoint.
+
+It remains to choose the dual oval with quantitative control. At all
+centers its local radii \(4r^2/k_j=\sec^2\alpha/(k_j/k)\) tend
+uniformly to \(1\). Hence the local supports have value \(1\), first
+derivative zero and second derivative \(o(1)\) at their centers.
+On disjoint intervals of radii \(\eta_j\), including antipodes, arrange
+\(\lvert H_j''\rvert\le\delta_n\), where
+\(\delta_n=\max_j|4r^2/k_j-1|+1/n\).
+Then \(|H_j'|\le\delta_n\eta_j\) and
+\(|H_j-1|\le\delta_n\eta_j^2/2\). Multiply \(H_j-1\) by a fixed
+smooth cutoff rescaled to the interval and equal to one on its
+middle half. The factors \(\eta_j\) and \(\eta_j^2\) cancel the scaling
+of the first two cutoff derivatives. Disjointness gives \(\|H-1\|_{C^2}=O(\delta_n)\)
+independently of the number of intervals. Thus \(H+H''>0\) for
+large \(n\). For the finitely many smaller \(n\) use the logarithmic
+cutoff of Section~\ref{sec:oval}. The resulting smooth norms restrict
+to \(H\) on \(S^1\), as required.
+\end{proof}
+
+\section{Closing and realizing a polygon of momenta}\label{sec:assembly}
+
+We give three tools for the remaining constructions. The first locates
+all impacts at once, the second chooses reference lengths, and the third
+realizes the local contacts on the boundary of a table.
+
+\subsection{Which position equations are independent?}
+
+Put \(m=d-1\). Use cyclic indices \(j\) for the \(q\) flights of a
+reference polygon with
+\[
+ Q_{j+1}-Q_j=L_j v_j,\qquad L_j>0,\qquad |v_j|=1.
+\]
+Here and below \(v_j\) denotes the outward unit normal to the local
+dual patch at \(p_j(0)\). The normal and the momentum point need
+not coincide.
+
+Mark \(2m\) contacts as \emph{switches}, two for each \(i=1,\ldots,m\).
+A block consists of the edges from one switch to the next, including
+the initial and final edges. All its intermediate contacts are flat.
+There are two independent scalar parameters for each \(i\). Each block
+uses a tuple \(u\) containing one of the two in slot \(i\), for each
+\(i\). A switch of index \(i\) exchanges just that slot, and every
+parameter occurs. For example, when \(m=2\) the order
+\(A_1,A_2,B_1,B_2\) gives the successive tuples
+\begin{equation}\label{eq:fourtuples}
+ (t_1,z_2),\quad(t_1,t_2),\quad(z_1,t_2),\quad(z_1,z_2).
+\end{equation}
+
+On edge \(j\) prescribe a smooth immersion \(p_j(u)\) of rank \(m\).
+At a flat take \(X_j=Q_j+\zeta_j\) with \(\zeta_j\) in the tangent
+hyperplane. At a switch the mirror is a plane curve translated along
+the orthogonal complement of its two-plane. Prescribe the point on
+that curve smoothly in the parameters, equal to \(Q_j\) at zero, and
+add an unknown vector \(\zeta_j\) in the complement. Require
+\eqref{eq:reflection} identically, with distinct momenta and transverse
+crossings of the correct signs at the reference polygon. Set
+\[
+ M_j=D_u p_j(0).
+\]
+At a switch of index \(i\) assume that the columns of \(M_{j-1},M_j\)
+agree in slots other than \(i\) and that both \(i\)-th columns belong
+to the switch plane.
+
+\begin{lemma}[Position equations]\label{lem:positions}
+Suppose the signed action
+\begin{equation}\label{eq:globalaction}
+ \A=\sum_j(p_{j-1}-p_j)\cdot X_j=\sum_j p_j\cdot(X_{j+1}-X_j)
+\end{equation}
+is constant in the parameters before the free vectors are chosen.
+There is a unique smooth choice of the free vectors near zero, zero
+at the center, making every displacement a positive multiple of the
+outward normal at its momentum.
+\end{lemma}
+
+\begin{proof}
+Tangency makes \(\A\) independent of the free vectors. The residual
+for edge \(j\) is the \(m\)-vector
+\begin{equation}\label{eq:residual}
+ Y_j=(D_u p_j(u))^{\mathsf T}(X_{j+1}-X_j).
+\end{equation}
+Write \(\ell(j,i)\) for the parameter occupying slot \(i\) on edge
+\(j\). Differentiate \eqref{eq:globalaction} in a parameter \(\alpha\)
+at fixed free vectors. All terms differentiating the contacts vanish
+by tangency. We obtain
+\begin{equation}\label{eq:dependencies}
+  \sum_{\ell(j,i)=\alpha}(Y_j)_i=0 .
+\end{equation}
+These \(2m\) sums have nonempty disjoint supports partitioning the
+\(mq\) scalar rows. In \eqref{eq:fourtuples}, for instance, \(z_2\)
+uses the second rows of exactly the first and fourth blocks.
+
+The affine map \(\zeta\mapsto Y\) thus takes values in a fixed subspace
+of dimension \(mq-2m\). Its domain has dimension
+\(m(q-2m)+(m-1)2m=mq-2m\). At the center, the homogeneous system reads
+\[
+ M_j^{\mathsf T}\zeta_{j+1}=M_j^{\mathsf T}\zeta_j .
+\]
+At a flat the difference \(p_{j-1}(u)-p_j(u)\) lies in a fixed normal
+line. Differentiation gives
+\(M_{j-1}^{\mathsf T}\zeta_j=M_j^{\mathsf T}\zeta_j\).
+At a switch this equality follows from the column assumptions, with
+entry \(i\) zero on both sides. Thus one vector is transported around
+the entire polygon, and each of its entries vanishes at a switch.
+It follows that \(\zeta_j\in\ker M_j^{\mathsf T}=\R v_j\).
+Transversality forces \(\zeta_j=0\).
+
+In bases of the domain and the fixed subspace the linear part is now
+square and invertible. It stays invertible nearby, giving a unique
+smooth solution of \(Y=0\) through the reference positions.
+Full rank makes each displacement normal, and its outward multiplier
+starts at \(L_j>0\).
+\end{proof}
+
+\subsection{Length choices and repeated directions}
+
+Later we will use a few directions many times. We need distinct
+vertices and clearance between each vertex and every nonincident
+flight. Interior crossings of flights are harmless.
+
+\begin{lemma}[Choice of lengths]\label{lem:length}
+Suppose consecutive unit directions in a cyclic list are nonparallel.
+Mark disjoint consecutive lists of edges, each with a prescribed
+positive total length and each containing \(d+1\) directions forming
+a simplex with zero in its interior. All unmarked edges are auxiliary.
+Assume either that there are at least three marked lists, or that
+\(d=2\) and there are two, separated on each side by at least two
+consecutive auxiliary edges.
+
+There are positive lengths closing the polygon, with arbitrarily
+small total auxiliary length and with no vertex on a nonincident
+edge line. For fixed marked lists and totals their individual edge
+lengths can stay bounded below independently of the auxiliary edges.
+\end{lemma}
+
+\begin{proof}
+First give each marked list zero displacement. Assign small fixed
+positive lengths outside its simplex, then solve for the simplex
+lengths. The augmented columns \((v_j,1)\) form a basis, and the
+barycentric coordinates of zero are positive. Small changes of the
+displacement at fixed total are therefore possible in every direction.
+Give the auxiliary edges small positive lengths and use one simplex
+to restore global closure. Retain only global closure and the list
+totals as equalities. All the strict length bounds persist in a
+relative neighborhood.
+
+For a proposed incidence of vertex \(Q_i\) with edge \(j\), cut the
+cycle at \(Q_i\) and \(Q_j\). The displacement of either portion
+would have zero projection onto \(v_j^\perp\). Since \(i\ne j,j+1\)
+cyclically, one portion contains edge \(j+1\), the other edge \(j-1\).
+Both of these neighbors are nonparallel to \(v_j\).
+
+If one portion contains a whole marked list, reserve it to restore
+closure. In the other portion, vary the displacement of a whole list
+if available. Otherwise vary a nonparallel neighbor. Its length is
+free if auxiliary, and if it belongs to a split list we offset the
+change outside this portion in the same list. The reserved list
+then restores closure without altering the projected variation.
+At most two marked lists can be split. If neither portion has a whole
+list, we are in the planar case with a cut inside each list. Each
+portion then contains two consecutive nonparallel auxiliary edges.
+Change a nonparallel length in one and compensate using two independent
+directions in the other. Again the projection varies.
+
+Each incidence therefore imposes a proper affine constraint. Avoid
+the finitely many constraints simultaneously. Positive lengths and
+nonincidence also ensure that the vertices are distinct.
+\end{proof}
+
+\subsection{First hits and the topology of the table}
+
+\begin{lemma}[Realizing the contacts]\label{lem:table}
+Suppose a finite polygon has the nonincidence property of
+Lemma~\ref{lem:length}. At each vertex prescribe a smooth local
+hypersurface with a free side into which both the backward incoming
+and forward outgoing rays point strictly. A table realizes these
+contacts as successive first hits, also for nearby polygons satisfying
+the local laws. If \(d\ge3\) the boundary can be taken connected.
+\end{lemma}
+
+\begin{proof}
+In orthonormal coordinates \((\eta,\rho)\) at a vertex let \(\rho\)
+increase along the free normal. Write the contact as
+\(\rho=g(\eta)\), with \(g(0)=0\), \(Dg(0)=0\). Put
+\(\lambda=g(\eta)-\rho\). For small \(\delta>0\) set
+\(a=\delta^2/4,\ b=\delta^2\) and
+\[
+ \chi_{a,b}(s)=
+ \begin{cases}
+  0,&s\le a,\\
+  \exp\bigl(1-(b-a)/(s-a)\bigr),&s>a.
+ \end{cases}
+\]
+Remove from a large open ball containing the polygon the closed cap
+at each vertex given by
+\begin{equation}\label{eq:cap}
+ (2\lambda/\delta-1)^2+\chi_{a,b}(|\eta|^2)\le1 .
+\end{equation}
+Its front coincides with \(\lambda=0\) on \(|\eta|\le\delta/2\).
+If the depth derivative vanishes on the level, then
+\(|\eta|^2=b\) and \(\chi_{a,b}'(b)=1/(b-a)>0\). Thus the boundary
+is smooth. In depth coordinates the cap consists of intervals over a
+disk, collapsing at the rim. Its boundary is connected. The caps lie
+in disjoint small charts, so paths meeting them can be detoured in
+their exterior collars. The remaining open set is connected.
+
+On each of the two rays leaving a vertex the derivative of \(\rho-g\)
+is positive on a short initial interval. All other edges miss a
+sufficiently small chart by nonincidence. On deleting the short
+endpoint intervals, the remaining compact segments have positive
+clearance from the caps and the outer sphere. The endpoint inequalities
+and this clearance persist for nearby polygons. This proves the
+first-hit assertion.
+
+For \(d\ge3\) join the back of each cap to the outer sphere by a thin
+tube removed from the table. To construct the axes, choose unused disks
+on the backs and disjoint disks on the sphere. Start and end with short
+transverse collars. Join their inner ends by polygonal paths in the
+open set. Subdivide and perturb intermediate vertices to avoid the
+reference polygon, the other paths and self-intersections. Indeed, for
+a fixed point off a forbidden segment, endpoints that force the joining
+segment to meet it lie in an affine space of dimension at most two.
+The same argument, fixing one segment and varying a free endpoint of
+the other, excludes intersections of nonadjacent segments. Subdivision
+supplies free endpoints even near prescribed ends, and adjacent
+overlaps are excluded by avoiding collinearity. These finitely many
+closed exceptional conditions have empty interior. Round the corners
+in disjoint small balls. The resulting arcs have positive clearance
+from the reference flights.
+
+Take disjoint tubes thinner than these clearances. In collar coordinates
+\((y,t)\) with \(t>0\) on the free side, the remaining domain satisfies
+\(-t<0\) and \(a_0^2-|y|^2<0\) for tube radius \(a_0\). Smooth the
+maximum of these functions near their common rim using
+\(M_\varepsilon\) from Section~\ref{sec:oval}. The gradients are
+independent there and the weights are nonnegative with sum one, so the
+new zero level is regular. Each join deletes a disk from each of two
+distinct boundary components and joins the rims by
+\(S^{d-2}\times[0,1]\). Both punctured components and the cylinder
+are connected. After all joins the boundary is connected. A one-sided
+boundary chart meets only one component of the domain, so the adjacent
+component is locally constant along the boundary. Every component of a
+bounded open set has a boundary point. Hence the domain is connected
+as well. Shrinking the family preserves clearance from all the tubes.
+\end{proof}
+
+\subsection{Openness in the full section}\label{sec:open}
+
+Suppose the momenta of Lemma~\ref{lem:positions} lie on one smooth
+positively curved dual body, and use Lemma~\ref{lem:table} with free
+normal parallel to \(p_{\rm out}-p_{\rm in}\).
+The map from the parameters to one outgoing state has injective
+differential. Indeed, the next hit and the second intersection of the
+momentum line with the dual boundary are smooth by transversality.
+A variation killing one state therefore kills all subsequent states,
+in particular every momentum. Rank \(m\) on each patch kills all its
+active parameters, and every parameter occurs. The section has
+dimension \(2m\), so the inverse function theorem gives an open set.
+The disjoint vertex neighborhoods exclude every shorter return.
+Taking the union of its iterates gives an invariant open set.
+
+In local boundary coordinates \(\xi\) the tangential components
+\(\mu\) of the momentum are independent coordinates on the outgoing
+fiber by transversality. As in Section~\ref{sec:planarend}, short
+flights pull the canonical form back to
+\(\dd\tau+\sum_{i=1}^m\mu_i\,\dd\xi_i\). Its product with the \(m\)-th
+exterior power of its differential is a volume form. This proves the
+interior and measure assertions in every dimension.
+
+\section{A bounded period in higher dimensions}\label{sec:bounded}
+
+We now prove Theorem~\ref{thm:bounded}. Take \(d\ge3\) and \(m=d-1\).
+Here every momentum center is the corresponding reference velocity
+direction. We construct a separate dual patch at each of these points.
+
+\subsection{Transport between prescribed frames}
+
+Write an orthonormal frame as \((v,W)\), where \(W\colon\R^m\to v^\perp\)
+is an isometry. Denote the coordinate vectors of \(\R^m\) by \(b_l\).
+For a turn from \(v_{j-1}\) to \(v_j\) set
+\begin{equation}\label{eq:turn}
+ n_j=\frac{v_j-v_{j-1}}{|v_j-v_{j-1}|},\qquad
+ R_j=I-2n_jn_j^{\mathsf T},\qquad W_j=R_jW_{j-1}.
+\end{equation}
+Then \(R_jv_{j-1}=v_j\) and
+\(n_j\cdot v_j=-n_j\cdot v_{j-1}=|v_j-v_{j-1}|/2>0\).
+The linear parts of \(v_j+2W_j u\) match tangentially at the flat
+with normal \(n_j\). These reflections prescribe the first derivatives
+at the reference polygon.
+
+\begin{lemma}[Connecting frames]\label{lem:frames}
+Two frames whose first vectors are distinct modulo sign can be joined
+by at most \(7d\) reflections as in \eqref{eq:turn}. All first vectors
+are distinct modulo sign, and the intermediate ones may avoid any
+given finite list modulo sign.
+\end{lemma}
+
+\begin{proof}
+The required orthogonal map is a product of at most \(d\) reflections.
+Match the columns successively, reflecting in the normal given by the
+difference from the target and skipping equal columns. Each difference
+is orthogonal to the columns already matched.
+
+Append three groups of \(2d\) factors each. Initially each group pairs
+two successive reflections at each coordinate normal. Varying one
+normal \(e_i\) towards \(e_j\) with its partner fixed generates, up
+to sign, \(2(e_je_i^{\mathsf T}-e_ie_j^{\mathsf T})\) at the identity.
+These span the skew matrices. The product map of each group has
+surjective differential into \(SO(d)\) throughout a neighborhood of
+its paired tuple, so it admits local sections near the identity.
+The full product can have either determinant. The compensating
+change required of an intact group always has determinant \(+1\).
+
+Work in the local fiber with fixed full product. A cut between factors
+records the first vector of the frame there. Two cuts leave at least
+one group intact. If it is after both cuts, vary a reflection between
+them and compensate in that group. This fixes the earlier vector and
+varies the later one, since reflecting a fixed nonzero vector is
+nonconstant on every open set of normals. If the group is before both
+cuts, argue backwards from the prescribed terminal frame. If it lies
+between them, vary a factor outside the two cuts and compensate in
+the middle, computing the cuts from opposite ends. Such a factor
+exists unless the two cuts are precisely the prescribed endpoints.
+
+Thus coincidence up to sign is closed with empty interior. For one
+internal cut and a forbidden vector, use an intact group on one side
+and vary a factor on the other. Avoid these finitely many exceptional
+sets. Every reflection is now determined by the difference of its two
+successive first vectors, as in \eqref{eq:turn}.
+\end{proof}
+
+\subsection{The switches and the reference polygon}
+
+Place the switches in cyclic order
+\[
+ A_1,\ldots,A_m,\ B_1,\ldots,B_m .
+\]
+Use parameters \(t_i,z_i\) near zero and put \(s_i=1+z_i\).
+At \(A_i\) replace \(z_i\) by \(t_i\) in the active tuple \(u\), and at
+\(B_i\) replace \(t_i\) by \(z_i\). Each parameter occurs in precisely
+\(m\) blocks.
+
+At each switch choose orthogonal incoming and outgoing unit vectors
+\(a,b\). By rotating the pairs we can choose all endpoint directions
+distinct modulo sign. Complete the pair by an orthonormal list
+\(w_l\), \(l\ne i\), and set
+\[
+ W_{\rm in} b_i=-b,\qquad
+ W_{\rm out}b_i=\begin{cases}a&\text{at }A_i,\\-a&\text{at }B_i,\end{cases}
+ \qquad W_{\rm in}b_l=W_{\rm out}b_l=w_l\quad(l\ne i).
+\]
+Put
+\[
+ P(x)=(2x-x^2)a+(1-x^2)b,\qquad
+ C(u)=\sum_{l\ne i}\bigl(2u_lw_l-u_l^2(a+b)\bigr).
+\]
+The complement term \(C(u)\) is unchanged across the switch.
+Prescribe
+\begin{equation}\label{eq:endpoints}
+\begin{array}{c|cc}
+ &p_{\rm in}&p_{\rm out}\\ \hline
+ A_i & P(s_i)+C(u)&P(t_i)+C(u)\\
+ B_i & P(1+t_i)+C(u)&P(1-s_i)+C(u).
+\end{array}
+\end{equation}
+Since \(P(1+x)=a-2xb-x^2(a+b)\) and
+\(P(x)=b+2xa-x^2(a+b)\), each endpoint patch in its own active
+tuple has the form
+\begin{equation}\label{eq:endjet}
+                    v+2Wu-(a+b)|u|^2.
+\end{equation}
+The common complement disappears from the jump.
+
+\paragraph{Directions in a block.}
+Number its edges \(0,\ldots,n\) locally. Between the prescribed end
+frames we need room both to adjust the displacement and to match the
+quadratic terms in \eqref{eq:endjet}. After edge \(0\) insert the
+\(d+1\) unit directions of a regular simplex centered at zero. Reserve
+an index \(g\) strictly inside this list. Next insert \(m\) pairs.
+At the first index \(j_l\) of pair \(l\), choose a direction and
+propagate the frame to it by \eqref{eq:turn}. Set
+\begin{equation}\label{eq:near}
+ v_{j_l+1}=\cos\theta\,v_{j_l}+\sin\theta\,W_{j_l}b_l .
+\end{equation}
+Add one further direction. From that frame use Lemma~\ref{lem:frames}
+to reach the prescribed terminal frame.
+
+Choose the rotated simplices, first members of the pairs and extra
+directions for all blocks first, distinct modulo sign and avoiding all
+switch directions. The second members stay separated from all other
+pairs and fixed choices for a common sufficiently small \(\theta>0\).
+Finally choose the frame completions serially, avoiding all reserved
+and previously used directions. The last reflection includes the
+terminal direction, so each block has at most
+\[
+                 1+(d+1)+2m+1+7d=10d+1
+\]
+edges. Apply Lemma~\ref{lem:length} with the entire blocks marked,
+of total length one each. We may keep \(L_g>1/(2(d+1))\), since the
+initial simplex weights tend to \(1/(d+1)\) as all other lengths in
+the block tend to zero. The final choice imposes zero displacement
+only for the full polygon.
+
+\subsection{Matching the patches on a flat block}
+
+Write
+\[
+ H(u)=\tfrac13\sum_{u_i=t_i}t_i^4
+          -\tfrac13\sum_{u_i=z_i}(4z_i^3+z_i^4),
+\]
+where the sums use the labels of the slots. We seek patches
+\begin{equation}\label{eq:poly}
+ p_j(u)=v_j+2W_j u+\tfrac12 D_j|u|^2+E_jH(u)
+\end{equation}
+with endpoint data \(D_j=-2(a+b)\), \(E_j=0\) from the respective
+switches. Consecutive differences of the \(D_j\)'s and of the
+\(E_j\)'s must be parallel to the appropriate flat normals. We will
+arrange
+\begin{equation}\label{eq:polyconditions}
+ D_j\cdot v_j<0,\qquad
+ \sum_j L_jD_j\cdot v_j=-2,\qquad \sum_j L_jE_j\cdot v_j=1.
+\end{equation}
+The close pairs \eqref{eq:near} allow a bounded change in the terminal
+tangential component at a small cost in the radial components.
+
+Write \(D_j=-\kappa_j v_j+W_j\beta_j\) and set
+\[
+ T_j=\frac{W_j^{\mathsf T}n_j}{n_j\cdot v_j},\qquad
+ \beta_j=\beta_{j-1}+(\kappa_{j-1}-\kappa_j)T_j
+                   \quad(1\le j\le n).
+\]
+This recurrence is equivalent to flat matching. Indeed, replacing
+\(D_{j-1}\) by \(R_jD_{j-1}\) changes the difference only in the
+normal direction. In the new frame the difference has components
+\((\kappa_{j-1}-\kappa_j,\beta_j-\beta_{j-1})\), giving the formula.
+
+Start with all \(\kappa_j=2\) and the prescribed initial \(\beta_0\).
+Both endpoint radial coefficients are then correct. Vary only the
+\(m+1\) coefficients at \(j_1,\ldots,j_m,g\). The column for index
+\(j\) in the map to \((\beta_n,\sum L_j\kappa_j)\) is
+\begin{equation}\label{eq:column}
+ \binom{T_{j+1}-T_j}{L_j}.
+\end{equation}
+At the close turn, with \(v=v_{j_l}\), \(w=W_{j_l}b_l\), its normal
+is \(-\sin(\theta/2)v+\cos(\theta/2)w\). Reflection reverses this
+normal, so \(T_{j_l+1}=-\cot(\theta/2)b_l\). The terms
+\(T_{j_l},T_g,T_{g+1}\) stay bounded as \(\theta\) decreases because
+their turns are separated from zero. Eliminating the last row with
+the \(g\)-column leaves the matrix
+\[
+ -\cot(\theta/2)I_m+O(1).
+\]
+The bound is uniform over the chosen lengths by the lower bound on
+\(L_g\). No turn of a later frame completion enters these columns.
+Thus for small \(\theta\) we can attain the prescribed terminal
+\(\beta_n\) while keeping \(\sum L_j\kappa_j=2\). The change at
+each selected index, including \(g\) by the last row, is
+\(O(\tan(\theta/2))\), since the endpoint tangential components are
+bounded. All \(\kappa_j\) remain positive.
+
+For \(E_j=-\kappa_j^E v_j+W_j\beta_j^E\), start with zero data and
+use the same system with terminal tangential component zero. Impose
+\[
+          \sum_j L_j\kappa_j^E=-1,\qquad
+          \text{hence}\qquad \sum_j L_j E_j\cdot v_j=+1 .
+\]
+The two endpoint radial components stay zero. No positivity condition
+is needed for \(\kappa_j^E\). This proves \eqref{eq:polyconditions}
+and gives the block identity
+\begin{equation}\label{eq:blockaction}
+             \sum_j L_jp_j(u)\cdot v_j=1-|u|^2+H(u).
+\end{equation}
+Since \(H\) has zero two-jet at zero, the patch has derivative
+\(2W_j\) there and \(v_j\cdot D_u^2p_j(0)=-\kappa_j I_m\).
+Thus its normal derivative with outward orientation is positive
+definite on a neighborhood of the center.
+
+\subsection{Cylindrical contacts and cancellation}
+
+At \(A_i\) take \(U=s_i+t_i,\ V=s_i-t_i,\ \sigma=-1\), and at \(B_i\)
+take \(U=s_i-t_i,\ V=s_i+t_i,\ \sigma=1\). Define
+\[
+ N(U)=a-b+\sigma(U-1)(a+b),\qquad
+ f(U)=\tfrac m6(U^3-3U+2).
+\]
+By subtraction in \eqref{eq:endpoints}, \(p_{\rm in}-p_{\rm out}=VN(U)\).
+Both factors \(V\) are positive near the center. At the corresponding
+reference vertex \(Q\) use the cylinder
+\begin{equation}\label{eq:cylinder}
+ X=Q+\tfrac12[f-(U-1)f'](a-b)+\tfrac{\sigma}{2} f'(a+b)+\zeta,
+ \qquad \zeta\perp a,b .
+\end{equation}
+The two support identities are \(N\cdot(X-Q)=f\) and
+\(N'\cdot(X-Q)=f'\). At \(U=1,\zeta=0\) the contact is \(Q\).
+Since \(f''(1)=m\), the plane curve has nonzero velocity
+\(\sigma m(a+b)/2\) there. Its tangent and the free directions span
+\(N(U)^\perp\) nearby.
+
+Evaluating \eqref{eq:globalaction} first at \(Q_j\) gives the sum of
+\eqref{eq:blockaction} over all blocks. Moving the two contacts for
+index \(i\) adds, with \(s=s_i,\ t=t_i,\ z=z_i\),
+\begin{align*}
+ (s-t)f(s+t)+(s+t)f(s-t)
+   &=\tfrac m3(s^4-t^4-3s^2+3t^2+2s)\\
+   &=m(t^2+z^2)+\tfrac m3(4z^3+z^4-t^4).
+\end{align*}
+This cancels the \(m\) occurrences of each label in
+\eqref{eq:blockaction}. The action is identically \(2m\) for
+arbitrary free positions. The switch columns in \eqref{eq:endjet}
+satisfy Lemma~\ref{lem:positions}, and the central crossing signs
+follow from \(a\perp b\) at the switches and \eqref{eq:turn} at the
+flats. The lemma gives all the positions and positive flights.
+
+\subsection{A single dual body}\label{sec:support}
+
+For a strictly curved patch the normal \(n\) is a local coordinate.
+Its support \(H_j(n)\) satisfies
+\[
+ p=H_j n+\nabla_S H_j,\qquad D_n p=\nabla_S^2 H_j+H_j I ,
+\]
+by differentiating \(H_j=p\cdot n\). The second matrix, acting on
+the tangent space of \(S^{d-1}\), is the inverse of the positive
+normal derivative. Also \(H_j(v_j)=1\), \(\nabla_S H_j(v_j)=0\).
+Use disjoint geodesic balls around all the centers and their antipodes.
+On one such ball write \(G=H_j-1\) and use the logarithmic cutoff
+\(\psi\) of Section~\ref{sec:oval} in the geodesic distance \(r\)
+to its center. Then
+\[
+ G=O(r^2),\quad \nabla_S G=O(r),\quad
+ |\nabla_S\psi|=O(1/(Mr)),\quad |\nabla_S^2\psi|=O(1/(Mr^2)).
+\]
+The last bound uses the \(O(1/r)\) Hessian of distance in a small
+spherical ball. With \(H=1+\psi G\) we get
+\[
+ \nabla_S^2H+HI=(1-\psi)I+\psi(\nabla_S^2H_j+H_j I)+O(M^{-1}).
+\]
+The leading convex combination has a uniform positive lower bound
+on the finitely many small balls. Choose \(M\) large, copy the
+prescriptions at antipodes and set \(H=1\) elsewhere.
+
+The homogeneous extension \(F(x)=|x|H(x/|x|)\), \(F(0)=0\), has
+Hessian \((\nabla_S^2H+HI)/|x|\) on \(x^\perp\) and radial kernel.
+It is convex on all lines, including through zero by evenness and
+positivity. The identity for \(\dd^2(F^2/2)\) in Section~\ref{sec:oval}
+gives strong convexity. Its differential on each preserved normal
+chart is exactly the prescribed \(p\).
+
+\begin{proof}[Conclusion of the proof of Theorem~\ref{thm:bounded}]
+Apply Lemma~\ref{lem:table} and Section~\ref{sec:open}. We have \(2m\)
+blocks of at most \(10d+1\) flights each, and the disjoint contact
+neighborhoods give least period equal to the number of flights.
+For \(d=3\) the rational data in Section~\ref{sec:rational} meet the
+same hypotheses with block sizes \(12,12,13,13\), giving period \(50\).
+The boundary joins leave all these conclusions unchanged.
+\end{proof}
+
+\section{Smooth approximation in the plane}\label{sec:circular}
+
+The \(C^2\) estimate in Section~\ref{sec:convexlimit} uses two vanishing
+support data at the center of each shrinking interval. It does not
+control a third derivative. For smooth convergence we will keep a
+fixed finite set of patches and make many visits to each of a few
+of them. The endpoints at the two curved contacts will be exactly
+circular. This fixes the amount of action that each intervening block
+must supply.
+
+\subsection{Circular momenta at the switches}
+
+At each of two switches \(A,B\) choose a positively oriented
+orthonormal frame \(e,w\) and put
+\[
+ \beta=\pi/6,\qquad
+ P(u)=\cos(\beta-2u)e+\sin(\beta-2u)w.
+\]
+Use subscripts \(A,B\) to distinguish the frames, chosen so that the
+four central momenta are distinct modulo sign. For \(t\) near zero
+and \(s=\beta+z\) near \(\beta\), prescribe
+\[
+\begin{array}{c|cc|ccc}
+ &p_{\rm in}&p_{\rm out}&U&V&\sigma\\ \hline
+ A&P_A(s)&P_A(t)&s+t&s-t&-1\\
+ B&P_B(\beta+t)&P_B(\beta-s)&s-t&s+t&+1 .
+\end{array}
+\]
+The jump is \(2\sin V\,N(U)\), where
+\[
+ N(U)=\sigma\sin(U-\beta)e-\cos(U-\beta)w .
+\]
+In particular at the center the free side is in direction \(w\).
+For a reference vertex \(Q\) to be fixed later use
+\begin{equation}\label{eq:circlecontact}
+ \begin{aligned}
+ f(U)&=\tfrac12\bigl[\cos\beta\sin(U-\beta)-(U-\beta)\cos U\bigr],\\
+ X(U)&=Q+f(U)N(U)+f'(U)N'(U).
+ \end{aligned}
+\end{equation}
+Indeed \(f(\beta)=f'(\beta)=0\), \(f''+f=\sin U\) and
+\(X'=\sin U\,N'\). The two displacements contribute
+\[
+ H(t,s)=2\sin(s-t)f(s+t)+2\sin(s+t)f(s-t)
+\]
+to the action. To see how \(f\) separates the variables, put
+\(x=s+t,\ y=s-t\). Then
+\[
+ \partial_s\partial_t H
+  =2\bigl[\sin y\,(f''+f)(x)-\sin x\,(f''+f)(y)\bigr]=0.
+\]
+Thus \(H(t,s)=H(t,\beta)+H(0,s)\), since \(H(0,\beta)=0\).
+At the center the first derivatives vanish and the two pure second
+derivatives equal \(4\sin^2\beta=1\).
+
+Let \(R_\theta\) denote rotation by angle \(\theta\). The initial
+angular deviations for the blocks leaving \(A,B\) are \(-2t,2z\),
+respectively. For any block define its \emph{deficit} to be the
+decrease of the action on the reference displacements,
+\begin{equation}\label{eq:deficit}
+ \sum_{j\ \mathrm{in\ block}} L_j v_j\cdot
+                   \bigl(p_j(0)-p_j(\theta)\bigr).
+\end{equation}
+The two desired deficits are therefore
+\begin{equation}\label{eq:angular}
+ D_1(\theta)=H(-\theta/2,\beta),\qquad
+ D_2(\theta)=H(0,\beta+\theta/2).
+\end{equation}
+Both vanish to first order and have second derivative \(1/4\) at zero.
+For either one, write \(D=1-\cos\phi\) using the analytic germ
+\[
+ \phi(\theta)=2\arcsin\!\left(\theta\sqrt{\frac{D(\theta)}{2\theta^2}}\right).
+\]
+The quotient extends with value \(1/16\). With the positive square
+root, \(\phi(0)=0\) and \(\phi'(0)=1/2\). A total length one of
+circular flights at deviations \(\pm\phi(\theta)\) would give precisely
+\(D(\theta)\). We first explain how to reach these deviations.
+
+\subsection{Small changes with a prescribed iterate}
+
+We record the analytic argument in a form that also applies to
+several coordinates.
+
+\begin{lemma}[Iterative roots]\label{lem:roots}
+Let \(\phi\) be a real analytic germ at \(0\in\R^m\) fixing zero.
+Suppose \(A=D\phi(0)\) is symmetric positive definite and
+\(\|A\|<1,\ \|A^{-1}\|\|A\|^2<1\).
+There are real analytic local diffeomorphisms \(g_N\) fixing zero
+such that \(g_N^{\circ N}=\phi\) and \(g_N\to\id\) smoothly. On a
+common smaller ball the partial iterates \(g_N^{\circ j}\),
+\(0\le j\le N\), are uniformly bounded in each derivative.
+\end{lemma}
+
+\begin{proof}
+Extend the germ holomorphically and take
+\(\|A\|<c_0<\|A^{-1}\|^{-1/2}\). On a small complex ball
+\(|\phi(u)|\le c_0|u|\). The successive differences of
+\(h_j=A^{-j}\phi^{\circ j}\) satisfy, with \(y=\phi^{\circ j}(u)\),
+\[
+ |h_{j+1}(u)-h_j(u)|
+ =|A^{-(j+1)}(\phi(y)-Ay)|
+ \le C\|A^{-1}\|(\|A^{-1}\|c_0^2)^j|u|^2 .
+\]
+The holomorphic limit \(h\) has derivative \(I\) at zero and satisfies
+\(h\circ\phi=Ah\) by shifting the index. It is real on real inputs.
+Use the positive eigenvalues of \(A\) to define
+\[
+             g_N=h^{-1}\circ A^{1/N}\circ h .
+\]
+A ball about zero in the inverse chart is preserved by \(A^\tau\)
+for \(0\le\tau\le1\). Take a smaller source ball mapped strictly
+inside it by \(h\). The same formula with exponent \(j/N\) gives
+all partial iterates there. Cauchy estimates on a still smaller ball
+give the derivative bounds and smooth convergence as \(1/N\to0\).
+\end{proof}
+
+For \eqref{eq:angular} we have \(m=1,\ A=1/2\). We will realize one
+step \(g_N\) by changing just one momentum arc.
+
+\subsection{Four flat reflections and their reversal}
+
+For each block choose new unit vectors \(v,w_1,c,w_2\), distinct
+modulo sign. Use the successive reference momenta
+\[
+                         v,\ w_1,\ c,\ w_2,\ v .
+\]
+A flat between \(a,b\) has fixed normal parallel to \(b-a\).
+The circular momenta \(R_\xi a,R_{-\xi}b\) match tangentially,
+since the orthogonal reflection sending \(a\) to \(b\) reverses
+angular deviations. Change only the arc at \(w_1\). Define its
+momentum \(p_*(\xi)\) by
+\begin{equation}\label{eq:planarprojections}
+ \begin{aligned}
+ p_*(\xi)\cdot J(w_1-v)&=(R_\xi v)\cdot J(w_1-v),\\
+ p_*(\xi)\cdot J(c-w_1)&=(R_{g_N(\xi)}c)\cdot J(c-w_1).
+ \end{aligned}
+\end{equation}
+The two equations are independent because three distinct points of
+the circle cannot lie on a line. Thus \(p_*(0)=w_1\), and the arc
+converges smoothly to \(R_{-\xi}w_1\) on a fixed interval. The unit
+velocity direction at its center is its actual outward normal, which
+can tilt away from \(w_1\). The four reflections give the momenta
+\begin{equation}\label{eq:word}
+ R_\xi v,\quad p_*(\xi),\quad R_{g_N(\xi)}c,\quad
+ R_{-g_N(\xi)}w_2,\quad R_{g_N(\xi)}v .
+\end{equation}
+The last two reflections are ordinary circular ones. At the circular
+limit the two velocities at each turn have strictly opposite components
+along the jump. This persists for large \(N\).
+
+Read \eqref{eq:word} in reverse order to realize \(g_N^{-1}\).
+Starting at deviation \(\eta\) the altered arc is visited at
+\(p_*(g_N^{-1}(\eta))\). This reverses the order of the momenta
+without negating the velocities. We use different flat contacts,
+with the free sides reversed.
+
+\begin{figure}[!ht]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,>=Stealth,font=\small,line cap=round]
+ \draw[black!35] (0,0) circle (1.37);
+ \foreach \name/\ang/\lab in {v/196/v,a/107/w_1,c/44/c,b/273/w_2}{
+   \coordinate (\name) at (\ang:1.37);
+   \node at (\ang:1.72) {$\lab$};
+   \fill[ink] (\name) circle (1.65pt);
+ }
+ \foreach \start/\stop in {v/a,a/c,c/b,b/v}{
+    \draw[ink,thick] (\start)--(\stop);
+    \draw[ink,thick,-{Stealth[length=4pt]}] (\start)--($(\start)!.56!(\stop)$);
+ }
+ \draw[ochre,line width=2.2pt] (96:1.37) arc[start angle=96,delta angle=22,radius=1.37];
+ \begin{scope}[shift={(4.7,-1.32)}]
+  \draw[black!40,->] (-.15,0)--(7.98,0);
+  \draw[black!40,->] (0,-.08)--(0,3.08);
+  \draw[black!30,dashed] (0,2.58)--(7.5,2.58);
+  \draw[black!30,dashed] (0,1.29)--(7.5,1.29);
+  \node[left] at (0,2.58) {$h(\theta)$};
+  \node[left] at (0,1.29) {$h(\phi(\theta))$};
+  \foreach \j in {0,...,6}{
+   \pgfmathsetmacro{\yval}{2.58*pow(0.5,\j/6)}
+   \fill[ink] ({.45*\j},\yval) circle (1.55pt);
+   \fill[ink] ({7.5-.45*\j},\yval) circle (1.55pt);
+  }
+  \draw[ink,thick,domain=0:2.7,samples=32] plot (\x,{2.58*pow(0.5,\x/2.7)});
+  \draw[ink,thick,domain=4.8:7.5,samples=32] plot (\x,{2.58*pow(0.5,(7.5-\x)/2.7)});
+  \draw[ochre,densely dashed,thick] (2.7,1.29)--(4.8,1.29);
+  \foreach \xx in {2.7,4.8,7.5}{\draw[black!30] (\xx,0)--(\xx,1.18);}
+  \node[ink] at (1.35,.56) {$g_N$};
+  \node[ochre] at (3.75,.56) {central};
+  \node[ink] at (6.15,.56) {$g_N^{-1}$};
+  \node at (3.75,-.36) {successive visits to $v$};
+ \end{scope}
+\end{tikzpicture}
+\caption{The four turns in momentum space (left) use one altered
+arc at \(w_1\). At visits to \(v\) the conjugate angle is multiplied
+by \(2^{-1/N}\) per repetition and by \(2^{1/N}\) on the way back
+(right, six repetitions shown). The dashed middle interval joins the
+visits on either side of the central flights.}
+\label{fig:word}
+\end{figure}
+
+\paragraph{The itinerary of a block.}
+Choose all differently named centers in both blocks distinct modulo
+sign, including the switch centers. Repeated occurrences use exactly
+the same arc. An edge shared by two successive lists counts once.
+\begin{enumerate}
+\item From the starting momentum go to \(v\) by two ordinary reflections
+through a fresh intermediate direction. The deviation is still
+\(\theta\). Repeat \eqref{eq:word} \(N\) times to reach
+\(\xi=\phi(\theta)\) (Figure~\ref{fig:word}).
+\item Use eight reflections with centers \(v,r_1,\ldots,r_7,v\).
+The seven \(r_j\) are the central flights of total length one.
+Place \(v,r_1,r_2,r_3\) in order on a short counterclockwise arc.
+Choose \(r_4,r_5,r_6\) with zero strictly inside their triangle, and
+\(r_7\) freely. These open conditions allow finite avoidance.
+Initially the circular deviations alternate \(-\xi,+\xi,\ldots\),
+returning to \(+\xi\) at \(v\). We will correct the first two central
+arcs while keeping both ends fixed.
+\item Repeat the reversed sequence \(N\) times, recovering \(\theta\).
+Finish with two ordinary reflections in the first block and one in
+the second. These parities give exactly the terminal deviations
+\(-2t\) at \(B\) and \(-2z\) at \(A\).
+\end{enumerate}
+The first block has \(1+2+4N+8+4N+2=8N+13\) edges and the second
+has \(8N+12\). All flights outside the seven central ones in each
+block are auxiliary, including the endpoint flights and the visits
+to \(v\). As functions of the original block input, their momenta
+have bounded derivatives of every fixed order uniformly in \(N\).
+Indeed the reverse sequence visits the same partial iterates as the
+forward one, in reverse order. Lemma~\ref{lem:roots} controls them all.
+
+\subsection{The cost of the auxiliary flights}\label{sec:correction}
+
+Choose the actual unit normals \(v_j\) at the momentum centers for the
+reference velocities, including the tilted normal at \(w_1\) in each
+block. Consecutive directions remain nonparallel for large \(N\).
+Apply Lemma~\ref{lem:length} with the two seven-edge lists marked.
+Each gap contains consecutive nonparallel auxiliary directions.
+Keep the total auxiliary length below \(1/N\), with the central
+lengths bounded below independently of \(N\). This fixes the reference
+vertices up to translation.
+
+In one block let
+\begin{equation}\label{eq:auxiliary}
+ E(\theta)=\sum_{j\ \mathrm{auxiliary}} L_jv_j\cdot
+                       \bigl(p_j(0)-p_j(\theta)\bigr).
+\end{equation}
+Then \(E(0)=E'(0)=0\), since \(v_j\cdot p_j'(0)=0\) even at a
+tilted arc. For every fixed \(k\) the partial iterate bounds give
+\(\|E\|_{C^k}\le C_k/N\) on a common interval.
+The uncorrected block has deficit \(D+E\). We must \emph{increase}
+its central action by \(E\) without changing a reference velocity.
+
+Put \(r_0=v,\ n_j=r_j-r_{j-1}\) for \(1\le j\le3\), and set
+\[
+ A_0=\det(n_2,n_3)>0,\qquad B_0=-\det(n_1,n_2)<0 .
+\]
+The signs follow from the order on the short arc. The chord
+\(n_j\) points at the midpoint angle of its endpoints plus \(\pi/2\).
+The identity
+\[
+ A_0n_1-B_0n_3=\det(n_1,n_3)n_2
+\]
+shows that the following two changes preserve all three adjacent flat
+laws. Add to \(R_{-\xi}r_1,R_\xi r_2\), respectively,
+\begin{equation}\label{eq:adjustment}
+ \begin{gathered}
+ A_0 n_1\psi(\xi),\qquad B_0 n_3\psi(\xi),\\
+ \psi(\xi)=
+ \frac{E(\phi^{-1}(\xi))}
+ {L_{r_1}A_0\,r_1\cdot n_1+L_{r_2}B_0\,r_2\cdot n_3}.
+ \end{gathered}
+\end{equation}
+Here \(L_{r_j}\) is the length of that unique central edge.
+Since \(r_1\cdot n_1>0\) and \(r_2\cdot n_3<0\), the denominator
+is bounded below by a fixed positive constant. Thus \(\psi\) and
+its first derivative vanish at zero, and
+\(\|\psi\|_{C^k}=O_k(1/N)\) in a fixed smaller chart.
+The reference normals and lengths are unchanged. At
+\(\xi=\phi(\theta)\) the two added terms contribute exactly \(E(\theta)\)
+to the central action. The total deficit is now
+\(1-\cos\phi(\theta)-E(\theta)+E(\theta)=D(\theta)\).
+
+\subsection{Passing from local momentum patches to norms}\label{sec:radial}
+
+The centers used here are momentum points, even when their normals
+tilt. The coordinate for the altered arc at \(w_1\) is the incoming
+angle of an individual four-reflection sequence. At \(r_1,r_2\) it is
+the central angle \(\xi=\phi(\theta)\). A repeated visit only
+reparametrizes the same germ. In these intrinsic arc variables the
+limiting angular derivatives are \(\pm1\). For example the limiting
+derivative at zero for the first corrected arc in the original input
+\(\theta\) would instead be \(-\phi'(0)=-1/2\).
+
+We give the extension argument also for use in higher dimensions.
+Suppose a fixed finite set of unit momentum centers, distinct modulo
+sign, carries patches converging smoothly in fixed intrinsic charts
+to parametrizations of the unit sphere. Radial projection of each
+patch tends to a local diffeomorphism. Invert on smaller fixed
+spherical neighborhoods to obtain radial graphs converging smoothly
+to radius one. Multiply the radial deviations from one by fixed
+smooth cutoffs supported on disjoint neighborhoods and equal to one
+on smaller ones. Copy at antipodes. The resulting even radial function
+\(R\) tends to one in every derivative.
+
+The surface \(R(\omega)\omega\) has positive curvature for large \(N\)
+by \(C^2\) convergence. Its outward normal map
+\[
+ \nu(\omega)=\frac{R\omega-\nabla_S R}{\sqrt{R^2+|\nabla_S R|^2}}
+\]
+tends smoothly to the identity. It is a local diffeomorphism and,
+by compactness and degree one, a diffeomorphism of the sphere.
+The inverses converge smoothly by local inversion on a finite cover.
+For \(n=\nu(\omega)\) the support is
+\(H(n)=n\cdot R(\omega)\omega\), since a maximizer must have that
+outward normal. Hence \(H\to1\) smoothly. Section~\ref{sec:support}
+gives the corresponding strongly convex norms. For each fixed
+itinerary restrict the parameters so that every visit stays inside
+a retained patch. These parameter neighborhoods may shrink with \(N\).
+
+\begin{proof}[Conclusion of the proof of Theorem~\ref{thm:plane}]
+The deficits \(D_1(-2t)+D_2(2z)\) equal \(H(t,s)\) from the switch
+displacements. The action is constant at its positive central value
+\(\sum L_j v_j\cdot p_j(0)\). From each prescribed switch position
+intersect successive momentum normals with the next flat, as in
+\eqref{eq:forward}. The denominator is nonzero because the patch
+is immersed and the ray is transverse. Differentiating the action
+in \(t\) leaves just the last normal equation of the first block
+with factor \(-2\), and differentiating in \(s\) leaves that of the
+second with factor \(2\). Both final chords therefore close. Their
+orientations and all crossing signs persist by continuity, since
+the central ordered pairs come from finitely many transverse types.
+Apply Lemma~\ref{lem:table}, using the free normal parallel to
+\(p_j(0)-p_{j-1}(0)\) at every flat.
+
+The contact parametrizations satisfy
+\[
+  X_A'(\beta)=-\sin\beta\,e_A,\qquad
+  X_B'(\beta)=+\sin\beta\,e_B .
+\]
+In the state \((X_A(s+t),P_A(t))\), the momentum differential first
+forces \(\delta t=0\) for a variation in the kernel, and the position
+differential then forces \(\delta s=0\). This proves openness in the
+two-dimensional section. The disjoint vertex neighborhoods give the
+claimed least periods. Since the least periods are \(16N+25\) and
+the tables vary, this argument gives no conclusion about a fixed
+regular Euclidean return map.
+\end{proof}
+
+\section{Smooth approximation in higher dimensions}\label{sec:highsmooth}
+
+Fix \(d\ge3\), \(m=d-1\). At a frame \((v,W)\) use the spherical chart
+\begin{equation}\label{eq:spherical}
+ S_{v,W}(u)=v\sqrt{1-|u|^2}+Wu,\qquad
+             u\in\R^m,\quad |u|<1\ \text{near zero}.
+\end{equation}
+Ordinary flat reflections transporting the frame by \eqref{eq:turn}
+preserve the tuple \(u\). We need a positive definite deficit in all
+\(m\) variables of every block, although a curved contact changes
+only one variable at a time.
+
+\subsection{Sharing the switch contributions}
+
+Use the cyclic order
+\[
+                       A_1,B_1,A_2,B_2,\ldots,A_m,B_m .
+\]
+The independent parameters are \(T_i,Z_i\), \(1\le i\le m\).
+In block \(A_iB_i\) use \(u=Z\) with slot \(i\) replaced by \(T_i\).
+In each block \(B_iA_{i+1}\), with cyclic subscripts, use \(u=Z\).
+For the two switches of pair \(i\) set
+\[
+ \rho_i=\sqrt{1-\sum_{l\ne i} Z_l^2},\qquad
+ t_i=\tfrac12\arcsin(T_i/\rho_i),\qquad
+ z_i=\tfrac12\arcsin(Z_i/\rho_i).
+\]
+These angles are functions of the parameters. The slots themselves
+are always the original \(T_i,Z_i\).
+
+At each switch take the circular construction of
+Section~\ref{sec:circular} in its own oriented two-plane with
+\(t=t_i,\ s=\beta+z_i\). Choose all endpoint centers distinct modulo
+sign. Multiply the planar momenta by \(\rho_i\) and add the same vector
+\(\sum_{l\ne i}Z_l w_l\) on both sides, using an orthonormal basis of
+the plane complement. These are precisely the charts
+\eqref{eq:spherical}. Indeed for \(x=T_i\) or \(Z_i\) and
+\(2\gamma=\arcsin(x/\rho_i)\) we have
+\[
+ \rho_i\sin(2\gamma)=x,\qquad
+ \rho_i\cos(2\gamma)=\sqrt{1-\sum_{l\ne i}Z_l^2-x^2}.
+\]
+Writing \(J\) for the positive quarter-turn in the corresponding
+plane, column \(i\) is \(-Jv\) on both incoming sides and on departure
+from \(A_i\), and \(+Jv\) on departure from \(B_i\). The other columns
+are the common \(w_l\) at each switch.
+
+Take the contact \eqref{eq:circlecontact} in the plane and add a free
+vector in its complement. The perpendicular components cancel in the
+jump. The \emph{same} factor \(\rho_i\) scales the two planar jumps,
+so the displacement contribution from the pair is
+\[
+             \rho_i D_1(-2t_i)+\rho_i D_2(2z_i).
+\]
+Assigning the first term alone to \(A_iB_i\) would leave a degenerate
+quadratic form in the other slots. Transfer a small quadratic term
+from the connecting blocks. With \(\epsilon=1/(16m)\), prescribe
+\begin{equation}\label{eq:allocation}
+ \begin{aligned}
+ A_iB_i:\quad D(u)&=\rho_i D_1(-2t_i)+\epsilon\sum_{l\ne i} Z_l^2,\\
+ B_iA_{i+1}:\quad D(Z)&=\frac1m\left(\sum_{j=1}^m\rho_j D_2(2z_j)
+                                  -(m-1)\epsilon |Z|^2\right).
+ \end{aligned}
+\end{equation}
+Each depends only on its active tuple. The added terms sum to
+\((m-1)\epsilon |Z|^2\), exactly the amount subtracted in total.
+Both types are analytic with zero value and gradient at zero.
+By \eqref{eq:angular} the first Hessian is diagonal with entry
+\(1/4\) in slot \(i\) and \(2\epsilon\) elsewhere. The second is
+\[
+ \frac{1/4-2(m-1)\epsilon}{m}I_m=\frac{m+1}{8m^2}I_m .
+\]
+Thus all the assigned deficits have positive definite Hessian.
+
+\subsection{From a deficit to changes of one coordinate}
+
+Choose a common large central length \(L_*\). For each deficit \(D\)
+we claim that a local analytic diffeomorphism \(\phi\) realizes
+\begin{equation}\label{eq:factorD}
+               D(u)=L_*\bigl(1-\sqrt{1-|\phi(u)|^2}\bigr).
+\end{equation}
+Put \(G=2D/L_*-(D/L_*)^2\). The integral Taylor formula gives
+\[
+ G(u)=u^{\mathsf T}C(u)u,\qquad
+ C(u)=\int_0^1(1-t)\nabla^2 G(tu)\,\dd t,\qquad
+ C(0)=\nabla^2D(0)/L_* .
+\]
+The symmetric matrix \(C\) is analytic. The positive square root is
+analytic locally by the implicit function theorem, since the
+derivative \(X\mapsto AX+XA\) of squaring at a positive definite
+matrix \(A\) is invertible. In an eigenbasis it multiplies entries
+by sums of positive eigenvalues. Take \(\phi(u)=C(u)^{1/2}u\).
+Then \(|\phi(u)|^2=G(u)\) and \(1-D/L_*>0\) near zero, proving
+\eqref{eq:factorD}.
+
+Here \(A=D\phi(0)=C(0)^{1/2}\). If \(a,b\) are the smallest and largest
+eigenvalues of \(\nabla^2D(0)\), then
+\[
+ \|A\|=\sqrt{b/L_*},\qquad
+ \|A^{-1}\|\|A\|^2=\frac{b}{\sqrt{aL_*}} .
+\]
+Choose \(L_*>\max(b,b^2/a)\) for every block. Lemma~\ref{lem:roots}
+now gives \(g_N\) with \(g_N^{\circ N}=\phi\).
+
+Write \(G_l\) for the map whose first \(l\) components are those of
+\(g_N\) and whose remaining components are those of the identity,
+\(0\le l\le m\). Then
+\[
+ F_l=G_l\circ G_{l-1}^{-1},\qquad
+                 F_m\circ\cdots\circ F_1=g_N .
+\]
+Each \(F_l\) fixes all slots except \(l\), though its changed component
+may depend on every slot. Using the exponent \(1/N\) as a real
+parameter near zero in the inverse function theorem gives common
+smaller neighborhoods for these maps and their inverses. The factors
+converge smoothly to the identity. Partial compositions during the
+\(N\) repetitions have the form \(G_l\circ g_N^{\circ j}\), with
+uniform bounds in every derivative after shrinking once.
+
+\subsection{The two spherical projection equations}
+
+Choose a new base frame \((v,W)\) for the block. For a given \(l\)
+let \(\Pi=\operatorname{span}(v,Wb_l)\), with quarter-turn \(J_\Pi\).
+Choose the list \(v,w_1,c,w_2,v\) in its unit circle. Write
+\((c,\widetilde W)\) for the third frame, obtained by the first two
+ordinary central reflections. In the input tuple \(u\) of this
+individual change put
+\[
+ y=\sum_{k\ne l}u_kWb_k,\qquad
+ P=S_{v,W}(u),\qquad P'=S_{c,\widetilde W}(F_l(u)).
+\]
+The ordinary reflections fix \(\Pi^\perp\) pointwise and \(F_l\)
+preserves the other slots. Hence \(P,P'\) have the same perpendicular
+projection \(y\). Write the second momentum as \(y+x\) with
+\(x\in\Pi\) and solve
+\begin{equation}\label{eq:sphericalprojections}
+\begin{aligned}
+x\cdot J_\Pi(w_1-v)&=(P-y)\cdot J_\Pi(w_1-v),\\
+x\cdot J_\Pi(c-w_1)&=(P'-y)\cdot J_\Pi(c-w_1).
+\end{aligned}
+\end{equation}
+In particular,
+\[
+ |P-y|=|P'-y|=\sqrt{1-|y|^2}
+                     =\sqrt{1-\sum_{k\ne l}u_k^2}.
+\]
+The common planar radius depends on the other coordinates. Together
+with the common projection \(y\), \eqref{eq:sphericalprojections}
+gives all \(d-1\) tangential equalities at each of the first two flats.
+The coefficient matrix is constant and invertible as in
+\eqref{eq:planarprojections}, and \(x(0)=w_1\). At \(F_l=\id\) the
+ordinary reflected spherical patch solves the equations. Thus the
+altered patch converges to that immersion in every derivative on a
+fixed chart.
+
+The two remaining ordinary reflections carry the new tuple unchanged.
+The product of all four central reflections preserves orientation in
+\(\Pi\), fixes \(v\) and fixes \(\Pi^\perp\) pointwise. It is the
+identity. The exit is therefore \(S_{v,W}(F_l(u))\).
+Different coordinate planes at this base intersect only in \(\R v\),
+so all intermediate centers can be chosen distinct modulo sign.
+Combine the \(m\) changes in order and repeat \(N\) times to reach
+\(\phi(u)\) from the original block input \(u\). After the central
+flights, reverse the entire sequence, including the order of the
+coordinate changes. Each inverse uses the same altered patch evaluated
+at its recovered forward input. This restores \(u\) exactly.
+
+\subsection{Positive lengths and the final correction}
+
+Join the starting frame of each block to its base frame and the base
+frame to its terminal frame by Lemma~\ref{lem:frames}.
+For the central flights start at \(v\), take three new directions
+\(r_1,r_2,r_3\) in order along a short oriented circle arc through
+\(v\), then a new regular simplex of \(d+1\) directions. Complete the
+path from the last simplex frame back to the base frame by the same
+lemma. The central list consists of the intervening edges strictly
+between these visits to \(v\). Fix all switch, base, four-reflection,
+short-arc and simplex centers first. Complete the frame paths serially
+with finite avoidance. Each application of the lemma has distinct
+endpoints modulo sign. The only reuses of centers are visits to
+identical patches, and a shared edge at a junction is counted once.
+All distinct centers and the central lists are independent of \(N\).
+
+Assign each central list total length \(L_*\) and give the auxiliary
+edges positive lengths of combined sum less than \(1/N\).
+Use the actual unit normals at the momentum centers. Consecutive
+directions remain nonparallel by convergence at the finitely many
+types of turns. There are \(2m\ge4\) central lists, so
+Lemma~\ref{lem:length} gives closure, nonincidence and a uniform
+positive lower bound on the individual central lengths.
+
+Before correction each central momentum has spherical coordinates
+\(\xi=\phi(u)\) in its transported frame. Its projection onto its own
+center is \(\sqrt{1-|\xi|^2}\), so \eqref{eq:factorD} gives the desired
+central deficit. Compute the auxiliary deficit \(E(u)\) by
+\eqref{eq:auxiliary} in the original tuple, including every visit on
+the return. The true normals annihilate all columns of the respective
+momentum derivatives. Thus \(E(0)=0,\ DE(0)=0\) and the bounds on
+partial compositions give \(\|E\|_{C^k}\le C_k/N\).
+Use exactly \eqref{eq:adjustment} at \(r_1,r_2\) with determinants
+in their oriented plane and \(\xi\in\R^m\). The determinant identity
+in that plane makes the three successive changes parallel to the three
+full normals in \(\R^d\). The entire flat law is preserved. The
+correction has zero value and derivative at zero, tends smoothly to
+zero on a fixed smaller ball, and increases the central action by
+\(E(u)\). Hence the deficit of the whole block is \(D(u)\).
+
+\begin{proof}[Proof of Theorem~\ref{thm:sphere}]
+Use the input tuple of an individual coordinate change as the chart
+at its altered second momentum, and \(\xi=\phi(u)\) at the two
+corrected central momenta. In these charts the patches converge
+smoothly to spherical ones at a fixed finite set of momentum centers.
+Repetitions only reparametrize them. Section~\ref{sec:radial} gives
+a single even dual body for each large \(N\), with support tending
+to one in \(C^\infty(S^{d-1})\).
+
+The sum of \eqref{eq:allocation} equals the contribution of all the
+switch displacements, so \eqref{eq:globalaction} is constant before
+the positions are solved. In Lemma~\ref{lem:positions} use the
+Jacobians \(M_j\) in the \emph{original block tuple}, including the
+derivatives of all partial coordinate changes. These matrices have
+rank \(m\) by immersion in the intrinsic charts and invertibility of
+the changes. At flats the transport identity follows by differentiation
+of tangential matching even when \(M_j\) is far from an orthonormal
+frame. At switches the endpoint charts are exactly \eqref{eq:spherical}
+in the original variables. Their unchanged columns agree, and the
+switched columns lie in the switch plane. In
+\eqref{eq:dependencies} the constraint for \(T_i\) sums slot \(i\)
+on \(A_iB_i\), and that for \(Z_i\) sums slot \(i\) on all other
+blocks. The scalar supports remain disjoint.
+
+Strict crossing holds at the spherical limit and persists at the
+tilted patches by the finite set of ordered types. The position lemma
+now gives positive flights. Lemma~\ref{lem:table} with its boundary
+joins and the argument of Section~\ref{sec:open} give a connected
+boundary and an open family in the full collision section for each
+large \(N\).
+\end{proof}
+
+\paragraph{The ellipsoidal case.}
+All the extensions can leave an open spherical patch unchanged.
+An ellipsoid agreeing with the unit sphere on such a patch is the
+sphere, by equality of quadratic forms. In the polygon construction
+the endpoint radius in \eqref{eq:radius} is \(\sec^2\alpha\ne1\).
+In \eqref{eq:endjet} the normal second derivative is \(-2I_m\),
+whereas a spherical patch with derivative \(2W\) would give
+\(-4I_m\). In the iterative constructions a spherical dual body would
+return the input coordinates unchanged after the ordinary four
+reflections, contradicting the prescribed nonidentity iterate.
+Thus none of the examples reduces to the Euclidean case by a linear
+change of variables.
+
+\section{Two exact examples}\label{sec:checks}
+
+\subsection{The nonagon}
 The script verifies identities in two variables by exact arithmetic and certifies strict inequalities at the central configuration.
 Write \(\rho=2\cos(\pi/18)\). The triple-angle identity
 gives \(\rho^3-3\rho=\sqrt3\). Its minimal polynomial is
@@ -653,7 +1898,7 @@ the nonagon, the central curvature and transversality data,
 the momentum identities \eqref{eq:flat}--\eqref{eq:jumps} and the support identities
 \(D_j\cdot X_j=f\), \(D_j\cdot X_j'=0\), \(D_j\cdot X_j''=-aU\).
 With the seven free contacts at \(q_j\), it verifies \(\A=9\) and both
-sums in \eqref{eq:stationary}. Sections~3 and~4 derive the cubic and
+sums in \eqref{eq:stationary}. Sections~\ref{sec:curves} and~\ref{sec:closure} derive the cubic and
 justify these identities for arbitrary choices on the seven lines.
 
 The script checks that the denominators in \eqref{eq:forward} are nonzero
@@ -664,6 +1909,80 @@ independently of the forward intersections. At the center the script
 also verifies the signed Jacobian factors \(-a/h\) and \(h\) and their product \(-a\).
 The extensions, persistence of signs, first collisions and openness
 are proved analytically above.
+
+\subsection{Fifty flights in three dimensions}\label{sec:rational}
+
+Here we specify rational data for Theorem~\ref{thm:bounded} so that
+no generic choices of frames or lengths are needed. For a positive
+integer \(k\) let \(\mathcal H_k\) be the ordered frame obtained by
+reflecting the coordinate frame in the plane normal to
+\((k+1,2k+5,k^2+7)\). A reflection with rational normal \(n\ne0\)
+uses \(x\mapsto x-2n(n\cdot x)/(n\cdot n)\), so no square roots
+are required.
+
+Number the switches \(A_1,A_2,B_1,B_2\) by \(i=0,1,2,3\) and take
+their triples \((a,b,w)\) from \(\mathcal H_{i+1}\).
+Use the endpoint columns of Section~\ref{sec:bounded}, with \(w\)
+in the unchanged slot, and the tuples \eqref{eq:fourtuples}. Take
+successive switch positions
+\[
+ \tfrac1{1000}(0,0,0),\quad \tfrac1{1000}(10,0,0),\quad
+ \tfrac1{1000}(10,10,2),\quad \tfrac1{1000}(0,10,-3).
+\]
+Starting at the outgoing frame of switch \(i\), build its block as
+follows, using \eqref{eq:turn} at each specified new direction.
+
+\begin{enumerate}
+\item For \((a',b',c')=\mathcal H_{10+i}\), take
+\(a',b',c',-(a'+2b'+2c')/3\). This unit tetrahedron has barycentric
+coordinates \((1,2,2,3)/8\) at zero. These replace the equal weights
+of the regular simplex.
+\item For \(l=1,2\) take column \(l+1\) of \(\mathcal H_{20+3i+l}\)
+and then the close turn \eqref{eq:near} with
+\(\tan(\theta/2)=1/500\). Thus \(T_{j_l+1}=-500b_l\).
+Next take column two of \(\mathcal H_{40+i}\).
+\item If the frame orientation differs from the target incoming
+orientation, take column three of \(\mathcal H_{50+i}\).
+Match the second and third columns of the target successively by
+reflecting in their differences from the current columns.
+The remaining first column agrees by orientation.
+\end{enumerate}
+With local numbering from zero, set \(L_j=(j+1)/10000\) outside
+the tetrahedron. Solve for its four lengths using the prescribed
+displacement between switches and total one. Use \(g=2\) in
+\eqref{eq:column} and the two close pairs to solve for \(D_j,E_j\)
+as in \eqref{eq:polyconditions}.
+
+The program \texttt{verify/verify\_d3.py} implements these instructions
+over \(\mathbb Q\). The block sizes are \(12,12,13,13\), with switches
+at indices \(0,12,24,37\). It checks the frame and coefficient laws,
+the weighted projections, positive lengths, the strict radial signs
+and closure at the four prescribed positions. It tests all
+\(\binom{50}{2}=1225\) pairs of reference directions for parallelism
+and all \(50\cdot48=2400\) nonincident vertex--line pairs.
+The position system has \(46\cdot2+4=96\) free coordinates and
+\(100\) scalar rows. Reduction modulo the prime \(1\,000\,000\,007\)
+gives \(96\) pivots at the center. The denominators are units there,
+so the nonzero minor certifies full column rank over \(\mathbb Q\).
+
+For a separate propagation test the script specializes
+\((t_1,t_2,z_1,z_2)\) to
+\[
+                    (0,0,0,0),\qquad 10^{-12}(1,-2,3,-4).
+\]
+Summing the two rows of \eqref{eq:residual} componentwise along
+each block eliminates all free flat displacements by tangential
+matching. Each resulting scalar equation determines one switch
+coordinate, and the two determinations agree. With the switches
+fixed, the script intersects successive normal lines with the flats
+and tests all chord equations, including the last chord of each block
+against its prescribed endpoint. For each sample it checks immersion
+on every flight, all \(2400\) nonincidences, the crossing and curvature
+signs, positive orientation and action \(4\). The checks on these two
+tuples are finite. The open neighborhood follows from
+Lemma~\ref{lem:positions} and the strict inequalities at the center.
+The global extensions, the general dimension arguments and both
+convergence results are analytic.
 
 \section*{Author contributions and use of AI}
 Peiwei Wu and Qian Peng conceived the research program, shaped the mathematical framework and proof strategy, and take responsibility for the content of the paper. An AI assistant (Antigravity) contributed to proof exploration, verification scripting, and manuscript drafting.

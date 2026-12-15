@@ -1,28 +1,42 @@
-# An open set of periodic orbits in a smooth convex Minkowski billiard
+# Open sets of periodic orbits in smooth Minkowski billiards
 
 [Peiwei Wu](https://orcid.org/0009-0008-3096-1669) and [Qian Peng](https://orcid.org/0009-0009-2486-2485)  
-Correspondence to [Qian Peng](mailto:qianpeng@student.unimelb.edu.au)
+Corresponding author [Qian Peng](mailto:qianpeng@student.unimelb.edu.au)  
+Version 2.0.0 · December 16, 2026 · [Citation metadata](CITATION.cff)
 
-[Read the paper](main.pdf) · [LaTeX source](main.tex) · [Exact verification](verify/verify.py) · [Run log](verify/VERIFIED.log)
+[Paper](main.pdf) · [LaTeX source](main.tex) · [Run both checks](verify/verify.sh) · [Run log](verify/VERIFIED.log)
 
-## The result
+## Main results
 
-We construct a reversible norm on the plane whose unit circle is smooth with everywhere positive curvature. On a bounded convex table with globally smooth boundary, the ninth iterate of the Minkowski billiard map fixes a nonempty open set pointwise. Every trajectory in the family is transverse, has least period nine and has Minkowski perimeter nine. The periodic sets have positive measure on the collision section and in the unit interior phase space.
+For every $d\ge 2$, there are smooth reversible strongly convex norms converging to the Euclidean norm in $C^\infty(S^{d-1})$ for which the billiard map on a suitable table has an open family of regular periodic orbits. Every table is bounded and connected with smooth boundary. Each family fills an open subset of the full $2(d-1)$-dimensional outgoing section and gives a positive-measure set of periodic interior states.
 
-The two chains of a reference nonagon carry independent momentum parameters. At their common endpoints a cubic support function separates the signed action into two one-variable terms. Corrections to the momenta along the straight contacts make the action constant. Its two derivatives then force both chains to close.
+| Theorem | Dimension and table | Conclusion |
+| --- | --- | --- |
+| 1a | Plane, convex | Least period nine and Minkowski perimeter nine. The trajectories meet two curved arcs and seven straight segments. |
+| 1b | $d\ge3$, connected boundary | Least period at most $2(d-1)(10d+1)$. A rational construction in dimension three has 50 flights. |
+| 1c | Plane, convex | $C^2(S^1)$ convergence of the norms, with least periods $4n+1$ for $n\ge2$. |
+| 1c | Plane, interior obstacles | $C^\infty(S^1)$ convergence of the norms, with least periods $16N+25$ for sufficiently large $N$. |
+| 1d | $d\ge3$, connected boundary | $C^\infty(S^{d-1})$ convergence of the norms. |
 
-The trajectories meet two strictly convex arcs and seven straight segments. The construction leaves the strictly convex table case open.
+The tables and the periods vary in the approximation results. These constructions leave open the exactly Euclidean case, the strictly convex table case and smooth approximation with convex tables.
+
+## Construction
+
+The reflection law fixes tangential momentum at each contact. We prescribe the momenta first and make the signed action constant before solving for the impact positions. Its derivatives force the final chords in the planar construction and identify the dependent equations of the full position system in higher dimensions.
+
+For smooth approximation, a sequence of four flat reflections changes the momentum coordinates slightly. Repeating the sequence produces a prescribed change, and reversing it restores the input coordinates. Two central flights account exactly for the action of every short auxiliary flight. Only a fixed finite set of momentum patches needs to be perturbed.
 
 ## Reproduction
 
-The verifier requires Python 3.8 or later with assertions enabled and uses only the standard library. Run it from the repository root.
+Run the following commands from the repository root. The verification programs require Python 3.8 or later with assertions enabled and use only the standard library.
 
 ```sh
-python3 verify/verify.py
+./verify/verify.sh
+tectonic main.tex
 ```
 
-On macOS and Linux, `./verify/verify.py` runs the same checks using `python3` on your `PATH`. The [run log](verify/VERIFIED.log) records the output and exit status of both commands.
+The [planar program](verify/verify.py) checks the nonagon in $\mathbb{Q}(\rho)[t,z]$, where $\rho=2\cos(\pi/18)$. It tests the momentum and support identities, constant action, both stationarity sums, the two independently prescribed terminal chords after clearing denominators, central signs and the section Jacobian.
 
-The [verifier](verify/verify.py) works in $\mathbb{Q}(\rho)[t,z]$ with $\rho=2\cos(\pi/18)$ and $z=s-1$. The geometric ratio is $r=b/c$. The script checks the reference geometry, central signs, and momentum and support identities. With the seven free contacts at $q_j$, it verifies the constant action and both stationarity sums. It also propagates the two chains with denominators cleared and tests each closing chord against its prescribed endpoint. At the center it verifies the signed Jacobian factors $-a/h$ and $h$ and their product $-a$.
+The [three-dimensional program](verify/verify_d3.py) constructs the 50-flight polygon over $\mathbb{Q}$, checks the flat coefficient laws and reference geometry, and certifies rank 96 for the 100 scalar position equations by reduction modulo a prime. It propagates the center and $10^{-12}(1,-2,3,-4)$ in the order $(t_1,t_2,z_1,z_2)$. At both samples it tests every chord, immersion on every edge, all 2,400 nonincident vertex–line pairs, crossing and curvature signs, positive orientation and action four.
 
-Sections 5 and 6 give the analytic arguments for smooth extension, convexity, first collisions, openness and positive measure. The proof in the paper is self-contained. To rebuild the paper, run `tectonic -X compile main.tex` from the repository root.
+Section 11 specifies the finite checks. The existence of open neighborhoods, the global norm and table constructions, connectedness of the boundary in higher dimensions and convergence of the norms are proved analytically.

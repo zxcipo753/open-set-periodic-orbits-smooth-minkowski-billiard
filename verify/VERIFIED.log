@@ -1,15 +1,10 @@
-$ python3 verify/verify.py
+$ ./verify/verify.sh
 PASS  exact real algebra, nonagon, distinct central directions modulo sign
 PASS  nine positive central curvature magnitudes, seven flat reflection laws, two edge sums
 PASS  curved normals, constant action 9, both stationarity sums, central Jacobian -a
 PASS  both terminal chord equations hold identically after forward intersection
 Exact checks complete. Smooth gluing and continuity arguments are analytic.
-Exit status 0
-
-$ ./verify/verify.py
-PASS  exact real algebra, nonagon, distinct central directions modulo sign
-PASS  nine positive central curvature magnitudes, seven flat reflection laws, two edge sums
-PASS  curved normals, constant action 9, both stationarity sums, central Jacobian -a
-PASS  both terminal chord equations hold identically after forward intersection
-Exact checks complete. Smooth gluing and continuity arguments are analytic.
+PASS  d=3 rational witness, 50 flights, all flat coefficient laws, signs and nonincidences
+PASS  exact free-position rank 96 of 100 scalar chord equations
+PASS  d=3 center and noncentral rational propagation, last chords, transversality and action 4
 Exit status 0

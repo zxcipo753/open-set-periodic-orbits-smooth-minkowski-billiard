@@ -1,6 +1,6 @@
 cff-version: "1.2.0"
-message: "Please cite the paper when using the construction or its accompanying verifier."
-title: "An open set of periodic orbits in a smooth convex Minkowski billiard"
+message: "Please cite the paper when using the constructions or the accompanying verification programs."
+title: "Open sets of periodic orbits in smooth Minkowski billiards"
 authors:
   - family-names: "Wu"
     given-names: "Peiwei"
@@ -9,8 +9,7 @@ authors:
     given-names: "Qian"
     email: "qianpeng@student.unimelb.edu.au"
     orcid: "https://orcid.org/0009-0009-2486-2485"
-version: "1.1.0"
-doi: "10.5281/zenodo.25246095"
+version: 2.0.0
 date-released: 2026-12-16
 repository-code: "https://github.com/zxcipo753/open-set-periodic-orbits-smooth-minkowski-billiard"
 keywords:
@@ -18,9 +17,10 @@ keywords:
   - periodic orbits
   - convex geometry
   - Ivrii's conjecture
+  - smooth approximation
 preferred-citation:
   type: unpublished
-  title: "An open set of periodic orbits in a smooth convex Minkowski billiard"
+  title: "Open sets of periodic orbits in smooth Minkowski billiards"
   authors:
     - family-names: "Wu"
       given-names: "Peiwei"
@@ -30,5 +30,5 @@ preferred-citation:
       email: "qianpeng@student.unimelb.edu.au"
       orcid: "https://orcid.org/0009-0009-2486-2485"
   year: 2026
-  doi: "10.5281/zenodo.25246095"
+  version: 2.0.0
   url: "https://github.com/zxcipo753/open-set-periodic-orbits-smooth-minkowski-billiard"

@@ -1,9 +1,9 @@
 {
-  "title": "An open set of periodic orbits in a smooth convex Minkowski billiard",
+  "title": "Open sets of periodic orbits in smooth Minkowski billiards",
+  "version": "2.0.0",
+  "publication_date": "2026-12-16",
   "upload_type": "publication",
   "publication_type": "preprint",
-  "version": "1.1.0",
-  "publication_date": "2026-12-16",
   "creators": [
     {
       "name": "Wu, Peiwei",
@@ -16,12 +16,12 @@
       "affiliations": []
     }
   ],
-  "description": "We construct a reversible, strongly convex Minkowski norm on the plane and a bounded convex domain with smooth boundary for which the ninth iterate of the billiard map is the identity on a nonempty open set. The norm is smooth off the origin and its unit circle has everywhere positive curvature. The trajectories have least period nine and common Minkowski perimeter nine. They meet two strictly convex arcs and seven straight segments transversely. The construction assigns separate momentum parameters to two chains of a regular nonagon. A cubic support function at the curved contacts eliminates the mixed dependence of the signed action. Corrections on the two chains make the action constant, and its derivatives force the closing chords. The periodic trajectories fill open sets of positive measure both on the collision section and in the unit interior phase space.",
+  "description": "<p>In every dimension d ≥ 2, smooth reversible strongly convex Minkowski norms converging to the Euclidean norm in C<sup>∞</sup>(S<sup>d−1</sup>) admit smooth bounded connected billiard tables with nonempty open sets of regular periodic states. The tables and periods vary. For d ≥ 3 the boundary can be connected. In the plane, convex tables allow C<sup>2</sup> convergence with least periods 4n + 1, while the smooth approximation uses interior obstacles.</p><p>A convex planar example has least period and Minkowski perimeter nine. A separate construction in dimensions d ≥ 3 gives least period at most 2(d−1)(10d+1), with an explicit rational polygon of 50 flights in dimension three. A constant signed action supplies the dependencies among the chord equations. Repeated flat reflections accumulate a prescribed coordinate change on the dual sphere, and a correction on two central flights accounts for the full action of the auxiliary flights.</p>",
   "keywords": [
     "Minkowski billiards",
     "periodic orbits",
     "convex geometry",
-    "Ivrii's conjecture"
-  ],
-  "language": "eng"
+    "Ivrii's conjecture",
+    "smooth approximation"
+  ]
 }
