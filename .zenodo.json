@@ -1,6 +1,6 @@
 {
   "title": "Open sets of periodic orbits in smooth Minkowski billiards",
-  "version": "2.0.0",
+  "version": "3.0.0",
   "publication_date": "2026-12-16",
   "upload_type": "publication",
   "publication_type": "preprint",
@@ -16,12 +16,14 @@
       "affiliations": []
     }
   ],
-  "description": "<p>In every dimension d ≥ 2, smooth reversible strongly convex Minkowski norms converging to the Euclidean norm in C<sup>∞</sup>(S<sup>d−1</sup>) admit smooth bounded connected billiard tables with nonempty open sets of regular periodic states. The tables and periods vary. For d ≥ 3 the boundary can be connected. In the plane, convex tables allow C<sup>2</sup> convergence with least periods 4n + 1, while the smooth approximation uses interior obstacles.</p><p>A convex planar example has least period and Minkowski perimeter nine. A separate construction in dimensions d ≥ 3 gives least period at most 2(d−1)(10d+1), with an explicit rational polygon of 50 flights in dimension three. A constant signed action supplies the dependencies among the chord equations. Repeated flat reflections accumulate a prescribed coordinate change on the dual sphere, and a correction on two central flights accounts for the full action of the auxiliary flights.</p>",
+  "description": "<p>In every dimension d ≥ 2 there are smooth bounded convex billiard tables with nonempty open sets of regular periodic states for smooth reversible strongly convex norms converging to the Euclidean norm in C<sup>∞</sup>(S<sup>d−1</sup>). The tables and periods vary. In the plane the tables are simply connected. Repeated visits to the same supporting planes accumulate small changes of momentum coordinates, while a constant signed action enforces closure.</p><p>On a convex planar table an open family of least period nine and Minkowski perimeter nine occupies more than 1/12000 of the normalized collision area on one branch and more than 1/1300 on all nine branches together. For d ≥ 3 a separate construction gives least period at most 2(d−1)(4d+3), including a 44-flight example over ℚ(√2) in dimension three.</p><p>Among smooth reversible strongly convex norms, closeness to the Euclidean norm in C<sup>4</sup>(S<sup>1</sup>) in the plane and C<sup>3</sup>(S<sup>d−1</sup>) in higher dimensions guarantees that regular three-periodic states have collision measure zero on every smooth convex table. The sharp upper bounds on the order of the third return minus the identity are three and two, respectively, even for tables of everywhere positive curvature. Position–momentum duality gives the same bounds for arbitrary smooth reversible strongly convex norms when the table is centrally symmetric, positively curved and its support function is sufficiently close to one in the corresponding topology after centering and a linear change of coordinates.</p><p>For arbitrary smooth reversible strongly convex planar norms and positively curved tables, fourth jets determine all six analytic contact germs at almost every orbit of an open triangular family. In every dimension, suppose the initial position and outgoing momentum range over algebraic patches of the table boundary and dual unit sphere. On tables of everywhere positive curvature we exclude open families of any period in which all positions and momenta are rational functions of the Cartesian coordinates of this initial pair.</p>",
   "keywords": [
     "Minkowski billiards",
     "periodic orbits",
     "convex geometry",
     "Ivrii's conjecture",
-    "smooth approximation"
+    "smooth approximation",
+    "triangular orbits",
+    "positive curvature"
   ]
 }

@@ -9,7 +9,7 @@ authors:
     given-names: "Qian"
     email: "qianpeng@student.unimelb.edu.au"
     orcid: "https://orcid.org/0009-0009-2486-2485"
-version: 2.0.0
+version: "3.0.0"
 date-released: 2026-12-16
 repository-code: "https://github.com/zxcipo753/open-set-periodic-orbits-smooth-minkowski-billiard"
 keywords:
@@ -18,6 +18,8 @@ keywords:
   - convex geometry
   - Ivrii's conjecture
   - smooth approximation
+  - triangular orbits
+  - positive curvature
 preferred-citation:
   type: unpublished
   title: "Open sets of periodic orbits in smooth Minkowski billiards"
@@ -30,5 +32,5 @@ preferred-citation:
       email: "qianpeng@student.unimelb.edu.au"
       orcid: "https://orcid.org/0009-0009-2486-2485"
   year: 2026
-  version: 2.0.0
+  version: "3.0.0"
   url: "https://github.com/zxcipo753/open-set-periodic-orbits-smooth-minkowski-billiard"

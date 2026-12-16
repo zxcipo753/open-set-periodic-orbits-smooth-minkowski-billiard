@@ -1,10 +1,39 @@
-$ ./verify/verify.sh
+== Independent nonagon identities (verify.py) ==
 PASS  exact real algebra, nonagon, distinct central directions modulo sign
 PASS  nine positive central curvature magnitudes, seven flat reflection laws, two edge sums
 PASS  curved normals, constant action 9, both stationarity sums, central Jacobian -a
 PASS  both terminal chord equations hold identically after forward intersection
 Exact checks complete. Smooth gluing and continuity arguments are analytic.
-PASS  d=3 rational witness, 50 flights, all flat coefficient laws, signs and nonincidences
-PASS  exact free-position rank 96 of 100 scalar chord equations
-PASS  d=3 center and noncentral rational propagation, last chords, transversality and action 4
-Exit status 0
+== Convex constructions and planar rigidity (verify_v3.py) ==
+PASS 9-gon: polynomial flat, switch, support, action and Jacobian identities
+PASS 9-gon: all nine dual patches, curvature, antipodal separation and transverse incidence
+PASS 9-gon: 256 boxes on [-1/50,1/50]^2, |xi| < 23/100, table radius < 8/5
+PASS canonical area > 9/5000 for one branch; normalized > 1/12000 there, > 1/1300 in union
+PASS d=3: Q(sqrt(2)) period 44, 1892 strict vertex-support inequalities, 946 nonparallel direction pairs
+PASS d=3: exact endpoint frames, radial inequalities, flat coefficient laws and weighted action
+PASS d=3: center and noncentral tuple, all chord equations, supports, transverse incidence, curvature and action
+PASS circular switches: exact Laurent identity, zero mixed derivative, Hessian 4 sin^2(beta) I
+PASS angular spacing, frame and allocation tests in d = 2, 3, 4, 5, 8, 13
+PASS rational lap tests: spherical projections, drift, 17 laps, separated entry/exit and repeated correction
+PASS triangles: scalar Hessian elimination and both slope bounds
+PASS slope model: consistency of supplied truncated series and two algebraic simplifications
+PASS triangle rigidity: moving frame, conic form, symbolic six-column determinant and jet count
+PASS finite certificates. General dimension and smooth extension are proved in the paper.
+== Triangular returns and quadrics (verify_tail1.py) ==
+PASS 01  Planar Hessian elimination at all three contacts and both bounds (10.3)
+PASS 02  Fixed-middle-vertex reflection and the derivative of the closing chord (10.2)
+PASS 03  Euclidean reduction K_B = 2 cos(b)^3 in the Laurent algebra
+PASS 04  Integral weights of the normal at the small turn, including the sign
+PASS 05  Exact constant and first coefficient of the desingularized K_B (11.3)
+PASS 06  Twice differentiating along the fixed-contact path, including a''
+PASS 07  All limiting shapes, the strict residual in (11.5), and the endpoint t=0
+PASS 08  Euclidean higher-dimensional Schur complement and infinitesimal rotation
+PASS 09  Positive-curvature equilateral data and identity of the linearized return
+PASS 10  Symmetric triangle family: scalar Hessian tests and the optimality equation
+PASS 11  Independent rational cubic action computation with sin(a)=21/29
+PASS 12  Quadratic chord involution, its double-contact limit and the strict graph Hessian
+12/12 exact algebra checks passed.
+Scope: selected identities in Sections 9-13 and 15.
+Analytic steps in the paper include jet propagation, uniform
+bounds, compactness, gluing, measure and the algebraic chord lemma.
+All three programs completed successfully.

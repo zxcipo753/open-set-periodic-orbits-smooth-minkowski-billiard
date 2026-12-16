@@ -2,41 +2,52 @@
 
 [Peiwei Wu](https://orcid.org/0009-0008-3096-1669) and [Qian Peng](https://orcid.org/0009-0009-2486-2485)  
 Corresponding author [Qian Peng](mailto:qianpeng@student.unimelb.edu.au)  
-Version 2.0.0 · December 16, 2026 · [Citation metadata](CITATION.cff)
+**v3.0.0** · December 16, 2026 · [Citation metadata](CITATION.cff)
 
-[Paper](main.pdf) · [LaTeX source](main.tex) · [Run both checks](verify/verify.sh) · [Run log](verify/VERIFIED.log)
+[Paper](main.pdf) · [LaTeX source](main.tex) · [Run all checks](verify/verify.sh) · [Recorded output](verify/VERIFIED.log)
 
-## Main results
+## Open periodic families on convex tables
 
-For every $d\ge 2$, there are smooth reversible strongly convex norms converging to the Euclidean norm in $C^\infty(S^{d-1})$ for which the billiard map on a suitable table has an open family of regular periodic orbits. Every table is bounded and connected with smooth boundary. Each family fills an open subset of the full $2(d-1)$-dimensional outgoing section and gives a positive-measure set of periodic interior states.
+In every dimension $d\ge 2$, there are smooth reversible strongly convex norms approaching the Euclidean norm in $C^\infty(S^{d-1})$ for which a billiard map on a smooth bounded convex table has an iterate equal to the identity on a nonempty open set. The tables and periods vary. The planar tables are simply connected.
 
-| Theorem | Dimension and table | Conclusion |
+Each family is open in the full $2(d-1)$-dimensional outgoing section and gives a positive-measure set of periodic interior states. Each flight ends at its first boundary hit, which is transverse. The open segment lies inside the table, where other flights may cross it. The examples use flat contacts.
+
+| Result | Construction |
+| --- | --- |
+| Theorem 1 | Smooth approximation on convex tables for every $d\ge 2$. Repeated visits use the same momentum patches and supporting planes. |
+| Theorem 2(i) | In the plane, least period nine and Minkowski perimeter nine. One branch has canonical area $>9/5000$ and normalized area $>1/12000$. The nine disjoint branches together have normalized area $>1/1300$. |
+| Theorem 2(ii) | Planar examples with least periods $4n+1$, $n\ge2$, and convergence in $C^2(S^1)$. |
+| Theorem 2(iii) | For $d\ge 3$, least period at most $2(d-1)(4d+3)$. Section 6.3 gives a 44-flight example over $\mathbb{Q}(\sqrt{2})$ in dimension three. |
+
+The area fractions concern the single nonagon example. They use the canonical area of the whole outgoing section as denominator. The smooth approximation theorem gives no uniform lower bound for the size of its families.
+
+## Rigidity
+
+**Theorem 3.** On every smooth convex table, the regular three-periodic states lie in a countable union of smooth hypersurfaces and have collision measure zero under the norm hypotheses below. The $C^4$ and $C^3$ conditions measure closeness within the class of smooth reversible strongly convex norms. The order is the least positive order of a nonzero derivative of $B^3-\mathrm{id}$ at a triangular orbit.
+
+| Dimension | Norm sufficiently close to Euclidean in | Sharp upper bound on the order |
 | --- | --- | --- |
-| 1a | Plane, convex | Least period nine and Minkowski perimeter nine. The trajectories meet two curved arcs and seven straight segments. |
-| 1b | $d\ge3$, connected boundary | Least period at most $2(d-1)(10d+1)$. A rational construction in dimension three has 50 flights. |
-| 1c | Plane, convex | $C^2(S^1)$ convergence of the norms, with least periods $4n+1$ for $n\ge2$. |
-| 1c | Plane, interior obstacles | $C^\infty(S^1)$ convergence of the norms, with least periods $16N+25$ for sufficiently large $N$. |
-| 1d | $d\ge3$, connected boundary | $C^\infty(S^{d-1})$ convergence of the norms. |
+| $d=2$ | $C^4(S^1)$ | 3 |
+| $d\ge3$ | $C^3(S^{d-1})$ | 2 |
 
-The tables and the periods vary in the approximation results. These constructions leave open the exactly Euclidean case, the strictly convex table case and smooth approximation with convex tables.
+The neighborhoods are independent of the table. Both orders are attained on tables of everywhere positive curvature. For the Euclidean norm itself, Sections 11.2, 12 and 13.1 prove the sharp upper bound two in every dimension. **Corollary 1** transfers the dimension-dependent bounds of Theorem 3 to arbitrary smooth reversible strongly convex norms when the table is centrally symmetric, positively curved and its support function is sufficiently close to one in the indicated topology after centering and a linear change of coordinates.
 
-## Construction
+**Theorem 4.** Suppose the table has everywhere positive second fundamental form. No open periodic family of any period can have its initial position $X_0$ and outgoing momentum $p_0$ on algebraic patches and all its positions and momenta rational in the Cartesian coordinates of $(X_0,p_0)$. The existence of open families of period at least four with nonrational propagation remains open.
 
-The reflection law fixes tangential momentum at each contact. We prescribe the momenta first and make the signed action constant before solving for the impact positions. Its derivatives force the final chords in the planar construction and identify the dependent equations of the full position system in higher dimensions.
-
-For smooth approximation, a sequence of four flat reflections changes the momentum coordinates slightly. Repeating the sequence produces a prescribed change, and reversing it restores the input coordinates. Two central flights account exactly for the action of every short auxiliary flight. Only a fixed finite set of momentum patches needs to be perturbed.
+**Theorem 5.** For arbitrary smooth reversible strongly convex planar norms and positively curved tables, the six fourth-order graph jets determine the six analytic contact germs at almost every orbit of an open triangular family. Section 14 gives generic measure-zero results and a finite algebraic existence criterion. Feasibility remains undetermined.
 
 ## Reproduction
 
-Run the following commands from the repository root. The verification programs require Python 3.8 or later with assertions enabled and use only the standard library.
+From the repository root run all checks offline with Python 3.8 or later, the standard library and assertions enabled.
 
 ```sh
 ./verify/verify.sh
-tectonic main.tex
 ```
 
-The [planar program](verify/verify.py) checks the nonagon in $\mathbb{Q}(\rho)[t,z]$, where $\rho=2\cos(\pi/18)$. It tests the momentum and support identities, constant action, both stationarity sums, the two independently prescribed terminal chords after clearing denominators, central signs and the section Jacobian.
+The runner sets `OMP_NUM_THREADS=1` and stops on the first failed check. Its output is recorded in [VERIFIED.log](verify/VERIFIED.log).
 
-The [three-dimensional program](verify/verify_d3.py) constructs the 50-flight polygon over $\mathbb{Q}$, checks the flat coefficient laws and reference geometry, and certifies rank 96 for the 100 scalar position equations by reduction modulo a prime. It propagates the center and $10^{-12}(1,-2,3,-4)$ in the order $(t_1,t_2,z_1,z_2)$. At both samples it tests every chord, immersion on every edge, all 2,400 nonincident vertex–line pairs, crossing and curvature signs, positive orientation and action four.
+- [verify.py](verify/verify.py) independently checks the nonagon over the field generated by $2\cos(\pi/18)$, including both terminal chord identities after clearing denominators.
+- [verify_v3.py](verify/verify_v3.py) covers the closed nonagon square by 256 rational interval boxes. For the 44-flight example it checks 1,892 strict vertex-versus-support inequalities, compares 946 pairs of directions and solves the position equations at the center and one noncentral tuple. They do not test whether two flight segments intersect in space. It also checks the circular switch identity, selected dimensions, a 17-lap example and planar triangle identities. The separate slope calculation tests the consistency of supplied truncated series and simplifies two supplied expressions.
+- [verify_tail1.py](verify/verify_tail1.py) performs twelve exact algebra checks for the triangular return, its sharpness examples and the local quadric calculations. Checks 4–7 cover the angular identities used in Section 11.
 
-Section 11 specifies the finite checks. The existence of open neighborhoods, the global norm and table constructions, connectedness of the boundary in higher dimensions and convergence of the norms are proved analytically.
+Section 16 distinguishes these finite calculations from the proofs of smooth completion, convergence, openness, uniform estimates, duality and the algebraic chord lemma. To rebuild the paper, run `tectonic main.tex` from the repository root.
