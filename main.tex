@@ -44,7 +44,7 @@
 
 \title{Open sets of periodic orbits in\\smooth Minkowski billiards}
 \author{Peiwei Wu \and Qian Peng\thanks{Corresponding author. \href{mailto:qianpeng@student.unimelb.edu.au}{qianpeng@student.unimelb.edu.au}.}}
-\date{December 16, 2026}
+\date{December 17, 2026}
 
 \begin{document}
 \maketitle
@@ -2910,6 +2910,30 @@ The uniform remainder estimates, the limiting arguments, the
 hypersurface cover, duality and the complex chord lemma are proved
 in the text. The programs verify finite identities and inequalities.
 
+\subsection{Formal verification in Lean 4}
+
+The accompanying formalization proves Theorems~1--5 and
+Corollary~1. The outgoing section is represented by position and
+unit velocity, with momentum given by \(p=\dd F(v)\).
+Regularity includes transverse first hits and the reflection law
+at every contact, and periods are least periods. Closeness of
+norms is expressed by uniform bounds on the derivatives of their
+homogeneous extensions along the Euclidean unit sphere.
+Collision nullity is expressed as Lebesgue nullity in every
+smooth regular chart, which is equivalent to nullity for the
+smooth positive collision density. The area bounds in
+Theorem~2(i) use arclength and tangential momentum directly.
+The proof of Theorem~2(iii) uses a separate rational
+construction of the \(44\)-flight example. In Theorem~4 the
+initial patches are restricted to an open product on which the
+rational formulas are defined. For Theorem~5 the formalization
+includes fourth-jet determination, analyticity on an open subset
+of full relative area in an open family, both residual assertions
+and the obstruction through order twelve. The convergence
+argument at general density points, the subsequent perturbation
+corollary and Proposition~\ref{prop:criterion} are proved in
+the text.
+
 \section{Final remarks}\label{sec:remarks}
 
 A one-flight return is impossible. In a two-flight return
@@ -2950,7 +2974,7 @@ initial state through nonrational algebraic branches or
 transcendental functions.
 
 \section*{Author contributions and use of AI}
-Peiwei Wu and Qian Peng conceived the research program, shaped the mathematical framework and proof strategy, and take responsibility for the content of the paper. An AI assistant (Antigravity) contributed to proof exploration, verification scripting, and manuscript drafting.
+Peiwei Wu and Qian Peng conceived the research program, shaped the mathematical framework and proof strategy, and take responsibility for the content of the paper. An AI assistant (Antigravity) contributed to proof exploration, Lean 4 formalization, verification scripting, and manuscript drafting.
 
 \clearpage
 \begin{thebibliography}{99}

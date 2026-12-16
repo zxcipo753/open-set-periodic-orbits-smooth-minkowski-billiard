@@ -1,5 +1,10 @@
 # Open sets of periodic orbits in smooth Minkowski billiards
 
+[![Lean 4 Verified](https://img.shields.io/badge/Lean%204-7%2F7%20Theorems%20%7C%204%2F4%20Checks%20%7C%20Nanoda%2075%2C752%20decls-brightgreen)](lean/VERIFICATION_SUMMARY.md)
+
+> **Formal Verification in Lean 4 (v3.1.0):** All headline results (Theorems 1–5 and Corollary 1, plus the earlier `main_theorems` bundle) are formally proved in [`lean/`](lean/) (509 production modules, 11,791 declarations, 8,856 theorems; `0 sorry`, `0 axiom`, `0 native_decide`, standard Lean axioms `[propext, Classical.choice, Quot.sound]` only) and independently checked by `lake --wfail build`, `leanchecker`, `leanchecker-paranoid`, and stock Rust `nanoda_bin` (75,752 exported declarations, 0 errors). The 136 MB full kernel export archive `minkowski_billiard_v310_export.ndjson.gz` is attached to the GitHub `v3.1.0` Release.
+
+
 [Peiwei Wu](https://orcid.org/0009-0008-3096-1669) and [Qian Peng](https://orcid.org/0009-0009-2486-2485)  
 Corresponding author [Qian Peng](mailto:qianpeng@student.unimelb.edu.au)  
 **v3.0.0** · December 16, 2026 · [Citation metadata](CITATION.cff)

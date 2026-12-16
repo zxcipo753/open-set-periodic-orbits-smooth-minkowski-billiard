@@ -1,4 +1,4 @@
-cff-version: "1.2.0"
+cff-version: "3.1.0"
 message: "Please cite the paper when using the constructions or the accompanying verification programs."
 title: "Open sets of periodic orbits in smooth Minkowski billiards"
 authors:
@@ -9,8 +9,8 @@ authors:
     given-names: "Qian"
     email: "qianpeng@student.unimelb.edu.au"
     orcid: "https://orcid.org/0009-0009-2486-2485"
-version: "3.0.0"
-date-released: 2026-12-16
+version: "3.1.0"
+date-released: "2026-12-17"
 repository-code: "https://github.com/zxcipo753/open-set-periodic-orbits-smooth-minkowski-billiard"
 keywords:
   - Minkowski billiards
@@ -32,5 +32,5 @@ preferred-citation:
       email: "qianpeng@student.unimelb.edu.au"
       orcid: "https://orcid.org/0009-0009-2486-2485"
   year: 2026
-  version: "3.0.0"
+  version: "3.1.0"
   url: "https://github.com/zxcipo753/open-set-periodic-orbits-smooth-minkowski-billiard"

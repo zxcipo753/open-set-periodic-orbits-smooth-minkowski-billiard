@@ -1,0 +1,24 @@
+2026-12-16T22:11:13Z shasum -a 256 -c .v3/specs.sha256
+2026-12-16T22:11:13Z integrity exit=0
+2026-12-16T22:11:13Z lake --wfail build MinkowskiBilliardLean.V3.EdgeGate
+2026-12-16T22:12:40Z gate exit=0
+2026-12-16T22:12:40Z python3 audit_4k_pass/verify.py gate
+2026-12-16T22:12:40Z verifyGate exit=0
+2026-12-16T22:12:40Z lake --wfail build MinkowskiBilliardLean Audit
+2026-12-16T22:12:52Z audit exit=0
+2026-12-16T22:12:52Z python3 audit_4k_pass/verify.py
+2026-12-16T22:12:53Z verify exit=0
+2026-12-16T22:12:53Z lake --wfail build
+2026-12-16T22:12:55Z lake exit=0
+2026-12-16T22:12:55Z lake env python3 audit_4k_pass/export.py
+2026-12-16T22:13:37Z export exit=0
+2026-12-16T22:13:44Z gzip -t audit_4k_pass/project.ndjson.gz
+2026-12-16T22:13:45Z gzip exit=0
+2026-12-16T22:13:45Z python3 audit_4k_pass/coverage.py
+2026-12-16T22:13:51Z coverage exit=0
+2026-12-16T22:13:51Z lake env leanchecker --from-export .v3/project.ndjson
+2026-12-16T22:17:23Z leanchecker exit=0
+2026-12-16T22:17:23Z lake env leanchecker-paranoid --from-export .v3/project.ndjson
+2026-12-16T22:21:18Z leanchecker-paranoid exit=0
+2026-12-16T22:21:18Z lake env nanoda_bin audit_4k_pass/nanoda.json
+2026-12-16T22:21:50Z nanoda exit=0
