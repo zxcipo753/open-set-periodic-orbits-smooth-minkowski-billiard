@@ -1,0 +1,51 @@
+{
+  "export_file_path": ".v3/export.ndjson",
+  "use_stdin": false,
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "unpermitted_axiom_hard_error": true,
+  "nat_extension": true,
+  "string_extension": true,
+  "pp_declars": [
+    "MinkowskiBilliard.V4.theorem_1",
+    "MinkowskiBilliard.V4.theorem_2",
+    "MinkowskiBilliard.V4.theorem_2i",
+    "MinkowskiBilliard.V4.theorem_2ii",
+    "MinkowskiBilliard.V4.theorem_2iii",
+    "MinkowskiBilliard.V4.linear_period_tails",
+    "MinkowskiBilliard.V4.proposition_1",
+    "MinkowskiBilliard.V4.theorem_4",
+    "MinkowskiBilliard.V4.theorem_5",
+    "MinkowskiBilliard.V4.corollary_2",
+    "MinkowskiBilliard.V4.proposition_2",
+    "MinkowskiBilliard.V4.curvature_rank_bound",
+    "MinkowskiBilliard.V4.planar_two_curved",
+    "MinkowskiBilliard.V4.check_v4_thm1",
+    "MinkowskiBilliard.V4.check_v4_thm2i",
+    "MinkowskiBilliard.V4.check_v4_thm2ii",
+    "MinkowskiBilliard.V4.check_v4_thm2iii",
+    "MinkowskiBilliard.V4.check_v4_prop1",
+    "MinkowskiBilliard.V4.check_v4_thm4",
+    "MinkowskiBilliard.V4.check_v4_thm5",
+    "MinkowskiBilliard.V4.check_v4_cor2",
+    "MinkowskiBilliard.V4.check_v4_prop2",
+    "MinkowskiBilliard.V4.check_v4_curvature_rank",
+    "MinkowskiBilliard.V3.theorem_1",
+    "MinkowskiBilliard.V3.theorem_2",
+    "MinkowskiBilliard.V3.theorem_3",
+    "MinkowskiBilliard.V3.corollary_1",
+    "MinkowskiBilliard.V3.theorem_4",
+    "MinkowskiBilliard.V3.theorem_5",
+    "MinkowskiBilliard.main_theorems",
+    "MinkowskiBilliard.all_dimensions"
+  ],
+  "pp_to_stdout": true,
+  "pp_options": {
+    "proofs": false,
+    "width": 100
+  },
+  "print_success_message": true
+}

@@ -1,0 +1,456 @@
+theorem MinkowskiBilliard.V4.theorem_1 : MinkowskiBilliard.V4.Theorem1 := _
+
+theorem MinkowskiBilliard.V4.theorem_2 : MinkowskiBilliard.V4.Theorem2 := _
+
+theorem MinkowskiBilliard.V4.theorem_2i : MinkowskiBilliard.V4.Theorem2i := _
+
+theorem MinkowskiBilliard.V4.theorem_2ii : MinkowskiBilliard.V4.Theorem2ii := _
+
+theorem MinkowskiBilliard.V4.theorem_2iii : MinkowskiBilliard.V4.Theorem2iii := _
+
+theorem MinkowskiBilliard.V4.linear_period_tails : MinkowskiBilliard.V4.LinearPeriodTails := _
+
+theorem MinkowskiBilliard.V4.proposition_1 : MinkowskiBilliard.V4.Proposition1 := _
+
+theorem MinkowskiBilliard.V4.theorem_4 : MinkowskiBilliard.V4.Theorem4 := _
+
+theorem MinkowskiBilliard.V4.theorem_5 : MinkowskiBilliard.V4.Theorem5 := _
+
+theorem MinkowskiBilliard.V4.corollary_2 : MinkowskiBilliard.V4.Corollary2 := _
+
+theorem MinkowskiBilliard.V4.proposition_2 : MinkowskiBilliard.V4.Proposition2 := _
+
+theorem MinkowskiBilliard.V4.curvature_rank_bound : MinkowskiBilliard.V4.CurvatureRankBound := _
+
+theorem MinkowskiBilliard.V4.planar_two_curved : MinkowskiBilliard.V4.PlanarTwoCurved := _
+
+theorem MinkowskiBilliard.V4.check_v4_thm1 :
+  Eq MinkowskiBilliard.V4.Theorem1
+    (forall (d : Nat),
+    LE.le (OfNat.ofNat 2) d → Exists
+      (fun (Q₀ : Nat) =>
+      Exists
+        (fun (F : Nat → Seminorm Real (EuclideanSpace Real (Fin d))) =>
+        And (forall (n : Nat), MinkowskiBilliard.SmoothNorm (F n))
+          (And
+            (forall (k : Nat),
+            TendstoUniformlyOn (fun (n : Nat) => iteratedFDeriv Real k (DFunLike.coe (F n)))
+              (iteratedFDeriv Real k (fun (x : MinkowskiBilliard.V d) => Norm.norm x)) Filter.atTop
+              (Metric.sphere (OfNat.ofNat 0) (OfNat.ofNat 1)))
+            (And
+              (forall (k : Nat),
+              Exists
+                (fun (C : Real) =>
+                forall (Q : Nat),
+                GE.ge Q Q₀ → (forall (x : MinkowskiBilliard.V d),
+                Membership.mem (Metric.sphere (OfNat.ofNat 0) (OfNat.ofNat 1)) x → LE.le
+                  (Dist.dist (iteratedFDeriv Real k (DFunLike.coe (F Q)) x)
+                    (iteratedFDeriv Real k (fun (z : MinkowskiBilliard.V d) => Norm.norm z) x))
+                  (HDiv.hDiv C (Real.sqrt (Nat.cast Q))))))
+              (forall (Q : Nat),
+              GE.ge Q Q₀ → (forall (q : Nat),
+              GE.ge q Q → Exists
+                (fun («Ω» : Set (MinkowskiBilliard.V d)) =>
+                And (And (MinkowskiBilliard.Table «Ω») (Convex Real «Ω»))
+                  (And (Eq d (OfNat.ofNat 2) → SimplyConnectedSpace (Set.Elem «Ω»))
+                    (Exists
+                      (fun (U : Set (MinkowskiBilliard.State d)) =>
+                      MinkowskiBilliard.Family (F Q) «Ω» q U))))))))))) :=
+  _
+
+theorem MinkowskiBilliard.V4.check_v4_thm2i :
+  Eq MinkowskiBilliard.V4.Theorem2i
+    (Exists
+      (fun (F : MinkowskiBilliard.Gauge (OfNat.ofNat 2)) =>
+      And (MinkowskiBilliard.SmoothNorm F)
+        (Exists
+          (fun («Ω» : Set (MinkowskiBilliard.V (OfNat.ofNat 2))) =>
+          And (And (MinkowskiBilliard.Table «Ω») (Convex Real «Ω»))
+            (Exists
+              (fun (U : Set (MinkowskiBilliard.State (OfNat.ofNat 2))) =>
+              Exists
+                (fun (U_rev : Set (MinkowskiBilliard.State (OfNat.ofNat 2))) =>
+                And (MinkowskiBilliard.Nonagon F «Ω» U)
+                  (And (MinkowskiBilliard.ConvexDraft.SquareBranch F U)
+                    (And (MinkowskiBilliard.Family F «Ω» (OfNat.ofNat 9) U_rev)
+                      (Exists
+                        (fun (γ : Real → MinkowskiBilliard.V (OfNat.ofNat 2)) =>
+                        Exists
+                          (fun (L : Real) =>
+                          And (MinkowskiBilliard.ConvexDraft.Arclength «Ω» γ L)
+                            (let total : Real :=
+                              MinkowskiBilliard.ConvexDraft.area F γ L
+                                (MinkowskiBilliard.outgoing F «Ω»);
+                            let branch : Real := MinkowskiBilliard.ConvexDraft.area F γ L U;
+                            let B :
+                              Fin (OfNat.ofNat 9) → Set
+                                (MinkowskiBilliard.State (OfNat.ofNat 2)) :=
+                              fun (i : Fin (OfNat.ofNat 9)) =>
+                              Set.image
+                                (Nat.iterate (MinkowskiBilliard.billiard F «Ω») (Fin.val i)) U;
+                            let R :
+                              Fin (OfNat.ofNat 9) → Set
+                                (MinkowskiBilliard.State (OfNat.ofNat 2)) :=
+                              fun (i : Fin (OfNat.ofNat 9)) =>
+                              Set.image
+                                (Nat.iterate (MinkowskiBilliard.billiard F «Ω») (Fin.val i))
+                                U_rev;
+                            let all18 :
+                              Prod Bool (Fin (OfNat.ofNat 9)) → Set
+                                (MinkowskiBilliard.State (OfNat.ofNat 2)) :=
+                              fun (p : Prod Bool (Fin (OfNat.ofNat 9))) =>
+                              ite (Eq (Prod.fst p) Bool.true) (R (Prod.snd p)) (B (Prod.snd p));
+                            And
+                              (Pairwise
+                                (fun (p q : Prod Bool (Fin (OfNat.ofNat 9))) =>
+                                Disjoint (all18 p) (all18 q)))
+                              (And
+                                (forall (s : MinkowskiBilliard.State (OfNat.ofNat 2)),
+                                Membership.mem
+                                    (Set.iUnion
+                                      (fun (p : Prod Bool (Fin (OfNat.ofNat 9))) => all18 p)) s →
+                                MinkowskiBilliard.RegularOrbit F «Ω» (OfNat.ofNat 9) s)
+                                (And (LT.lt (OfNat.ofNat 0) total)
+                                  (And
+                                    (Eq branch
+                                      (HMul.hMul
+                                        (HMul.hMul (OfNat.ofNat 4) MinkowskiBilliard.ConvexDraft.a)
+                                        (HPow.hPow (HDiv.hDiv (OfNat.ofNat 1) (OfNat.ofNat 50))
+                                          (OfNat.ofNat 2))))
+                                    (And
+                                      (LT.lt (HDiv.hDiv (OfNat.ofNat 9) (OfNat.ofNat 5000)) branch)
+                                      (And
+                                        (LT.lt (HDiv.hDiv (OfNat.ofNat 1) (OfNat.ofNat 12000))
+                                          (HDiv.hDiv branch total))
+                                        (And
+                                          (LT.lt (HDiv.hDiv (OfNat.ofNat 1) (OfNat.ofNat 1300))
+                                            (HDiv.hDiv
+                                              (MinkowskiBilliard.ConvexDraft.area F γ L
+                                                (Set.iUnion (fun (i : Fin (OfNat.ofNat 9)) => B i)))
+                                              total))
+                                          (LT.lt (HDiv.hDiv (OfNat.ofNat 1) (OfNat.ofNat 650))
+                                            (HDiv.hDiv
+                                              (MinkowskiBilliard.ConvexDraft.area F γ L
+                                                (Set.iUnion
+                                                  (fun (p : Prod Bool (Fin (OfNat.ofNat 9))) =>
+                                                  all18 p))) total))))))))))))))))))))) :=
+  _
+
+theorem MinkowskiBilliard.V4.check_v4_thm2ii :
+  Eq MinkowskiBilliard.V4.Theorem2ii
+    (Exists
+      (fun (F : Nat → MinkowskiBilliard.Gauge (OfNat.ofNat 2)) =>
+      And (forall (n : Nat), MinkowskiBilliard.SmoothNorm (F n))
+        (And (forall (k : Nat), LE.le k (OfNat.ofNat 2) → MinkowskiBilliard.JetLimit F k)
+          (forall (n : Nat),
+          GE.ge n (OfNat.ofNat 4) → Exists
+            (fun («Ω» : Set (MinkowskiBilliard.V (OfNat.ofNat 2))) =>
+            And (And (MinkowskiBilliard.Table «Ω») (Convex Real «Ω»))
+              (Exists
+                (fun (U : Set (MinkowskiBilliard.State (OfNat.ofNat 2))) =>
+                MinkowskiBilliard.Family (F n) «Ω»
+                  (HAdd.hAdd (HMul.hMul (OfNat.ofNat 2) n) (OfNat.ofNat 1)) U))))))) :=
+  _
+
+theorem MinkowskiBilliard.V4.check_v4_thm2iii :
+  Eq MinkowskiBilliard.V4.Theorem2iii
+    (And
+      (forall (d : Nat),
+      LE.le (OfNat.ofNat 2) d → (let m : Nat := HSub.hSub d (OfNat.ofNat 1);
+      And
+        (forall (q : Nat),
+        GE.ge q (HAdd.hAdd (HMul.hMul (OfNat.ofNat 13) m) (OfNat.ofNat 4)) → Exists
+          (fun (F : MinkowskiBilliard.Gauge d) =>
+          And (MinkowskiBilliard.SmoothNorm F)
+            (Exists
+              (fun («Ω» : Set (MinkowskiBilliard.V d)) =>
+              And (And (MinkowskiBilliard.Table «Ω») (Convex Real «Ω»))
+                (Exists
+                  (fun (U : Set (MinkowskiBilliard.State d)) =>
+                  MinkowskiBilliard.Family F «Ω» q U))))))
+        (forall (q : Nat),
+        GE.ge q (HSub.hSub (HMul.hMul (OfNat.ofNat 13) m) (OfNat.ofNat 4)) → Eq
+            (HMod.hMod q (OfNat.ofNat 2)) (HMod.hMod m (OfNat.ofNat 2)) →
+        Exists
+          (fun (F : MinkowskiBilliard.Gauge d) =>
+          And (MinkowskiBilliard.SmoothNorm F)
+            (Exists
+              (fun («Ω» : Set (MinkowskiBilliard.V d)) =>
+              And (And (MinkowskiBilliard.Table «Ω») (Convex Real «Ω»))
+                (Exists
+                  (fun (U : Set (MinkowskiBilliard.State d)) =>
+                  MinkowskiBilliard.Family F «Ω» q U)))))))) MinkowskiBilliard.V3.Witness44) :=
+  _
+
+theorem MinkowskiBilliard.V4.check_v4_prop1 :
+  Eq MinkowskiBilliard.V4.Proposition1
+    (forall (d : Nat),
+    LE.le (OfNat.ofNat 2) d → (forall (α : Real),
+    LT.lt (OfNat.ofNat 0) α → LT.lt α (OfNat.ofNat 1) → (forall (ε : Real),
+    LT.lt (OfNat.ofNat 0) ε → Exists
+      (fun (F : MinkowskiBilliard.Gauge d) =>
+      And (MinkowskiBilliard.SmoothNorm F)
+        (And
+          (MinkowskiBilliard.V4.HolderClose
+            (HSub.hSub (MinkowskiBilliard.V3.controlOrder d) (OfNat.ofNat 1)) α ε F)
+          (Exists
+            (fun («Ω» : Set (MinkowskiBilliard.V d)) =>
+            And (And (MinkowskiBilliard.Table «Ω») (Convex Real «Ω»))
+              (And (MinkowskiBilliard.V3.Positive «Ω»)
+                (Exists
+                  (fun (s : MinkowskiBilliard.State d) =>
+                  And (Membership.mem (MinkowskiBilliard.V3.triangles F «Ω») s)
+                    (And
+                      (MinkowskiBilliard.V4.OrderGE F «Ω» s
+                        (ite (Eq d (OfNat.ofNat 2)) (OfNat.ofNat 5) (OfNat.ofNat 3)))
+                      (Not
+                        (MinkowskiBilliard.V3.OrderLE F «Ω» s
+                          (MinkowskiBilliard.V3.returnOrder d)))))))))))))) :=
+  _
+
+theorem MinkowskiBilliard.V4.check_v4_thm4 :
+  Eq MinkowskiBilliard.V4.Theorem4
+    (forall (d : Nat),
+    LE.le (OfNat.ofNat 2) d → (forall (F : MinkowskiBilliard.Gauge d),
+    MinkowskiBilliard.SmoothNorm F → (forall («Ω» : Set (MinkowskiBilliard.V d)),
+    And (MinkowskiBilliard.Table «Ω») (Convex Real «Ω») → MinkowskiBilliard.V3.Positive
+        «Ω» →
+    (forall (q : Nat),
+    LE.le (OfNat.ofNat 1) q → (forall (S : Set (MinkowskiBilliard.State d)),
+    (forall (s : MinkowskiBilliard.State d),
+      Membership.mem S s → And (LT.lt (OfNat.ofNat 0) q)
+        (And (Eq (Nat.iterate (MinkowskiBilliard.billiard F «Ω») q s) s)
+          (forall (i : Nat),
+          LT.lt i q → ExistsUnique
+            (fun (u : MinkowskiBilliard.State d) =>
+            MinkowskiBilliard.Step F «Ω» (Nat.iterate (MinkowskiBilliard.billiard F «Ω») i s)
+              u)))) →
+    Not (MinkowskiBilliard.V3.CollisionNull F «Ω» S) → (forall (A B :
+        Set (MinkowskiBilliard.V d)),
+    MinkowskiBilliard.V3.algebraicPatch A → MinkowskiBilliard.V3.algebraicPatch B → LE.le A
+        (frontier «Ω») →
+    LE.le B
+        (frontier
+          (Set.ofPred
+            (fun (p : MinkowskiBilliard.V d) =>
+            forall (v : MinkowskiBilliard.V d),
+            LE.le (Inner.inner Real p v) (DFunLike.coe F v)))) →
+    LE.le (Set.image (MinkowskiBilliard.V3.phase F) S) (SProd.sprod A B) → Not
+      (MinkowskiBilliard.V3.Propagates F «Ω» q S))))))) :=
+  _
+
+theorem MinkowskiBilliard.V4.check_v4_thm5 :
+  Eq MinkowskiBilliard.V4.Theorem5
+    (And MinkowskiBilliard.V4.GermRigidityV4
+      (And MinkowskiBilliard.V3.Planar.NoArc
+        (And
+          (MinkowskiBilliard.V3.Planar.Generic MinkowskiBilliard.SmoothNorm
+            (fun (F : MinkowskiBilliard.Gauge (OfNat.ofNat 2)) => DFunLike.coe F)
+            (fun (F : MinkowskiBilliard.Gauge (OfNat.ofNat 2)) =>
+            forall («Ω» : Set (MinkowskiBilliard.V (OfNat.ofNat 2))),
+            And (MinkowskiBilliard.Table «Ω») (Convex Real «Ω») →
+            MinkowskiBilliard.V4.ObstructionOrder4 F «Ω»))
+          (And MinkowskiBilliard.V4.FiniteObstruction5
+            (And
+              (MinkowskiBilliard.V3.Planar.Generic
+                (fun («Ω» : Set MinkowskiBilliard.V3.Planar.P) =>
+                And (MinkowskiBilliard.V3.Domain «Ω») (MinkowskiBilliard.V3.Positive «Ω»))
+                MinkowskiBilliard.V3.support
+                (fun («Ω» : Set MinkowskiBilliard.V3.Planar.P) =>
+                forall (F : MinkowskiBilliard.Gauge (OfNat.ofNat 2)),
+                MinkowskiBilliard.SmoothNorm F → MinkowskiBilliard.V4.ObstructionOrder4 F «Ω»))
+              (And MinkowskiBilliard.V4.SharpGenericNorms
+                MinkowskiBilliard.V4.SharpGenericTables)))))) :=
+  _
+
+theorem MinkowskiBilliard.V4.check_v4_cor2 :
+  Eq MinkowskiBilliard.V4.Corollary2
+    (forall (F : MinkowskiBilliard.Gauge (OfNat.ofNat 2)),
+    MinkowskiBilliard.SmoothNorm F → (forall («Ω» : Set MinkowskiBilliard.V3.Planar.P),
+    And (MinkowskiBilliard.Table «Ω») (Convex Real «Ω») → MinkowskiBilliard.V3.Positive
+        «Ω» →
+    Not (MinkowskiBilliard.V3.CollisionNull F «Ω» (MinkowskiBilliard.V3.triangles F «Ω»)) →
+    (forall (k : Nat) (ε : Real),
+    LT.lt (OfNat.ofNat 0) ε → Exists
+      (fun (F' : MinkowskiBilliard.Gauge (OfNat.ofNat 2)) =>
+      And (MinkowskiBilliard.SmoothNorm F')
+        (And (MinkowskiBilliard.V3.Planar.Near (DFunLike.coe F) (DFunLike.coe F') k ε)
+          (Exists
+            (fun («Ω'» : Set MinkowskiBilliard.V3.Planar.P) =>
+            And (And (MinkowskiBilliard.Table «Ω'») (Convex Real «Ω'»))
+              (And (MinkowskiBilliard.V3.Positive «Ω'»)
+                (And
+                  (MinkowskiBilliard.V3.Planar.Near (MinkowskiBilliard.V3.support «Ω»)
+                    (MinkowskiBilliard.V3.support «Ω'») k ε)
+                  (Exists
+                    (fun (U : Set (MinkowskiBilliard.State (OfNat.ofNat 2))) =>
+                    And (MinkowskiBilliard.Family F' «Ω'» (OfNat.ofNat 3) U)
+                      (Exists
+                        (fun (s : MinkowskiBilliard.State (OfNat.ofNat 2)) =>
+                        And (Membership.mem U s)
+                          (MinkowskiBilliard.V3.Planar.AnalyticPoint F' «Ω'» s)))))))))))))) :=
+  _
+
+theorem MinkowskiBilliard.V4.check_v4_prop2 :
+  Eq MinkowskiBilliard.V4.Proposition2
+    (Exists
+      (fun (eqs :
+          MinkowskiBilliard.V3.Planar.Axis → Finset (MvPolynomial (Fin (OfNat.ofNat 36)) Rat)) =>
+      Exists
+        (fun (ineqs :
+            MinkowskiBilliard.V3.Planar.Axis → Finset
+              (MvPolynomial (Fin (OfNat.ofNat 36)) Rat)) =>
+        And
+          (Iff
+            (Exists
+              (fun (F : MinkowskiBilliard.Gauge (OfNat.ofNat 2)) =>
+              And (MinkowskiBilliard.SmoothNorm F)
+                (Exists
+                  (fun («Ω» : Set (MinkowskiBilliard.V (OfNat.ofNat 2))) =>
+                  And (MinkowskiBilliard.V3.Domain «Ω»)
+                    (And (MinkowskiBilliard.V3.Positive «Ω»)
+                      (MinkowskiBilliard.OpenFamily F «Ω» (OfNat.ofNat 3)))))))
+            (Exists
+              (fun (b : MinkowskiBilliard.V3.Planar.Axis) =>
+              Exists
+                (fun (z : MinkowskiBilliard.V3.Planar.Inputs) =>
+                And
+                  (forall (p : MvPolynomial (Fin (OfNat.ofNat 36)) Rat),
+                  Membership.mem (eqs b) p → Eq (DFunLike.coe (MvPolynomial.aeval z) p)
+                    (OfNat.ofNat 0))
+                  (forall (q : MvPolynomial (Fin (OfNat.ofNat 36)) Rat),
+                  Membership.mem (ineqs b) q → LT.lt (OfNat.ofNat 0)
+                    (DFunLike.coe (MvPolynomial.aeval z) q))))))
+          (And
+            (forall (b : MinkowskiBilliard.V3.Planar.Axis) (z : MinkowskiBilliard.V3.Planar.Inputs),
+            (forall (p : MvPolynomial (Fin (OfNat.ofNat 36)) Rat),
+              Membership.mem (eqs b) p → Eq (DFunLike.coe (MvPolynomial.aeval z) p)
+                (OfNat.ofNat 0)) →
+            (forall (q : MvPolynomial (Fin (OfNat.ofNat 36)) Rat),
+              Membership.mem (ineqs b) q → LT.lt (OfNat.ofNat 0)
+                (DFunLike.coe (MvPolynomial.aeval z) q)) →
+            Exists
+              (fun (F : MinkowskiBilliard.Gauge (OfNat.ofNat 2)) =>
+              And (MinkowskiBilliard.SmoothNorm F)
+                (Exists
+                  (fun («Ω» : Set (MinkowskiBilliard.V (OfNat.ofNat 2))) =>
+                  And (MinkowskiBilliard.V3.Domain «Ω»)
+                    (And (MinkowskiBilliard.V3.Positive «Ω»)
+                      (Exists
+                        (fun (U : Set (MinkowskiBilliard.State (OfNat.ofNat 2))) =>
+                        And (MinkowskiBilliard.Family F «Ω» (OfNat.ofNat 3) U)
+                          (Exists
+                            (fun (s : MinkowskiBilliard.State (OfNat.ofNat 2)) =>
+                            And (Membership.mem U s)
+                              (Exists
+                                (fun (f : MinkowskiBilliard.V3.Planar.Arcs) =>
+                                And (MinkowskiBilliard.V3.Planar.LocalGraphs F «Ω» s b f)
+                                  (Eq
+                                    (MinkowskiBilliard.V4.jetCoords
+                                      (MinkowskiBilliard.V3.Planar.atContact F «Ω» s) f)
+                                    z))))))))))))
+            (forall (F : MinkowskiBilliard.Gauge (OfNat.ofNat 2)),
+            MinkowskiBilliard.SmoothNorm F → (forall («Ω» :
+                Set (MinkowskiBilliard.V (OfNat.ofNat 2))),
+            MinkowskiBilliard.V3.Domain «Ω» → MinkowskiBilliard.V3.Positive «Ω» →
+            (forall (U : Set (MinkowskiBilliard.State (OfNat.ofNat 2))),
+            MinkowskiBilliard.Family F «Ω» (OfNat.ofNat 3) U → Exists
+              (fun (s : MinkowskiBilliard.State (OfNat.ofNat 2)) =>
+              And (Membership.mem U s)
+                (Exists
+                  (fun (b : MinkowskiBilliard.V3.Planar.Axis) =>
+                  Exists
+                    (fun (f : MinkowskiBilliard.V3.Planar.Arcs) =>
+                    And (MinkowskiBilliard.V3.Planar.LocalGraphs F «Ω» s b f)
+                      (let z : MinkowskiBilliard.V3.Planar.Inputs :=
+                        MinkowskiBilliard.V4.jetCoords
+                          (MinkowskiBilliard.V3.Planar.atContact F «Ω» s) f;
+                      And
+                        (forall (p : MvPolynomial (Fin (OfNat.ofNat 36)) Rat),
+                        Membership.mem (eqs b) p → Eq (DFunLike.coe (MvPolynomial.aeval z) p)
+                          (OfNat.ofNat 0))
+                        (forall (q : MvPolynomial (Fin (OfNat.ofNat 36)) Rat),
+                        Membership.mem (ineqs b) q → LT.lt (OfNat.ofNat 0)
+                          (DFunLike.coe (MvPolynomial.aeval z) q)))))))))))))) :=
+  _
+
+theorem MinkowskiBilliard.V4.check_v4_curvature_rank :
+  Eq MinkowskiBilliard.V4.CurvatureRankBound
+    (forall (d : Nat),
+    LE.le (OfNat.ofNat 2) d → (forall (F : MinkowskiBilliard.Gauge d),
+    MinkowskiBilliard.SmoothNorm F → (forall («Ω» : Set (MinkowskiBilliard.V d)),
+    And (MinkowskiBilliard.Table «Ω») (Convex Real «Ω») → (forall (q : Nat),
+    LE.le (OfNat.ofNat 1) q → (forall (D : Set (MinkowskiBilliard.V3.Parameters d))
+      (φ : MinkowskiBilliard.V3.Parameters d → MinkowskiBilliard.State d),
+    MinkowskiBilliard.V3.Chart F «Ω» D φ → (forall (x : MinkowskiBilliard.V3.Parameters d),
+    Membership.mem D x → (let s : MinkowskiBilliard.State d := φ x;
+    MinkowskiBilliard.V4.RegularFixed F «Ω» q s → Eq
+        (fderiv Real
+          (fun (y : MinkowskiBilliard.V3.Parameters d) =>
+          HSub.hSub (Nat.iterate (MinkowskiBilliard.billiard F «Ω») q (φ y)) (φ y)) x)
+        (OfNat.ofNat 0) →
+    (forall (g : Fin q → MinkowskiBilliard.V d → Real),
+    (forall (j : Fin q),
+      MinkowskiBilliard.Defining «Ω»
+        (Prod.fst (Nat.iterate (MinkowskiBilliard.billiard F «Ω») (Fin.val j) s)) (g j)) →
+    (forall (i : Fin q),
+    LE.le (HSub.hSub d (OfNat.ofNat 1))
+      (Finset.sum (Finset.erase Finset.univ i)
+        (fun (j : Fin q) =>
+        Module.finrank Real
+          (Subtype
+            (fun (x :
+                LinearMap (RingHom.id Real)
+                  (Subtype
+                    (fun (x : MinkowskiBilliard.V d) =>
+                    Membership.mem
+                      (LinearMap.ker
+                        (ContinuousLinearMap.toLinearMap
+                          (fderiv Real (g j)
+                            (Prod.fst
+                              (Nat.iterate (MinkowskiBilliard.billiard F «Ω») (Fin.val j) s)))))
+                      x)) Real) =>
+            Membership.mem
+              (LinearMap.range
+                (MinkowskiBilliard.V4.secondForm (g j)
+                  (Prod.fst (Nat.iterate (MinkowskiBilliard.billiard F «Ω») (Fin.val j) s))))
+              x))))))))))))) :=
+  _
+
+theorem MinkowskiBilliard.V3.theorem_1 : MinkowskiBilliard.V3.Theorem1 := _
+
+theorem MinkowskiBilliard.V3.theorem_2 : MinkowskiBilliard.V3.Theorem2 := _
+
+theorem MinkowskiBilliard.V3.theorem_3 : MinkowskiBilliard.V3.Theorem3 := _
+
+theorem MinkowskiBilliard.V3.corollary_1 : MinkowskiBilliard.V3.Corollary1 := _
+
+theorem MinkowskiBilliard.V3.theorem_4 : MinkowskiBilliard.V3.Theorem4 := _
+
+theorem MinkowskiBilliard.V3.theorem_5 : MinkowskiBilliard.V3.Theorem5 := _
+
+theorem MinkowskiBilliard.main_theorems :
+  And MinkowskiBilliard.Thm1a
+    (And MinkowskiBilliard.Thm1b (And MinkowskiBilliard.Thm1c MinkowskiBilliard.Thm1d)) :=
+  _
+
+theorem MinkowskiBilliard.all_dimensions (d : Nat) (hd : LE.le (OfNat.ofNat 2) d) :
+  Exists
+    (fun (F : Nat → MinkowskiBilliard.Gauge d) =>
+    And (forall (n : Nat), MinkowskiBilliard.SmoothNorm (F n))
+      (And (MinkowskiBilliard.SmoothLimit F)
+        (forall (n : Nat),
+        Exists
+          (fun («Ω» : Set (MinkowskiBilliard.V d)) =>
+          And (MinkowskiBilliard.Table «Ω»)
+            (Exists (fun (q : Nat) => MinkowskiBilliard.OpenFamily (F n) «Ω» q)))))) :=
+  _
+
+axiom propext {a b : Sort 0} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Sort 0} {a b : α} :
+  r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+
+Checked 85167 declarations with no errors

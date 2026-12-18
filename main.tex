@@ -44,40 +44,45 @@
 
 \title{Open sets of periodic orbits in\\smooth Minkowski billiards}
 \author{Peiwei Wu \and Qian Peng\thanks{Corresponding author. \href{mailto:qianpeng@student.unimelb.edu.au}{qianpeng@student.unimelb.edu.au}.}}
-\date{December 17, 2026}
+\date{December 16, 2026; expanded December 18, 2026}
 
 \begin{document}
 \maketitle
 
 \begin{abstract}
-In every dimension \(d\ge2\) we construct smooth bounded convex billiard
-tables with open sets of regular periodic states for reversible strongly
-convex norms converging to the Euclidean norm in \(C^\infty(S^{d-1})\).
-The tables and periods vary. On one planar table the nine branches of
-a period-nine family occupy more than \(1/1300\) of the collision area.
-In dimensions \(d\ge3\) a separate construction gives periods at most
-\(2(d-1)(4d+3)\), including an explicit period of \(44\) in dimension three.
-For smooth norms sufficiently close to Euclidean in \(C^4\) in the
-plane and \(C^3\) in higher dimensions, the three-periodic states
-have measure zero on every smooth convex table. The sharp upper bounds
-for the order of the third return minus the identity are three and
-two, respectively. On positively curved tables we exclude open families
-of any period in which the initial position and outgoing momentum
-range over algebraic patches and all positions and momenta are rational
-functions of these initial data.
+The measure-zero conclusion of Ivrii's conjecture fails for Minkowski
+billiards, even for reversible flat Finsler metrics arbitrarily close
+to Euclidean in \(C^\infty\). In every dimension \(d\ge2\) a single
+such norm realizes every sufficiently large integer \(q\) as the least
+period on an open set of regular states. The smooth bounded convex
+table may depend on \(q\). Without the closeness requirement we
+realize every \(q\ge13(d-1)+4\). On one planar table
+the states of least period nine occupy more than \(1/650\) of the collision area.
+In contrast, for smooth norms sufficiently close to Euclidean in \(C^4\)
+in the plane and \(C^3\) in higher dimensions, the third return minus
+the identity has order at most three and two, respectively, at every
+periodic triangle on every smooth convex table. Both orders and the
+integer differentiability thresholds for these bounds are sharp.
+In the plane a residual set of norms gives order at most four on all
+smooth convex tables, and no smaller bound holds generically.
+We also exclude positive-measure families with
+rational propagation from algebraic patches in any period on positively
+curved tables.
 \end{abstract}
 
 \section{Introduction}
 
 Ivrii's two-term spectral asymptotic formula for manifolds with
 boundary \cite{Ivrii} assumes that periodic billiard rays have measure
-zero. What happens to this dynamical condition if a single smooth
+zero. Ivrii's conjecture concerns ordinary Euclidean billiards. We
+ask about its dynamical conclusion when a single smooth
 norm measures all the chords and the length functional determines
-reflection? Even on a convex table, an arbitrarily small smooth change
+reflection. Even on a convex table, an arbitrarily small smooth change
 of the norm can allow an entire open set of periodic states.
 The nine-flight example has two curved contacts and seven flat ones.
 The distinction between convexity and positive curvature also enters
-the obstructions we prove.
+the obstructions we prove. The examples do not disprove the Euclidean
+conjecture or assert a spectral asymptotic for a Finsler operator.
 
 \paragraph{Conventions.}
 A table \(\Omega\subset\R^d\), \(d\ge2\), is a bounded open convex
@@ -93,7 +98,7 @@ support maximization gives
  \qquad(v\ne0).
 \end{equation}
 Stationarity at a contact \(X\) gives the law of Gutkin and
-Tabachnikov \cite{GT},
+Tabachnikov \cite[Corollary~3.2]{GT},
 \begin{equation}\label{eq:reflection}
  (p_{\rm in}-p_{\rm out})\cdot T=0\qquad (T\in T_X\partial\Omega).
 \end{equation}
@@ -128,19 +133,26 @@ the pullback of the canonical one-form is
 \(\dd\tau+\mu\cdot\dd\xi\), by \eqref{eq:duality} and homogeneity.
 
 \begin{theorem}[Smooth approximation]\label{thm:smooth}
-For every \(d\ge2\) there are smooth reversible strongly convex
-norms \(F_N\) and smooth bounded convex
-tables \(\Omega_N\subset\R^d\) such that
+For every \(d\ge2\) and every sufficiently large integer \(Q\) there
+is a smooth reversible strongly convex norm \(F_Q\) on \(\R^d\) such
+that for \emph{every} integer \(q\ge Q\) some smooth bounded convex
+table admits an open family of period \(q\) for this same norm.
+The norms can be chosen so that for each fixed \(k\ge0\)
 \[
- F_N\longrightarrow |\cdot|\quad\text{in }C^\infty(S^{d-1})
+ \|F_Q|_{S^{d-1}}-1\|_{C^k}=O_{d,k}(Q^{-1/2}).
 \]
-and each billiard admits an open family of periodic orbits. In
-particular the planar tables are simply connected.
+In particular \(F_Q\to|\cdot|\) in \(C^\infty(S^{d-1})\). The planar
+tables are simply connected.
 \end{theorem}
 
-Here the tables and periods vary with \(N\). The construction gives
-no uniform size for the open sets. Different choices of momentum
-patches yield the following explicit bounds.
+The table may vary, and we do not obtain a uniform size for the
+open sets. Transporting
+frames initially restricts us to one parity of the period. To reach
+the other parity we switch one coordinate twice more and close the
+two resulting intervals of use separately. Once both parities are
+available, we insert pairs of flat reflections without changing
+the norm or the action. Different momentum patches give the
+following explicit periods.
 
 \begin{theorem}[Periods and collision area]\label{thm:examples}
 \leavevmode
@@ -149,16 +161,32 @@ patches yield the following explicit bounds.
 period nine and Minkowski perimeter nine. On one branch the canonical
 area exceeds \(9/5000\) and the normalized area exceeds \(1/12000\).
 The union of the nine disjoint branches has normalized area greater
-than \(1/1300\).
-\item[(ii)] For every \(n\ge2\) there is a planar example of period
-\(4n+1\). The norms can be chosen to converge in \(C^2(S^1)\) to
+than \(1/1300\), and including the reversed orbits gives more than
+\(1/650\).
+\item[(ii)] For every odd \(q\ge9\) there is a planar example of period
+\(q\). The norms can be chosen to converge in \(C^2(S^1)\) to
 the Euclidean norm.
-\item[(iii)] For every \(d\ge3\) there is an example of period
-\(q\le 2(d-1)(4d+3)\). In dimension three one can take \(q=44\)
+\item[(iii)] For \(m=d-1\ge1\) we realize every period \(q\ge13m+4\),
+as well as every \(q\ge13m-4\) with \(q\equiv m\pmod 2\).
+In particular all periods from \(17\) onwards occur in the plane.
+In dimension three one can also realize \(q=44\)
 with reference polygon and momentum coefficients over
 \(\mathbb Q(\sqrt2)\).
 \end{enumerate}
 \end{theorem}
+
+The distinction is between finding periodic orbits and making an
+iterate the identity on a full-dimensional open set. In the
+position--momentum description one alternates two chord maps;
+see also Albers, Chavez Caliz and Tabachnikov \cite[\S\S2--3]{ACT} for
+the relation to symplectic billiards. For pairs of planar tables,
+Albers, Lander and Westermann \cite[Theorems~1.2 and~6.1]{ALW}
+give a fully periodic polygonal example and prove existence of
+periodic trajectories for smooth strictly convex curves. Here we
+prescribe the momenta first. Differentiating a single constant action then closes all the
+flights. To keep every derivative of the perturbation small we
+accumulate the required change by repeated visits to the same
+momentum patches.
 
 For comparison, a projective billiard specifies a transverse line
 at each point of the wall and uses the linear involution fixing the
@@ -178,9 +206,9 @@ In particular, they cannot be assigned independently at each wall.
 An ellipsoidal norm \(F(v)=|Cv|\) reduces to the Euclidean one by
 \((X,p)\mapsto(CX,C^{-\mathsf T}p)\). For the unit momentum sphere
 \eqref{eq:reflection} gives the ordinary specular law \cite{Tab}. In the Euclidean plane
-Rychlik \cite[Theorem~1.2]{Rychlik} proved nullity for triangular
-orbits on smooth strictly convex tables. Wojtkowski's Jacobi field
-argument \cite[\S4]{Wojtkowski} relates the curvature at a fixed
+Rychlik \cite{Rychlik} proved nullity for triangular
+orbits on smooth positively curved tables. Wojtkowski's Jacobi field
+argument \cite{Wojtkowski} relates the curvature at a fixed
 contact to the angle and perimeter. Vorobets \cite{Vorobets} proved
 nullity in every dimension, and Merenkov and Zharnitsky
 \cite[Theorem~1.1]{MZ} proved the sharp planar Hausdorff dimension
@@ -189,9 +217,10 @@ bound one for \(C^3\) boundaries.
 At a fixed point of \(B^3\) the \emph{order} is the least positive
 order of a nonzero derivative of \(B^3-\id\) in a local chart,
 or infinity if all vanish. It is invariant under smooth local conjugacy.
-The companion preprint of Peng and Wu \cite[Proposition~A.3]{PW}
-gives the sharp upper bound two for the order at a Euclidean triangular orbit
-in every dimension. For convex tables, Sections~\ref{sec:expand}
+The companion preprint of Peng and Wu \cite{PW} treats finite-order
+nondegeneracy for all Euclidean periods. Its Proposition~A.3 gives
+the sharp upper bound two at Euclidean triangles in every dimension.
+For convex tables, Sections~\ref{sec:expand}
 and~\ref{sec:tilt} prove this bound and Section~\ref{sec:equilateral}
 realizes equality. These arguments use no all-period theorem from
 \cite{PW}. In the plane arbitrarily small perturbations of the norm
@@ -218,7 +247,10 @@ norms arbitrarily close to Euclidean in \(C^\infty\).
 The \(C^4\) and \(C^3\) norms measure closeness within the class of
 smooth reversible strongly convex norms. The neighborhood is
 independent of all curvature, side length and
-incidence bounds. Sharpness here concerns the return order.
+incidence bounds. Section~\ref{sec:threshold} shows that even
+\(C^{k-1,\alpha}\) closeness, for any \(0<\alpha<1\), does not suffice
+for the order bound. We do not claim that the same regularity is
+necessary for measure zero.
 In the plane the derivative of the Euclidean curvature formula
 degenerates when the middle turn tends to \(\pi\). One must control
 the second derivative as well, even if a different turn tends to zero.
@@ -240,14 +272,15 @@ complex algebraic hypersurface defined over \(\R\).
 
 \begin{theorem}[Rational propagation]\label{thm:rational}
 In every dimension \(d\ge2\), for every norm as above and every table
-with \(\II>0\) everywhere, no open periodic family of any finite period
-has both of the following properties on a nonempty open subset.
+with \(\II>0\) everywhere, no set of regular fixed points of
+\(B^q\), \(q\ge1\), of positive collision measure has both properties:
 \begin{enumerate}
 \item The initial position \(X_0\) and outgoing momentum \(p_0\)
-range over algebraic patches of \(\partial\Omega\) and \(\partial L\),
+lie in algebraic patches of \(\partial\Omega\) and \(\partial L\),
 respectively.
 \item All positions and momenta along the orbit are rational functions
-of the Cartesian coordinates of \((X_0,p_0)\) on the product of the two patches.
+of the Cartesian coordinates of \((X_0,p_0)\), with the same formulas
+throughout the set.
 \end{enumerate}
 \end{theorem}
 
@@ -272,10 +305,11 @@ their total action.
 
 The obstruction proofs can be read independently of these constructions.
 Sections~\ref{sec:jets}--\ref{sec:sharp} treat triangles and duality.
-Section~\ref{sec:generic} gives a further planar restriction for
-arbitrary norms. In particular, the fourth derivatives together with
-the lower jets of six arcs determine their analytic germs in an open
-family at almost every orbit. Section~\ref{sec:rational} proves
+Section~\ref{sec:generic} gives a planar bound of four on the order
+for a residual set of norms, simultaneously on all smooth convex
+tables. For arbitrary norms and positively curved tables, the
+fourth jets of six arcs determine their analytic germs at almost
+every orbit of an open triangular family. Section~\ref{sec:rational} proves
 Theorem~\ref{thm:rational} by studying the branching of tangent chords.
 
 \section{A nine-flight family}\label{sec:nonagon}
@@ -722,6 +756,11 @@ invariance. Their positions lie in disjoint neighborhoods. With
  \frac{4ae_*^2}{C}>\frac1{12000},\qquad
  \frac{9\cdot4ae_*^2}{C}>\frac1{1300}.
 \]
+Time reversal fixes the position and negates the tangential
+momentum, so it preserves area. The reversed images are disjoint
+from the original ones: from the neighborhood of \(q_j\) the next
+hit would have to lie near both \(q_{j-1}\) and \(q_{j+1}\). Thus
+the total fraction for least period nine exceeds \(1/650\).
 This proves the first assertion of Theorem~\ref{thm:examples}.
 
 \subsection{Convex tables with two derivatives of control}\label{sec:convexlimit}
@@ -732,7 +771,7 @@ The radius of curvature of a dual arc at its center is
 decrease. We must still make the two chains end on the same parabolas
 and give them equal quadratic contributions to the action.
 
-Let \(q=4n+1\), \(n\ge2\), and repeat the regular polygon construction
+Let \(q=4n+1\) or \(4n+3\), \(n\ge2\), and repeat the regular polygon construction
 with \(\alpha=\pi/q\) and switches at \(0\) and \(2n+1\).
 Use the same formulas for \(b,c,r,R,h,k\), and put
 \(2a=(2n+1-r^2)k\). Number the edges of each block locally from \(0\)
@@ -742,7 +781,8 @@ internal edges the coefficients
 \begin{array}{c|c|c|c}
  &K& k_j/k\ (j\text{ odd})& k_j/k\ (j\text{ even})\\ \hline
  \text{first}&2n& 1-r^2/n & 1\\[2pt]
- \text{second}&2n-1& 1+(1-r^2)/(2n-2)&1+(1-r^2)/(2n-2).
+ \text{second }(q=4n+1)&2n-1& 1+(1-r^2)/(2n-2)&1+(1-r^2)/(2n-2)\\[2pt]
+ \text{second }(q=4n+3)&2n+1& 1-(1+r^2)/(2n)&1-(1+r^2)/(2n).
 \end{array}
 \]
 These positive coefficients sum to \(2a\) in each block, including
@@ -803,8 +843,9 @@ Write \(m=d-1\). The two scalar sums in \eqref{eq:stationary}
 generalize to \(2m\) linear dependencies among the equations for
 the positions. A flat contact leaves \(m\) position coordinates free.
 At a switch we prescribe one of them and keep \(m-1\) free. We will
-use \(2m\) switches so that the number of free coordinates equals
-the number of independent equations.
+first use \(2m\) switches so that the number of free coordinates
+equals the number of independent equations. Two extra switches will
+require two extra relations.
 
 \subsection{The position equations}\label{sec:positions}
 
@@ -834,7 +875,8 @@ Suppose the action is constant in the parameters. Then near zero the free
 coordinates are uniquely determined smooth functions of the parameters making every
 displacement an outward normal to its momentum patch. If the patches and walls are
 realized on a single dual body and convex table with first hits, the resulting
-family is open.
+family contains an open set of fixed points of \(B^q\). A contact
+neighborhood visited only once gives least period \(q\).
 \end{lemma}
 
 \begin{proof}
@@ -862,6 +904,38 @@ Since every parameter enters some momentum immersion, the variation is zero. The
 inverse function theorem gives openness. A
 single switch whose neighborhood is visited only once excludes any shorter return.
 \end{proof}
+
+\paragraph{Switching a coordinate more than twice.}
+Here is the extension of Lemma~\ref{lem:positions} that lets us
+prescribe the parity. Allow \(2\nu\) switches, with every coordinate
+still changed at least twice. At every switch require, throughout
+the parameter neighborhood, that the two derivatives in the changing
+coordinate lie in its plane, and that the derivatives in each
+unchanged coordinate have equal projections on the free space.
+
+For one coordinate sum its rows of \(Y\) over a maximal uninterrupted
+interval of use of one label, from a switch \(a\) to the next switch
+\(b\) of that coordinate. This sum is independent of \(\zeta\):
+internal terms cancel by flat matching or equality of the free
+projections, and the end terms vanish by the plane condition.
+We require each such sum to vanish separately, not just the sum for
+all occurrences of a label. These are \(2\nu\) relations with disjoint
+supports for \(qm-2\nu\) free coordinates. The kernel and openness
+arguments of the lemma are unchanged.
+
+For clarity, put \(R_j=X_j-Q_j\) at \(\zeta=0\), so \(R_j=0\) except
+at switches. For a label derivative \(\partial\) on \([a,b)\) its
+row sum is exactly
+\begin{equation}\label{eq:interval}
+ \partial\sum_{j=a}^{b-1}p_j\cdot(Q_{j+1}-Q_j)
+ +\sum_{a<j<b}\partial(p_{j-1}-p_j)\cdot R_j
+ +(\partial p_{b-1})\cdot R_b-(\partial p_a)\cdot R_a .
+\end{equation}
+The opposite end momenta \(p_{a-1},p_b\) do not use this label.
+Thus the last two terms, too, are derivatives of the corresponding
+jump supports on \(R_j\), since the jumps annihilate \(\partial R_j\).
+We read intervals cyclically. This formula will let us allocate
+the action one interval at a time.
 
 \subsection{Convex completion of the table}\label{sec:table}
 
@@ -914,7 +988,7 @@ center. Its first two derivatives are \(O(1/(Mr))\), \(O(1/(Mr^2))\). Since
 the old one and \(I\), plus \(O(1/M)\). It stays positive for large \(M\). Copy at
 antipodes.
 
-For Theorem~\ref{thm:smooth} the centers are fixed, the intrinsic charts tend
+For Theorem~\ref{thm:smooth} the altered centers are fixed, the intrinsic charts tend
 smoothly to spherical charts, and normals at some centers can tilt slightly. Invert
 the normal maps on smaller fixed caps by smooth local inversion. Their supports
 tend smoothly to one there. Ordinary fixed cutoffs of \(H-1\) now suffice, again
@@ -981,7 +1055,8 @@ exactly in each group. The intervening \(A,B\) flights are planar.
 
 \subsection{A chain with prescribed end frames}\label{sec:chain}
 
-Suppose a planar side of length \(L\) and direction \(v\) has strict support
+Before the replacements all sites lie in the same plane.
+Suppose a side of length \(L\) and direction \(v\) has strict support
 against all other sites on its inward side, apart from its endpoints. Require
 strict support also for the two adjacent contact planes at all sites other than
 their own. Use a chain of turns with transverse product
@@ -1029,146 +1104,207 @@ All new directions in a chain are distinct, since projection onto \(Jv\) increas
 strictly across its successive turns. The new directions are close to \(v\), so
 distinctness modulo sign across disjoint original direction caps persists.
 
-\subsection{Rank of the small turns}\label{sec:rank}
+\subsection{An exchange in three turns}\label{sec:exchange}
 
-Let \(v_0,\ldots,v_n\) be one block including the chain and transport
-\(W_j=R(v_{j-1},v_j)W_{j-1}\). At an internal turn put
-\[
- T_j=W_j^{\mathsf T}(v_j-v_{j-1})/[v_j\cdot(v_j-v_{j-1})].
-\]
-In the limit the \(\theta T_j\) at small turns span \(\R^m\) for \(m\ge2\). Indeed
-the untransported limiting small normals span \(v^\perp\) by the two distinct
-slopes at each \(l\). Pulling them back successively by the limiting preceding
-reflections preserves the span, since reflection changes a vector by a multiple of
-its normal. The final reflection at that turn just changes the sign. The
-denominators are \(|v_j-v_{j-1}|^2/2\), giving nonzero finite scale factors. The
-frame entering the chain has a fixed limit. As the preceding ordinary \(T_j\) is
-bounded, the successive scaled differences \(\theta(T_{j+1}-T_j)\) up to and
-through the small turns span as well, by telescoping. They are columns belonging to
-internal edges if the original side is internal.
+For short periods we want to move just one transverse axis into
+the plane. Write \(S\) for the interchange of \(Jv\) and a chosen
+axis \(E\) in the moving bases. We can realize \(S\) with three
+small turns, with no net displacement along \(E\).
 
-\section{A period bound in higher dimensions}\label{sec:bounded}
+In coordinates along the central direction, its left normal and
+\(E\), take the four unit directions
+\[
+ (c,-s,0),\quad (a,-s/2,ts/2),\quad
+ (a,s/2,-ts/2),\quad (c,s,0),
+ \qquad c=\cos\theta,\quad s=\sin\theta,
+\]
+where \(a>0\) is fixed by unit length. With equal weights the
+last two components of the sum vanish. Divide the three normals
+(successive differences) by \(s/2,s,s/2\), respectively. At
+\(\theta=0\) their limits in the transverse plane have slopes
+\(t,-t,t\) and first component one. The reflections and their
+transverse matrices extend smoothly to this limit. With
+\(u=\arctan t\), reflection with normal at angle \(u\) has matrix
+\[
+ P_u=\begin{pmatrix}-\cos 2u&-\sin 2u\\-\sin 2u&\cos 2u\end{pmatrix}.
+\]
+Thus the limiting product is \(P_u P_{-u}P_u=P_{3u}\), equal to
+\(S\) at \(u=-\pi/12\). Its first diagonal entry has nonzero
+\(u\)-derivative there. For small positive \(\theta\) choose
+\(u(\theta)\) by the implicit function theorem to keep this entry
+zero. Orthogonality and the signs of the off-diagonal entries give
+exactly \(S\). These limiting normals have pairwise positive scalar
+products and span the two transverse directions. We may prefix
+ordinary small planar turns, recenter the list and adjust the
+extreme weights as in Section~\ref{sec:chain}. The support proof
+there applies unchanged, since \(|\tan(-\pi/12)|<1\).
 
-We prove Theorem~\ref{thm:examples}(iii). For this construction \(m=d-1\ge2\).
-Start with a regular \((8m+1)\)-gon of side one, traversed counterclockwise. Use
-\(2m\) consecutive blocks of four sides, except that one block has five. The
-switches are \(A_1,\ldots,A_m,B_1,\ldots,B_m\). At \(A_i\) replace \(z_i\) by
-\(t_i\) in coordinate \(i\), undoing this at \(B_i\). Each label occurs in \(m\)
-blocks. Put
+\section{Prescribing the period}\label{sec:bounded}
+
+We prove Theorem~\ref{thm:examples}(iii). To keep the number of
+flights linear in \(m=d-1\), move the active column from \(1\) to
+\(m\) and then back along the same list. In each block the frame
+and coefficient problems now involve at most three space dimensions.
+The intervals between changes of a given coordinate can now have
+different lengths. We divide the prescribed action separately over
+the blocks of each such interval.
+
+Choose \(\nu=m\) or \(m+1\). Start with a regular \((6\nu+1)\)-gon
+of side one. Use the switch list
 \[
- \beta=\pi/(8m+1),\quad b=\sin\beta,\quad c=\cos\beta,\quad
- r=b/c,\quad h=2b^2/c,\quad k=4b^2,\qquad a=5k/2.
+ A_1,\ldots,A_m,B_m,\ldots,B_1 .
 \]
-At a switch with unit tangent \(e\), write \(w=Je\). Incoming and outgoing
-directions are \(ce-bw,ce+bw\). On incoming edges take column \(i\) equal to
-\(-Jv\), on outgoing edges take \(-Jv\) at \(A_i\) and \(+Jv\) at \(B_i\). Use the
-same other columns on both sides by the frame convention in Section~\ref{sec:bend}.
-Replace the second side of each block by that section's chain, matching these end
-frames. The original sides have distinct directions modulo sign by oddness. All
-required supports are strict. Each new turn adds one flight. Thus the number \(q\)
-satisfies
+For \(\nu=m+1\) append another \(A_1,B_1\) at distinct sites, using
+the same parameters. At \(A_i\) replace \(z_i\) by \(t_i\), and at
+\(B_i\) change it back. Each block has three sides except the first
+\(A_m B_m\), which has four. Set
 \[
- q\le 8m+1+2m\bigl(4(m-1)+4+2\bigr)
- \le 2m(4m+7)=2(d-1)(4d+3).
+ \beta=\pi/(6\nu+1),\qquad b=\sin\beta,\quad c=\cos\beta,
+ \quad r=b/c,\quad h=2b^2/c,\quad k=4b^2.
 \]
+At each switch the incoming and outgoing directions are \(ce-bw\)
+and \(ce+bw\), where \(e\) is the tangent and \(w=Je\). The incoming
+active column is \(-Jv\), the outgoing one \(-Jv\) at \(A_i\) and
+\(+Jv\) at \(B_i\). All other columns agree across the switch.
+
+Start with columns \((-Jv,E_2,\ldots,E_m)\) at \(A_1\). Replace the
+second side of each block as follows. In \(A_i A_{i+1}\) exchange
+\(Jv,E_{i+1}\) by Section~\ref{sec:exchange}. With the two ordinary
+turns flanking this side the product on this pair is \(DSD=-S\).
+Thus column \(i\) moves from \(-Jv\) to \(E_{i+1}\), and column \(i+1\)
+from \(E_{i+1}\) to \(-Jv\). In \(B_{i+1} B_i\) prefix one small planar
+turn to the exchange. The product is \(DSDD=DS\), taking column
+\(i+1\) from \(+Jv\) to \(E_{i+1}\) and column \(i\) from \(E_{i+1}\) to
+\(-Jv\). This restores the other columns in reverse order. In
+each block with the same active coordinate at both ends, insert
+small planar turns on the second side: one or two to give four
+internal turns in an \(A_i B_i\) block, and one to give three in a
+\(B_1 A_1\) block. These give the required signs. This includes
+\(m=1\), when there are no exchanges.
+
+The number of flights is
+\[
+ (6+7)(m-1)+(5+4)(1+\nu-m)=13m-4+9(\nu-m).
+\]
+Any even number of additional planar turns may be included on the
+replaced side of the first \(B_1 A_1\), centering the turns about that side.
+For each fixed list take \(\theta\) sufficiently small. Strict support,
+positive limiting lengths and distinctness modulo sign follow from
+Section~\ref{sec:chain} and oddness of the original polygon.
 
 \subsection{Matching the dual patches at flat contacts}\label{sec:coefficients}
 
-At both ends of a block prescribe
+In a given block let \(M_l\) be the number of blocks in the current
+uninterrupted interval of use of \(u_l=t_l\) or \(z_l\). Put
+\(A_*=5\nu k\), \(a_l=A_*/M_l\) within this block, and
 \[
- p=v+2rWu-he|u|^2
+ H(u)=\tfrac13\sum_{u_l=t_l}a_l t_l^4
+       -\tfrac13\sum_{u_l=z_l}a_l(4z_l^3+z_l^4).
 \]
-using the appropriate switch tangent. On a block use
+Use the transported frames \(W_j\) and seek patches
 \[
- H(u)=\tfrac13\sum_{u_i=t_i}t_i^4-\tfrac13\sum_{u_i=z_i}(4z_i^3+z_i^4),
- \qquad p_j=v_j+2r W_j u+\tfrac12 D_j|u|^2+G_j H(u).
+ p_j=v_j+2rW_ju+\tfrac12\sum_l D_{jl}u_l^2+G_j H(u).
 \]
-Here \(D_j,G_j\) are vector coefficients. We prescribe \(D_j=-2he\), \(G_j=0\) at the two ends, with
-the respective switch tangents. We need both successive coefficient differences
-parallel to \(v_j-v_{j-1}\), and
+At either end prescribe \(D_{jl}=-2he\) for every \(l\), using the
+corresponding switch tangent, and \(G_j=0\). On the reference flights
+of lengths \(L_j\) we require
 \[
- D_j\cdot v_j<0,\quad \sum L_jD_j\cdot v_j=-2a,\quad
- \sum L_j G_j\cdot v_j=a.
+ D_{jl}\cdot v_j<0,\qquad \sum_j L_jD_{jl}\cdot v_j=-2a_l,
+ \qquad \sum_j L_jG_j\cdot v_j=1 .
 \]
-To solve these conditions, decompose a coefficient as \(-\kappa_jv_j+W_j\gamma_j\).
-Matching is equivalent to
+
+For each coefficient separately, decompose it as
+\(-\kappa_jv_j+W_j\gamma_j\). Its change at an internal turn must
+be parallel to \(n_j=v_j-v_{j-1}\). Reflecting the preceding
+coefficient across \(n_j^\perp\) preserves its tangential projection
+and gives \(-\kappa_{j-1}v_j+W_j\gamma_{j-1}\). Matching is thus
+equivalent to
 \[
- \gamma_j=\gamma_{j-1}+(\kappa_{j-1}-\kappa_j)T_j.
+ \gamma_j=\gamma_{j-1}+(\kappa_{j-1}-\kappa_j)T_j,
+ \qquad T_j=W_j^{\mathsf T}n_j/(v_j\cdot n_j).
 \]
-Indeed, reflecting the preceding coefficient in the turn hyperplane
-preserves its tangential projection and gives
-\(-\kappa_{j-1}v_j+W_j\gamma_{j-1}\).
-The new coefficient differs from this one by a multiple of
-\(v_j-v_{j-1}\). Its scalar product with \(v_j\) determines the
-multiple, giving the displayed recurrence. The column corresponding to a change of an
-internal \(\kappa_j\) in the terminal tangential coefficient and total radial
-weight is
+Only the one or two columns in the space of this block occur in the
+\(T_j\)'s or the prescribed end coefficients. Work just in these
+coordinates. Varying an internal \(\kappa_j\) changes the terminal
+\(\gamma\) and total radial weight \(\sum L_j\kappa_j\) by the column
 \[
  (T_{j+1}-T_j,L_j).
 \]
 
-For the quadratic coefficients set all \(\kappa_j=k\) initially.
-This meets the radial conditions at both ends since \(2hc=k\).
-Start the recursion with the prescribed tangential coefficient. Select \(m\)
-internal columns with independent scaled limits from Section~\ref{sec:rank} and
-also the unbent third original edge \(g\) of length one. Both turns touching \(g\)
-stay away from zero, so its top entries stay bounded. Scale the first \(m\) rows by
-\(\theta\). The limiting matrix is invertible, by expanding along the \(g\)-column.
-The desired scaled tangential correction tends to zero and the radial correction
-tends to \((5-n_0)k\), where \(n_0=4\) or 5 is the original number of sides in this
-block. Thus changes at the \(m\) selected places tend to zero, and the change at
-\(g\) tends to a nonnegative limit. All radial coefficients remain strictly
-positive. For \(G\) start at zero with zero prescribed endpoints and impose total
-radial weight \(-a\) using the same invertible system. No radial sign is required
-there. Since \(H\) vanishes through degree two,
-\(Dp_j(0)=2r W_j\) and \(v_j\cdot D^2p_j(0)=-\kappa_j I\).
-Thus each patch is immersed and positively curved at zero. The weighted action on the reference
-displacements is
+\paragraph{Rank and positivity.}\label{sec:rank}
+Use only the columns of the edges replacing the second side, and
+multiply their top rows by \(\theta\). The scaled \(\theta T_j\)'s
+at the intervening small turns span the active transverse space in
+the limit. Indeed, the limiting normals after division by \(\theta\)
+span it, and pulling each back through preceding reflections only
+adds combinations of earlier normals. The reflection at the turn
+itself changes the sign. Finally \(v_j\cdot n_j=|n_j|^2/2\) supplies
+nonzero limiting scale factors. At the two flanking turns
+\(\theta T_j\to0\). Hence the limiting differences span by telescoping,
+and their sum is zero. The sum of the bottom entries tends to one.
+The scaled matrix therefore has full row rank in the limit, with a
+bounded right inverse for small \(\theta\) obtained from a fixed minor.
+
+For \(D_{jl}\) start with all \(\kappa_j=k\), as required at the ends
+by \(2hc=k\). The scaled terminal mismatch tends to zero. If the
+original block had \(n_0\) sides, the missing radial weight tends to
+\(2a_l-n_0 k>0\), since \(M_l\le 2\nu-1\) and \(n_0\le4\).
+Add this limiting amount to \emph{each} coefficient on the replaced
+side. By the column sum just computed, the remaining scaled mismatch
+tends to zero in every row. Correct it by the bounded right inverse.
+All \(\kappa_j\) remain strictly positive. For \(G_j\) use zero end
+data and total radial weight \(-1\) in the same system, without a sign
+condition. Since \(H\) vanishes through degree two, each patch is
+immersed and positively curved at zero. Its block contributes
 \[
- \sum L_jp_j\cdot v_j=\sum L_j-a|u|^2+aH(u).
+ \sum_j L_j p_j\cdot v_j=\sum_j L_j-\sum_l a_l u_l^2+H(u).
 \]
 
 \subsection{Cylindrical switches and cancellation}\label{sec:switch}
 
 Write \(s=1+z_i,t=t_i\), and take \(\sigma=-1\) at \(A_i\), \(+1\) at \(B_i\). Set
-\(U=s-\sigma t,\ V=s+\sigma t\). At either switch, subtract from both momenta the common term
+\(U=s-\sigma t,\ V=s+\sigma t\). Subtract from both momenta the common term
 \[
- 2r\sum_{\ell\ne i} u_\ell W_\ell
-     -he\sum_{\ell\ne i}u_\ell^2,
+ 2r\sum_{l\ne i} u_l W_l-he\sum_{l\ne i}u_l^2,
 \]
-where \(W_\ell\) denotes column \(\ell\) of the local frame.
-The remaining planar vectors are values of
-\[
- P(x)=(c+hx(1-x))e+b(1-2x)w,
-\]
-with input and output \(s,t\) at \(A_i\) and \(1+t,1-s\) at \(B_i\). Thus the jump
+where \(W_l\) denotes column \(l\) of the local frame. The remaining
+planar vectors are values of \(P(x)=(c+hx(1-x))e+b(1-2x)w\), with
+input and output \(s,t\) at \(A_i\) and \(1+t,1-s\) at \(B_i\). Thus the jump
 equals \(V[\sigma h(U-1)e-2bw]\). At the switch of reference position \(Q\) use
 \[
- f(U)=\frac{ma}{6}(U^3-3U+2),\qquad
- X=Q+\frac{\sigma f'(U)}h e+\frac{(U-1)f'(U)-f(U)}{2b}w+\zeta,\quad
- \zeta\perp e,w .
+ f(U)=\frac{A_*}{6}(U^3-3U+2),\quad
+ X=Q+\frac{\sigma f'(U)}h e+\frac{(U-1)f'(U)-f(U)}{2b}w+\zeta,
+ \quad \zeta\perp e,w .
 \]
 The bracketed vector has support \(f\) on \(X-Q\) and annihilates its derivative.
-The tangential speed at \(U=1\) has magnitude \(ma/h\). The graph has positive
-inward second derivative \(h^2/(2bma)\) there. The two changes of action for the
-label pair have sum
+The tangential speed at \(U=1\) has magnitude \(A_*/h\). The graph has positive
+inward second derivative \(h^2/(2bA_*)\) there. The two changes of action have sum
 \[
  (s-t)f(s+t)+(s+t)f(s-t)
- =ma\left(t^2+z_i^2+\frac{4z_i^3+z_i^4-t^4}{3}\right).
+ =A_*\left(t^2+z_i^2+\frac{4z_i^3+z_i^4-t^4}{3}\right).
 \]
-Each \(t_i\) and \(z_i\) occurs in exactly \(m\) block sums.
-The displayed identity therefore cancels their full variable part. The central normals and the
-strict supporting planes constructed in Section~\ref{sec:bend} allow both completions of
-Section~\ref{sec:assembly}. The switch cylinders have the required
-derivative matching. Lemma~\ref{lem:positions} now gives an open family,
-and the single visit to \(A_1\) proves minimality.
+Over each interval of use the weights \(a_l\) sum to \(A_*\).
+In \eqref{eq:interval} only the two end switches contribute support
+derivatives, one of type \(A_l\) and one of type \(B_l\), in either
+order. Their sum cancels the derivative of the reference action by
+the displayed identity. The free projection of momentum is exactly
+the common linear term in the other columns. Thus all the hypotheses
+of Section~\ref{sec:positions} hold, even with the extra two switches.
+After both completions the family is open, and the first \(A_1\)
+site is visited only once. The two starting counts differ by nine,
+so adjoining even increments gives the asserted periods.
 
 \subsection{Forty-four flights in dimension three}\label{sec:explicit}
 
-For \(m=2\) we can use four blocks of four sides and vary two lengths to close the
-polygon. All the ensuing choices are explicit. Write \(R_u\) for planar rotation
+For this separate example take \(m=2\) and use the order
+\(A_1,A_2,B_1,B_2\), so each label occurs in exactly two blocks.
+Use four sides per block and vary two lengths to close the polygon.
+Write \(R_u\) for planar rotation
 through \(2\arctan u\), \(X=(1,0,0)\), \(Z=(0,0,1)\). Use \(c=99/101,b=20/101\) and
-the same formulas for \(r,h,k,a\) as above. Take the four switch tangents in order
+the same formulas for \(r,h,k\) as above. Here take \(A_*=5k\), so
+\(a_l=5k/2\) for every label. Equivalently, divide \(H\) by \(5k/2\)
+and multiply \(G_j\) by that factor, as in the exact calculation.
+Take the four switch tangents in order
 \[
  X,\quad R_{1/139}JX,\quad -R_{-1/107}X,\quad -R_{1/83}JX .
 \]
@@ -1221,7 +1357,8 @@ insertion.
 
 \subsection{A main polygon and auxiliary polygons}\label{sec:grid}
 
-On the main \(P\)-gon designate \(B_*=2m(2m+2)\) sites at indices
+Choose \(\nu=m\) or \(m+1\). On the main \(P\)-gon designate
+\(B_*=2\nu(2m+2)\) sites at indices
 \(j=sM,\ 0\le s<B_*\). Every \((2m+2)\)-nd site starting at zero is a switch. The
 other designated sites are called marks. There are \(2m+1\) marks between switches.
 Leave a long unused part of the polygon after the last site. Set
@@ -1460,9 +1597,11 @@ marks to restore the coordinates. Only \(N\) laps at each of the
 other marks are needed. We compute first how much action the
 switches contribute.
 
-Use cyclic order \(A_1,B_1,\ldots,A_m,B_m\). In block \(A_i B_i\) use
-\(Z=(Z_1,\ldots,Z_m)\) with coordinate \(i\) replaced by \(T_i\), in block \(B_i
-A_{i+1}\) use \(Z\). At each switch of the pair put
+Use cyclic order \(A_1,B_1,\ldots,A_m,B_m\), appending another
+\(A_1,B_1\) for \(\nu=m+1\), with the same variables at distinct sites.
+In block \(A_i B_i\) use
+\(Z=(Z_1,\ldots,Z_m)\) with coordinate \(i\) replaced by \(T_i\);
+in the block following each \(B_i\) use \(Z\). At each switch of the pair put
 \[
  \rho_i=\sqrt{1-\sum_{l\ne i} Z_l^2},\qquad
  t=\tfrac12\arcsin(T_i/\rho_i),\quad z=\tfrac12\arcsin(Z_i/\rho_i),\quad s=\beta+z.
@@ -1501,23 +1640,40 @@ vanish at \((0,\beta)\), and both pure second derivatives there are
 \(4\sin^2\beta\). Write \(D_1(t)=\mathcal H(t,\beta), D_2(z)=\mathcal
 H(0,\beta+z)\), so \(\mathcal H(t,s)=D_1(t)+D_2(z)\).
 
-For \(b=\sin\beta\), \(\epsilon_0=b^2/(4m)\), prescribe the following positive
-definite block deficits, in units of \(N^2\).
+\paragraph{Allocating the switch action.}
+After each occurrence of \(B_i\), let \(g\) count the intervening
+pairs before the next \(A_i\); thus \(0\le g\le\nu-1\). Write
+\(A_j\) for the switch immediately following this \(B_i\), possibly
+with \(j=i\). With \(b=\sin\beta\), \(\epsilon_0=b^2/(4\nu)\), prescribe
+the following deficits on the reference displacements, in units of
+\(N^2\):
 \[
- \begin{aligned}
- A_iB_i:\quad D(u)&=\lambda_0\left(\rho_i D_1(t)+\epsilon_0\sum_{l\ne i}Z_l^2\right),\\
- B_iA_{i+1}:\quad D(Z)&=\frac{\lambda_0}{m}\left(\sum_{j=1}^m\rho_jD_2(z_j)
-                          -(m-1)\epsilon_0 |Z|^2\right).
- \end{aligned}
+\begin{aligned}
+ A_i B_i:\quad D(u)&=\lambda_0\left(\rho_i D_1(t)+\epsilon_0\sum_{l\ne i}Z_l^2\right),\\
+ B_i A_j:\quad D(Z)&=\lambda_0\left(\rho_i D_2(z)+\epsilon_0\sum_{l\ne i}Z_l^2
+                              -2g\epsilon_0 Z_i^2\right).
+\end{aligned}
 \]
-Here \(z_j=\frac12\arcsin(Z_j/\rho_j)\). Each expression depends
-only on its block tuple. Across the \(m\) blocks of the first kind,
-each \(Z_l^2\) occurs \(m-1\) times in the extra sums. The blocks
-of the second kind cancel exactly these terms. The total deficit,
-multiplied by \(N^2\), thus equals the full switch contribution. At zero both have
-zero value and gradient. The first Hessian is diagonal with entries \(\lambda_0 b^2\) in
-coordinate \(i\) and \(2\lambda_0\epsilon_0\) elsewhere. The second is \(\lambda_0
-b^2(m+1)/(2m^2)\) times the identity. This also works for \(m=1\).
+Both depend only on their own tuples. Both vanish with their first
+derivatives at zero. The Hessians there are diagonal, with entries
+\(2\lambda_0\epsilon_0\) off coordinate \(i\), and in coordinate \(i\)
+respectively \(\lambda_0 b^2\) and \(\lambda_0(b^2-4g\epsilon_0)\).
+All entries are positive and at most \(\lambda_0 b^2\).
+
+To check \eqref{eq:interval}, the free projection at each switch is
+the common linear complementary term. For \(T_i\) the interval is
+just \(A_i B_i\), and differentiating the two switch contributions
+leaves only the derivative of \(\lambda_0\rho_i D_1(t)\) in these
+units. For \(Z_i\) the two ends, \(B_i\) and the next \(A_i\), give
+the derivative of \(\lambda_0\rho_i D_2(z)\), since \(\rho_i,t\)
+are independent of \(Z_i\). Each intervening pair contributes the
+derivative of its full switch action, accounted for by its two
+successive deficits. There are \(2g\) intervening blocks, each
+adding \(\lambda_0\epsilon_0 Z_i^2\); the negative term on the
+initial block cancels them exactly. Thus every required interval
+sum vanishes once these deficits are realized. This explains the
+small quadratic terms: they make each Hessian positive without
+transferring action between separate visits of a label.
 
 \subsection{Fractional iterates in one coordinate}\label{sec:roots}
 
@@ -1654,21 +1810,92 @@ All altered caps have fixed, pairwise separated centers modulo sign and intrinsi
 charts tending smoothly to spherical charts. The finitely many moving centers on
 the adjoining main edges stay in regions left spherical. Section~\ref{sec:dualbody}
 supplies one centrally symmetric, positively curved dual body for each sufficiently large \(N\). The
-switch contributions cancel the block deficits exactly, and
-Lemma~\ref{lem:positions} applies with the original variables
-\((T_i,Z_i)\). In that lemma the reference directions are
+interval identities now give all the dependencies in
+Section~\ref{sec:positions} with the original variables
+\((T_i,Z_i)\). The reference directions there are
 \(v_j^{\rm act}\). The spherical labels \(v_j\) here specify the
-centers of the momentum patches. At a flat the
-derivative agreement follows from tangential matching even when partial
+centers of the momentum patches. At a flat the projections of the
+momentum derivatives onto the wall agree even when partial
 compositions have nonorthogonal derivatives. The end charts are precisely the
 original spherical ones. Every contact is a transverse first hit on the convex
 table of Section~\ref{sec:table}. Each switch has its own unique neighborhood. If
 \(q_0\) is the number of main flights after the side replacements,
 the least period is
 \[
- q_N=q_0+2mK(2mN+N^2).
+ q_N=q_0+2\nu K(2mN+N^2).
 \]
-This proves Theorem~\ref{thm:smooth}.
+
+\subsection{One norm for all large periods}\label{sec:filling}
+
+The main count \(q_0\) has parity \(\nu\). In consistently oriented
+transverse bases each flat turn reverses orientation. At the switches
+the frame orientation is unchanged at \(A_i\) and reversed at \(B_i\).
+Multiplication around the circuit gives \((-1)^{q_0-2\nu+\nu}=1\),
+since each lap contributes an even number of turns. Here one uses
+the spherical transport of the reference centers before changing
+the patches.
+
+Prepare one configuration for each parity. In making the replacements
+of Section~\ref{sec:gap}, prefix four ordinary small planar turns to
+the chain on one cleared side, using the centering and weights of
+Section~\ref{sec:chain}. If no chain was needed there, use just
+these four turns. They preserve the prescribed frame product. Include
+them in \(q_0\) and in the action calculation from the outset.
+
+The support perturbations are \(O_k(N^{-1})\) in each fixed \(C^k\). Take
+\(\tau_N=1/N\) in Section~\ref{sec:drift}. The fractional iterates
+differ from the identity by \(O_k(1/N)\) by smooth dependence on
+the exponent. On the middle laps the velocities are unchanged, so
+\(A=1,b_0=0\) there in the drift formula, and the line shift and
+all deviations of individual lengths are \(O(1/N)\). Hence
+\(L_{\rm mid}=N^2L_*+O(N)\), so \(E=O_k(N)\) and
+\(\psi=O_k(1/N)\). Normal inversion on fixed caps preserves these
+rates by smooth implicit differentiation, using higher fixed
+derivatives if needed. All moving centers are within \(O(1/N)\)
+of their limits.
+
+Rotate one configuration so that the two finite sets of limiting
+normal centers, including the spherical ones, are disjoint modulo
+sign. Each forbidden coincidence excludes only a closed set of
+rotations with empty interior. Use fixed disjoint caps for the two
+sets and add both support perturbations to one. This gives a single
+norm with the same estimates. In particular, the dual body remains
+spherical on neighborhoods of the five successive directions
+\(w_0,\ldots,w_4\) of each planar prefix.
+
+We can now add any even number of flights without changing this
+norm. Insert \(2h\) new planar directions between \(w_1\) and \(w_2\), in
+increasing angular order arbitrarily close to \(w_1\). Give them
+positive lengths of sufficiently small total sum. Adjust the old
+lengths at \(w_1,w_2,w_3\) to keep both the displacement and the total
+length of the prefix fixed. This is possible with positive lengths:
+the three columns \((1,w_i)\) are independent since a line meets the
+unit circle at most twice. The first and last directions are
+unchanged. Each ordinary turn acts by \(D\) in the moving bases, so
+the end frame is unchanged too. On every spherical flight in this
+prefix the projection of the momentum on its reference direction is
+\(\sqrt{1-|u|^2}\) for the same tuple \(u\). Thus preserving total length
+preserves the entire contribution to \eqref{eq:interval}, not just
+its value at zero. No action correction has to be recomputed.
+
+The new turns still have pairwise acute inward normals with all
+turns inside the chain, by the limiting directions in
+Section~\ref{sec:chain}. Their planes strictly support the other
+chain vertices by the same projection argument. Against sites off
+the chain the cleared side gives a strict limiting margin: the new
+sites tend to the old turn from \(w_1\) to \(w_2\) as the added lengths
+vanish, and the new normals, normalized, approach the inward normal
+of the cleared side as the bending angle tends to zero. The
+endpoint planes still have strict support by transversality.
+Thus, choosing the bend small first, we can complete the table
+afresh for each finite \(h\). The switch with a unique visit still
+gives least period. No uniform incidence angle is needed.
+
+Both initial counts \(q_N\) are at most \(C_d N^2\) for a fixed
+\(C_d\). For large \(Q\) take \(N=\lfloor\sqrt{Q/C_d}\rfloor\). The
+two counts and their even increments cover every \(q\ge Q\), and
+the bound on the norm is \(O_{d,k}(Q^{-1/2})\), proving
+Theorem~\ref{thm:smooth}.
 
 \section{The third return and the length Hessian}\label{sec:jets}
 
@@ -2239,7 +2466,7 @@ jets, and strict convexity ensures the first-hit property.
 \subsection{Interchanging position and momentum}\label{sec:duality}
 
 \begin{proof}[Proof of Corollary~\ref{cor:dual}]
-We use the duality of Minkowski billiards \cite{GT}.
+We use the duality of Minkowski billiards \cite[Theorem~7.1]{GT}.
 Suppose the table has positive second fundamental form everywhere and is centrally
 symmetric about zero after translation. Let \(L_F\) denote the dual unit body of
 the norm. Use \(\operatorname{int} L_F\) as the new table and
@@ -2260,10 +2487,161 @@ proves the dual assertion when the old table support is sufficiently close to th
 sphere in the stated topology, up to an invertible linear map.
 \end{proof}
 
+\subsection{How many derivatives of the norm are needed?}\label{sec:threshold}
+
+\begin{proposition}\label{prop:threshold}
+Let \((k,r)\) be as in Theorem~\ref{thm:triangle}. For every
+\(0<\alpha<1\) there are smooth norms arbitrarily close to Euclidean
+in \(C^{k-1,\alpha}\) and smooth tables with \(\II>0\) everywhere
+having a triangular orbit of order greater than \(r\). In the plane
+one can obtain order at least five.
+\end{proposition}
+
+We record the jet calculation used here and in the next section.
+On the six independent contact patches use the action
+\[
+ \mathcal S=\sum_{i=0}^2 p_i\cdot(X_{i+1}-X_i).
+\]
+At a stationary configuration its momentum Hessian block is negative
+definite, by curvature and positive lengths. Eliminating the momenta
+by stationarity gives the length function \(S\). Consequently the
+Hessian kernel of \(\mathcal S\) projects isomorphically onto that
+of \(S\): the momentum variations are the derivatives of the chord
+momenta. Suppose this kernel has dimension \(2(d-1)\). Use the first
+two positions as free variables and solve the other four stationary
+rows (one position and three momenta). The corresponding principal
+block is invertible: its coordinate space complements the kernel by
+the mixed blocks in \eqref{eq:hessian}, and the form on the quotient
+by its kernel is nondegenerate.
+
+Write \(\mathcal S_{\rm red}\) for the resulting function. For
+\(s\ge1\), agreement of the return through order \(s\) is equivalent
+to constancy of \(\mathcal S_{\rm red}\) through order \(s+1\).
+Indeed its gradient is the two remaining reflection residuals.
+The solved position row enforces reflection at the third vertex;
+the other two, in cyclic order, determine the two subsequent hits
+to the same order by mixed invertibility. Conversely the actual
+third hit gives a triple satisfying all three equations through
+order \(s\) under the return assumption, so it agrees with the
+implicit solution to that order.
+
+Use graph coordinates \(\xi_j\) for the six patches \(\Gamma_j\),
+and let \(g_j\) denote the dependent scalar coordinate. Let \(c_j\)
+be the corresponding component of the ambient gradient of
+\(\mathcal S\), nonzero because the ambient gradient is a nonzero
+normal. Write \(\omega_j=d\xi_j\) on the kernel. At order \(n\ge3\)
+the entire dependence of \(D^n\mathcal S_{\rm red}\) on the
+\(n\)-th graph derivatives is
+\begin{equation}\label{eq:highest}
+ \sum_j c_j D^n g_j[\omega_j,\ldots,\omega_j].
+\end{equation}
+Indeed derivatives of the parametrization of order \(n\) pair with
+the zero gradient and those of order \(n-1\) pair in the Hessian
+with a kernel vector. Computing the remaining derivatives through
+order \(n-2\) by implicit differentiation uses graph jets only
+through order \(n-1\). The lower terms are rational in those jets.
+In the plane, if the six forms have \(h\) distinct lines, the rank
+in \eqref{eq:highest} is \(\min(h,n+1)\): in a basis avoiding poles,
+row and column scalings give a Vandermonde matrix.
+
+\begin{proof}[Proof of Proposition~\ref{prop:threshold}]
+First consider the planar example of Section~\ref{sec:optimal}.
+Write \(x_i\) for the three scalar tangent variations of position,
+in cyclic order. The rank-one length Hessian has positive mixed
+entries \(m_i=S_{i,i+1}\). Its kernel has equation
+\(\sum w_i x_i=0\), with \(w_i>0\) and
+\(w_i/w_{i+1}=m_{i+2}/m_{i+1}\). The momentum variation on edge
+\(i\) is, up to nonzero scaling,
+\[
+ u_i x_i+v_{i+1}x_{i+1},
+\]
+by differentiating the chord angle, with the positive projections
+of Section~\ref{sec:planar}. It is proportional to the opposite
+position form just when \(u_i/v_{i+1}=m_{i+2}/m_{i+1}\).
+At least one momentum line is not a position line: for edge
+\(AB_0\) the equality would require \(\rho=2s\), whereas
+\(\rho\to1\). Thus the cubic rank is four.
+
+Perturb the three radii of the dual arcs arbitrarily little, fixing
+centers and tangents. This varies the three positive \(m_i\)
+independently, so all three displayed ratio equalities can be
+avoided. Reset the table curvatures by \eqref{eq:schur} to keep
+rank one; they stay positive. The three momentum lines are distinct
+from one another since any two consecutive momenta determine a state
+locally by the table Gauss map and the linearized reflection law.
+We therefore have six distinct lines. For each fixed small \(b\),
+restore the vanishing cubic by arbitrarily small changes of third
+jets, using a four-column minor already invertible before the
+perturbation. Now solve successively for fourth and fifth jets to
+annul the quartic and quintic by \eqref{eq:highest}. This gives
+agreement through order four. The last two adjustments need not be
+small.
+
+For \(d\ge3\) start instead with Section~\ref{sec:equilateral}.
+Keep the unit momenta at the three unit directions and change
+\(D^2 F\) there only on the in-plane transverse line, from one to
+\(r_i>0\) on edge \(i\). In the plane reset the table curvatures to
+keep rank one as before. On the common normal space \(N\) change
+nothing. For \(r_i\) sufficiently close to one all curvatures are
+positive. The Hessian kernel, with in-plane and normal position
+variations \(x_i\in\R\) and \(y_i\in N\), is given by
+\[
+ \sum a_i x_i=0,\qquad \sum y_i=0,\qquad a_i=1/r_{i+1},
+\]
+since the mixed plane entries are proportional to \(r_i\).
+The two components of the momentum variation on edge \(i\) are
+nonzero multiples of \(x_i+x_{i+1}\) and \(y_{i+1}-y_i\), respectively.
+Take jets invariant under orthogonal transformations of \(N\).
+The reduced cubic is then a pure cubic in \(x\) plus terms linear
+in \(x\) and quadratic in \(y\), the latter involving only scalar
+products. The pure cubics are spanned by the cubes of the six
+plane forms for pairwise distinct \(a_i\).
+
+For the mixed terms the available changes of third jets give
+independent multiples of
+\[
+ x_i |y_i|^2,\qquad (x_{i+1}+x_{i+2})|y_{i+1}-y_{i+2}|^2
+ \qquad (i\bmod 3).
+\]
+The three \(|y_i|^2\) form a basis for the invariant quadratic forms
+on \(\sum y_i=0\), since they recover the three scalar products of
+\(y_0,y_1\). Modulo the first three mixed terms, evaluate the
+coefficient of \(|y_i|^2\) at \(x_i=0\), \(x_{i+1}=a_{i+2}\),
+\(x_{i+2}=-a_{i+1}\). Using
+\(|y_{i+1}-y_{i+2}|^2=2|y_{i+1}|^2+2|y_{i+2}|^2-|y_i|^2\),
+row \(i\) of the remaining matrix, in column order \(i,i+1,i+2\), is
+\[
+ (a_{i+1}-a_{i+2},-2a_{i+1},2a_{i+2}).
+\]
+Its determinant is \(-6\) at \((1,2,3)\). Thus one can choose the
+\(a_i\) arbitrarily close to one with full rank. All cubic terms can
+then be canceled. This gives agreement through order two.
+
+Finally these finite jets can be realized with the stated closeness.
+At positive curvature the passage between graph and support jets
+through any order \(n\ge2\) is smooth in both directions: the
+first derivative of the support uses the inverse normal map only
+through order \(n-1\) for the \(n\)-th derivative, and conversely
+the graph slope is determined by the normal. Use disjoint normal
+caps, copied at antipodes for the dual body. At each planar \(b\)
+make the perturbations through order three so small on its fixed
+caps that their \(C^{3,\alpha}\) cost is less than \(b\); in higher
+dimensions make the quadratic changes on fixed caps. A homogeneous
+term of degree \(j\ge k\) with a fixed cutoff rescaled to radius
+\(\delta\) costs \(O(\delta^{j-k+1-\alpha})\) in
+\(C^{k-1,\alpha}\), with the coefficient fixed before shrinking.
+Thus even the large remaining jets cost arbitrarily little. Table
+jets are realized by Section~\ref{sec:positive} in the plane and
+by the support cutoff of Section~\ref{sec:equilateral} in higher
+dimensions, adding the cubic terms on smaller caps. The unchanged
+centers and tangents keep the original triangle transverse.
+\end{proof}
+
 \section{Planar triangles for arbitrary norms}\label{sec:generic}
 
-Both the table boundary and the dual oval have positive curvature
-everywhere. We allow any smooth reversible strongly convex planar norm.
+We allow any smooth reversible strongly convex planar norm. Except
+where specified, both the table boundary and the dual oval have
+positive curvature everywhere.
 Represent the arcs at the six contacts of a triangle by alternating
 position and momentum graphs. Their six parameters depend on two
 free coordinates.
@@ -2283,11 +2661,12 @@ At density points of the periodic set only opposite contacts can
 give proportional differentials. We rule out a positive-area set of
 such coincidences by working at a density point of that set. We then
 recover convergent Taylor series at almost every periodic triangle.
-For either oval, a single residual set ensures nullity for every
-choice of the other. Finally, an invariant ideal gives an
+For the generic order bound we cannot discard even one exceptional
+orbit. We count jets separately according to the number of distinct
+parameter lines. Finally, an invariant ideal gives an
 effective test for compatibility of the two vector fields.
 
-\begin{theorem}\label{thm:generic}
+\begin{theorem}[Planar rigidity and generic order]\label{thm:generic}
 Within any open family of triangles, on an open subset of full relative area all
 six contact arcs (three on each oval) have real analytic germs. The six
 fourth-order graph jets at one such orbit determine all six analytic germs
@@ -2299,13 +2678,18 @@ following obstructions hold.
 \begin{itemize}
 \item If either oval has no real analytic open subarc, no open triangular family exists.
 \item For a residual set of smooth reversible strongly convex norms,
-\emph{simultaneously for every} smooth table of everywhere positive curvature, the
-triangular set has area zero. There is a finite obstruction involving only the
-norm's jets through order 12 at three normal directions.
-\item The same residual assertion holds for smooth tables of everywhere positive
-curvature, simultaneously for all such norms.
+\emph{simultaneously for every} smooth convex table, even with flat
+contacts, the order at every triangular orbit is at most four.
+The obstruction uses only fifth-order support jets of the dual oval
+at three normal directions.
+\item The same order bound holds for a residual set of smooth tables
+of everywhere positive curvature, simultaneously for all such norms.
+In both assertions the triangular set is contained in a countable
+union of smooth curves and has area zero.
 \end{itemize}
-
+Neither residual bound can be lowered: for a nonempty open set of
+choices of either oval, the other can be chosen with positive
+curvature to give a triangle of order four.
 \end{theorem}
 
 Here residual means a countable intersection of open dense sets in
@@ -2404,47 +2788,19 @@ rules out the positive-area coincidence.
 
 \subsection{Determination from fourth jets}\label{sec:quintic}
 
-Write the six arc maps as graphs \(\Gamma_j(u_j)\), alternating position and
-momentum. In these independent variables use the signed action \(S=\sum
-p_i\cdot(X_{i+1}-X_i)\). Its gradient vanishes at periodic configurations. Each
-derivative of \(S\) with respect to the ambient vector \(\Gamma_j\) is a nonzero
-normal to the corresponding curve. Put \(c_j\) equal to its component on the
-dependent graph coordinate. It is nonzero. The Hessian in the six scalar variables
-is cyclic tridiagonal with nonzero neighboring entries by transversality. Its
-kernel has dimension at most two since two successive values determine the rest by
-the row recurrence. At density points the stationary surface has a two-dimensional
-formal tangent kernel by differentiation, so the dimension is exactly two.
-
-Choose two neighboring free coordinates. The restricted Hessian on the other four
-is nonsingular, since these four coordinate axes complement the kernel and the form
-induces a nondegenerate form on the quotient. Solve the four corresponding
-stationary equations by the implicit function theorem. The actual billiard
-parameters on the periodic subset give this same solution there. The restricted
-action in the two free coordinates has zero Taylor coefficients of all positive
-orders at a density point, since its gradient vanishes on the subset. Denote by
-\(\omega_j=du_j\) the six covectors on that two-dimensional parameter space. They
-are pairwise nonparallel almost everywhere by Section~\ref{sec:conic}.
-
-For \(n\ge3\) the part of the \(n\)-th differential of the restricted action
-containing highest graph derivatives is precisely
-\begin{equation}\label{eq:highest}
-\sum_{j=1}^6 c_j \Gamma_{j,\mathrm{dep}}^{(n)} \omega_j^{\otimes n}.
-\end{equation}
-To check this, derivatives of the implicit parametrization of order \(n\) are
-paired with the zero gradient. Those of order \(n-1\) occur only in the Hessian
-paired with a tangent kernel vector. The remaining parametrization derivatives,
-through order \(n-2\), are obtained by differentiating the four stationary
-equations and require graph derivatives only through order \(n-1\). Differentiating
-the graphs themselves to order \(n\) leaves exactly \eqref{eq:highest}. All lower
-terms are rational in lower jets on these charts by implicit differentiation.
-
-For \(n=5\) the six fifth powers form a basis of the binary quintics. In a basis
-avoiding their poles, their coefficient matrix after row and column scaling is
-Vandermonde. For \(n>5\) they are still independent, by the first six rows in such
-a basis. The fifth order is the first possible order for six independent columns.
-The six fourth jets therefore determine all the higher ones. In particular the
-fifth derivatives are real analytic functions of the data through order four on the
-nondegenerate charts.
+Apply the reduction of Section~\ref{sec:threshold} at a density point.
+Here the kernel has dimension two since the return agrees to every
+order. We may use any two neighboring scalar graph coordinates as
+the free pair: the cyclic tridiagonal Hessian has nonzero neighboring
+entries by transversality, so two successive values determine a kernel
+vector. The complementary four-row block is therefore nonsingular.
+The implicit solution agrees with the actual parameters on the
+periodic set and the reduced action is formally constant.
+By Section~\ref{sec:conic} the six lines of the \(\omega_j\) are
+distinct almost everywhere. For \(n\ge5\), \eqref{eq:highest} then
+has six independent columns. Thus all higher jets are determined by
+the fourth jets; in particular the fifth derivatives are rational
+functions of the data through order four.
 
 Within an open family these equations hold on an open set where the six directions
 are distinct. Choose a parameter line transverse to the kernels of all six
@@ -2463,46 +2819,203 @@ series of its analytic solution. Inversion of the six parameters
 therefore gives convergent graph series. The original smooth graphs
 need not agree with these series away from the point.
 
-\subsection{A finite jet obstruction and generic nullity}\label{sec:residual}
+\subsection{A simultaneous order bound from fifth jets}\label{sec:residual}
 
-Choose horizontal or vertical graph coordinates separately for each of the six
-curves. The data through order four involve at most \(6(2+4)=36\) scalars,
-including the centers. On open nonsingular charts the preceding recurrence produces
-jets through order 12 smoothly from these scalars. One may extend the formulas off
-the admissible data by always using the chosen four stationary rows to compute the
-implicit derivatives and an invertible six-row minor in \eqref{eq:highest}. Valid
-configurations occur in this larger parameterization. All choices of charts and
-minors can be taken countably.
+For this argument alone we allow zero table curvature. Suppose that
+at a single triangle the return agrees with the identity through
+order four. We will cover the possible three normal angles and three
+fifth-order support jets of the dual oval by countably many smooth
+lists of at most 17 parameters. There are 18 jet entries even
+\emph{without} counting the angles. The point is to include exceptional
+triangles, where some of the six lines coincide, without using the
+density argument.
 
-For the three dual graphs convert the output to normal angles and scalar support
-jets through order 12 at those angles. This needs no thirteenth derivative. The
-normal-angle map uses one derivative of the graph and is invertible by curvature.
-The identity \(H'=p\cdot Jn\) uses the inverse map only through order 11 for the
-twelfth support derivative. The three normals are distinct modulo sign
-since they point along the sides of a nondegenerate triangle. We have thus produced a
-smooth list of three angles and \(39=3(12+1)\) support values and derivatives from
-at most 36 parameters. If a norm admits such a positive-area set, it must match one
-of the resulting lists at all three of its specified angles.
+\paragraph{Second-order data.}
+Translation and positive homothety of the position triangle do not
+change the dual oval. Up to these choices its three directed side
+angles determine it by the sine rule. Add the six coordinates of the
+three momenta. This determines all six tangent lines by stationarity.
+Choose the three dual radii freely. The three table curvatures are
+then fixed by \eqref{eq:schur}, giving at most 12 parameters in all.
+These reconstructions are smooth on open charts of nondegenerate
+data. We only need lists containing all feasible jets, so we can
+ignore inequalities such as nonnegative table curvature when forming
+the lists.
 
-Exhaust each chart by countably many compact parameter sets, keeping the angles
-separated modulo sign. The match condition on a compact set is closed in the smooth
-topology. To see that it has empty interior, subdivide the cover so the three
-angles lie in fixed disjoint open intervals modulo \(\pi\), with smaller closed
-subintervals containing their ranges. Perturb the norm support by three sets of
-local polynomials of degrees \(0,\ldots,12\), cut off in the open intervals and
-identically uncut on the smaller ones, copying at antipodes. For each parameter
-choice, matching the 39 prescribed numbers uniquely determines the 39 perturbation
-coefficients by Taylor interpolation at those angles. These coefficients depend
-smoothly on the at most 36 parameters. Their image has Lebesgue measure zero by the
-elementary dimension bound for locally Lipschitz maps, so arbitrarily small
-perturbations avoid it. Positivity, evenness and strong convexity persist. Taking
-the countable intersection of the open dense complements proves the claim. For
-tables instead use the three position graphs and disjoint intervals modulo
-\(2\pi\), since positive curvature makes the three table normals distinct. Use
-unrestricted support perturbations there. This proves the simultaneous assertion in
-that direction as well.
+Let \(h\) be the number of distinct lines of the six forms. The three
+position lines are distinct, so \(3\le h\le6\). At each order
+\(n=3,4,5\), the reduced action differential must vanish. By
+\eqref{eq:highest} at most \(6-\min(h,n+1)\) new scalar parameters
+are needed: solve using a nonzero minor and leave the other variables
+free. The total numbers added are
+\[
+ \begin{array}{c|rrrr}
+ h&6&5&4&3\\ \hline
+ \text{new parameters}&3&4&6&9 .
+ \end{array}
+\]
+Thus \(h=6,5\) already give fewer than 18. The next two cases
+require savings in the lower jets.
 
-This proves Theorem~\ref{thm:generic}.
+\paragraph{Four lines.}
+Each momentum form is independent of the two incident position forms.
+If no momentum line coincides with the opposite position line, all
+three momenta must have the same line. Differentiate reflection
+along a nonzero kernel vector annihilated by this line. All three
+position speeds are nonzero, so all three table curvatures vanish.
+This is impossible: then the length Hessian is a sum of three
+positive multiples of squares of chord-angle variations, and these
+variations as forms on the \emph{three independent positions} span
+at least two dimensions by their different two-entry supports.
+The Hessian must have rank one. Thus there is an opposite coincidence.
+The ratio equation in the proof of Proposition~\ref{prop:threshold}
+fixes one dual radius in terms of the other data, since each \(m_i\)
+is a positive geometric factor times its own radius. This leaves
+at most \(11+6=17\) parameters.
+
+\paragraph{Three lines.}
+Every momentum line is now the opposite position line. Scale the
+three position parameters so that their differentials \(x_i\) on
+the kernel satisfy \(x_0+x_1+x_2=0\), and scale the momentum
+parameters so their differentials are \(x_{i+2}\) on edge \(i\).
+Each Hessian row of \(\mathcal S\) involves each of the three forms
+once. Its three entries are therefore equal, and by symmetry and
+the negative momentum diagonal the common entry throughout is
+\(-k\) for some \(k>0\).
+
+Put \(d_i=X_{i+1}-X_i\), \(b_i=p_{i-1}-p_i\), and let \(U_i,V_i\)
+be the position and momentum tangents in these parameters. The
+neighboring entries give
+\[
+ U_i\cdot V_i=k,\qquad U_{i+1}\cdot V_i=-k,\qquad
+ U_i+U_{i+1}=\lambda_i d_i .
+\]
+The last relation follows from \(V_i\perp d_i\). The three \(\lambda_i\)
+determine all \(U_i\), and a common rescaling allows one nonzero
+\(\lambda_i\) to be fixed. The three lines perpendicular to the
+\(U_i\) give the side directions of the momentum triangle, determining
+it up to translation and scale. It is nondegenerate by strict convexity
+of the dual oval. Thus the parameters so far are three side angles,
+two free \(\lambda_i\), three translation and scale parameters for
+the momenta, and \(k\). The \(V_i\) are determined by \(k\), and the
+normal second derivatives by the diagonal Hessian entries.
+
+The cubic removes \(k\). Choose tangent parametrizations with normal
+second derivatives \(P_i=p_i''\), \(Q_i=X_i''\), so that
+\(P_i\cdot d_i=Q_i\cdot b_i=-k\). Modulo the pure cubes \(x_i^3\),
+one third of the restricted third differential is
+\[
+ \sum_i x_{i+2}^2 P_i\cdot(U_{i+1}x_{i+1}-U_ix_i)
+ +\sum_i x_i^2 Q_i\cdot(V_{i-1}x_{i+1}-V_i x_{i+2}).
+\]
+In this one-dimensional quotient the \(x_i^2x_{i+1}\) all give the
+same nonzero class, while \(x_i^2x_{i+2}\) give its negative.
+The first sum has coefficient \(-\sum P_i\cdot(U_i+U_{i+1})=
+ k\sum\lambda_i\); the second has coefficient \(k^2\) times a
+function of the other data. Moreover \(\sum\lambda_i\ne0\). Indeed
+\[
+ 2\det(d_i,U_i)=-(\lambda_{i+1}+\lambda_{i+2})\det(d_i,d_{i+1}).
+\]
+The determinants on the left all have the same strict sign:
+up to one common factor \(U_i=Jn_i/w_i\), where \(n_i\) is the
+outward normal and \(w_i>0\) are the weights above, and
+\(\det(d_i,Jn_i)=d_i\cdot n_i<0\). The determinants
+on the right involving the sides also have one sign. Thus the cubic
+equation, after division by \(k\), determines \(k\) uniquely whenever
+solvable. This gives at most \(8+9=17\) parameters.
+
+\paragraph{Avoiding the lists.}
+Convert the three dual graphs to support jets through order five as
+in Section~\ref{sec:threshold}. The normal angles are distinct modulo
+\(\pi\). The formulas above give smooth lists on open parameter
+domains: use ordinary graph coordinates again after the tangent
+rescalings, and solve just the selected rows on each minor chart.
+All data from genuine triangles are covered. Exhaust by countably
+many compact sets, keeping the three angles in disjoint intervals
+modulo \(\pi\), in smaller closed subintervals of those intervals.
+Matching any one compact list is a closed condition on the support.
+Perturb by polynomials of degrees zero through five at each interval,
+cut off outside it, uncut on the smaller interval and copied at the
+antipode. At each parameter the 18 matching equations uniquely specify
+the 18 perturbation coefficients by Taylor interpolation. Their image
+has measure zero since the list has dimension at most 17 and the map
+is locally Lipschitz. Arbitrarily small perturbations therefore avoid
+the compact list, preserving positive support and radius. Taking the
+countable intersection of the open dense complements proves the
+simultaneous bound for norms.
+
+For the table assertion interchange the two lists by
+\((X_i,p_i)\mapsto(p_i,-X_{i+1})\). This preserves the cyclic action
+and exchanges the two stationary laws. The argument is local and
+does not require central symmetry of the new momentum surface:
+translate the old table to contain the origin and use the support of
+its negative. Its positive curvature is required here. For the
+original table perturb the support on disjoint intervals modulo
+\(2\pi\), without antipodal copies. Section~\ref{sec:jets} gives
+the hypersurface cover and nullity.
+
+\paragraph{Sharpness of the generic bound.}
+We show that the nine scalar equations for the reduced cubic and
+quartic can be solved stably. Start with an equilateral position
+triangle centered at zero and unit momenta along its sides. As in
+Section~\ref{sec:threshold}, take the three dual radii close to one
+and pairwise distinct and reset the table curvatures for rank one.
+The six lines are distinct: the position forms satisfy
+\(\sum a_i x_i=0\) with distinct positive weights and the momentum
+forms are proportional to \(x_i+x_{i+1}\). No weight equals the sum
+of the other two since all are close to one. Thus no two momentum
+forms are proportional. By \eqref{eq:highest}
+choose third and then fourth graph derivatives on the six arcs to
+make the reduced cubic and quartic zero.
+
+Now regard the momentum oval as given. Use fixed graph axes and let
+its three contact coordinates \(s_i\) vary independently. The three
+outward normals give the directed sides of a triangle, uniquely up
+to translation and scale. Fix centroid and perimeter. The jumps
+determine the position tangents, and \eqref{eq:schur} determines
+the curvatures. Our nine unknowns are the \(s_i\) and the third and
+fourth graph derivatives on the three position arcs. Denote the
+reduced differentials by \(R_3,R_4\), in the coordinates of the first
+two positions. In differentiating with respect to \(s_i\) we hold
+the six unknown jet values at the moving position contacts fixed.
+In \(R_n\) the three position derivatives of order
+\(n\) have independent columns by \eqref{eq:highest}; fourth derivatives
+do not enter \(R_3\).
+
+First arrange that the column of \(s_0\) in \(R_3\) completes the
+three cubic columns to a basis. Indeed vary the six fourth derivatives
+along the one-dimensional kernel of \eqref{eq:highest} at \(n=4\),
+keeping both equations solved. Every component of a kernel generator
+is nonzero since any five columns are independent. Only the fourth
+derivative at \(p_0\) affects this column: differentiation in \(s_0\)
+raises the third derivative there by one order, while the lower
+data use at most second derivatives before differentiation. Thus
+the column changes by a nonzero multiple of the cube of the form at
+\(p_0\), independent of the three position cubes.
+
+Finally vary the fifth derivatives at \(p_1,p_2\). Each changes only
+its own \(s_i\)-column in \(R_4\), by a nonzero multiple of the
+corresponding fourth power. In the determinant of the full Jacobian
+the coefficient of the product of these two fifth derivatives is
+nonzero: the four columns just selected in \(R_3\) form a basis in degree
+three, and the three position fourth powers and these two momentum
+fourth powers form a basis in degree four. Choose the fifth derivatives
+to make the Jacobian invertible. A free position fifth derivative
+can ensure \(R_5\ne0\), giving order exactly four.
+
+These jets are realizable on both ovals with antipodal copies: the
+central equilateral data strictly support all the other signed sites,
+and we can complete short arcs as in Section~\ref{sec:arcs}.
+The implicit function theorem now applies to nearby momentum graphs
+in \(C^6\), since the equations use jets only through order four.
+Positive curvature, strict supports and \(R_5\ne0\) persist, and we
+can still complete the position arcs symmetrically. This proves
+the assertion for an open set of norms. Allowing nonsymmetric
+perturbations of the momentum oval and interchanging the two lists
+gives an open set of tables. The local conjugacy in
+Section~\ref{sec:duality} uses symmetry of the position oval only;
+our symmetric completion therefore gives reversible norms. This proves
+Theorem~\ref{thm:generic}.
 
 \subsection{From positive area to an open family after perturbation}\label{sec:analytic}
 
@@ -2752,18 +3265,49 @@ This contradiction leaves only \(C=D,\ n=2\).
 
 \begin{proof}[Proof of Theorem~\ref{thm:rational}]
 
-Take an initial outgoing state \((X_0,p_0)\). On the product of its two algebraic
+We first pass from a measurable set to local analytic mirrors.
+By second countability we can restrict to a product of two connected
+patches within the outgoing section on which the set still has
+positive measure. Take a density point there, away from the poles of
+the finitely many formulas. On a neighborhood use the rational
+formulas for all \(X_j,p_j\), extending them cyclically. Their jets
+at this point are the actual orbit jets, by the density observation
+in Section~\ref{sec:generic} (the same cone argument works in every
+dimension). In particular each position or momentum has rank \(d-1\).
+Its larger minors vanish to all orders, since the actual map takes
+values in a hypersurface. By analyticity the rational maps thus
+have constant rank \(d-1\) nearby. Their local images are analytic
+hypersurface germs with the actual tangent planes and second
+fundamental forms at the orbit: restrict the maps to transverse
+\((d-1)\)-disks to compute these jets.
+
+The flight and jump equations on these germs also hold identically.
+For instance pair \(X_{j+1}-X_j\) with each parameter derivative of
+\(p_j\). The resulting analytic functions have zero Taylor series,
+including across the last step by periodicity on the given set.
+The same argument pairs the jumps with derivatives of \(X_j\).
+The strict signs persist, and the state pairs still have full rank.
+Thus we have an open family on local mirrors. We need not assert
+that these mirrors agree on neighborhoods with the original smooth
+boundaries. The original convex support inequalities at the central
+orbit will suffice.
+
+\paragraph{Propagation of quadrics.}
+On the product of the two initial algebraic
 patches the flight direction is the projective Gauss map of the momentum
 hypersurface. It is rational, given by the gradient of a defining polynomial, and
 generically finite and dominant because its derivative has full rank at the curved
 patch. The rational image \(X_1\) is itself on an irreducible algebraic
 hypersurface with a curved real patch. In detail, the rational map to \(X_1\) has
-rank \(d-1\) on the real open product by transverse flight and the smooth inverse
-flight at fixed momentum. All larger minors vanish identically there and hence on
+rank \(d-1\) on the real open product just constructed.
+All larger minors vanish identically there and hence on
 the complex product. In characteristic zero the dimension of the image closure
 equals this generic rank, by the differential criterion for algebraic independence.
-Shrink to its smooth locus. The same reasoning applies to the momentum hit, or to
-any later position or momentum since each local state map is a diffeomorphism.
+Restrict to the smooth locus for the chord lemma. The same reasoning
+applies to every later position and momentum. We may take the original
+density point outside the inverse images of all these singular loci:
+they are proper algebraic exceptional sets in the initial product,
+hence null there.
 
 The chord lemma gives a common quadric for \(X_0,X_1\). The passage
 \((X_0,p_0)\mapsto(X_1,p_0)\) is now birational. Indeed on a quadric \(g\) the
@@ -2779,6 +3323,7 @@ of the position quadric at \(X_1\). It gives a common quadric for \(p_0,p_1\) an
 another birational step. Induction places every position on one quadric and every
 momentum on a second quadric.
 
+\paragraph{From quadrics to ellipsoids.}
 Both quadrics admit real equations, since a real patch is
 Zariski dense and conjugation preserves its irreducible closure.
 We show that each is an ellipsoid.
@@ -2799,8 +3344,10 @@ signs of a hyperbola equation just interchange the axes.
 The outward normals on a paraboloid or one sheet of a hyperboloid lie in an open
 hemisphere. Two opposite sheets of \(z=\pm\sqrt{1+|u|^2}\) cannot both be used. The
 tangent graph to the upper sheet at \(u\) has value \((1+u\cdot w)/\sqrt{1+|u|^2}\)
-at \(w\), strictly above the lower sheet, whereas a convex body agreeing with the
-upper graph must lie above its tangent graph. Finally, on the table the positively
+at \(w\), strictly above the lower sheet. At a central contact on the
+upper graph the original body's second jet gives the upward interior
+side of this tangent plane, excluding any central contact on the
+lower sheet. Finally, on the table the positively
 weighted normals sum to zero by telescoping the momentum jumps, and on the dual
 body they do so by telescoping the displacements. This excludes the hemisphere case
 on both bodies. Thus both quadrics are ellipsoids.
@@ -2829,9 +3376,8 @@ contradiction proves the rational propagation theorem.
 \section{Scope of the exact calculations}\label{sec:checks}
 
 \paragraph{The nonagon.}
-Two independent representations give complementary checks.
-We follow the order of the three programs in the accompanying bundle.
-In the first program the reference vectors lie in
+Run \texttt{verify/verify.sh} with Python~3.8 or later and assertions enabled.
+In the first of the three programs the reference vectors lie in
 \(\mathbb Q(\rho)\), where \(\rho=2\cos(\pi/18)\) has minimal
 polynomial \((X^3-3X)^2-3\) by the triple-angle identity and
 Eisenstein's criterion at \(3\). This program checks the momentum
@@ -2842,9 +3388,8 @@ denominators. The routine \texttt{nonagon()} in the second program uses the poly
 Section~\ref{sec:arcs}. It checks the identities, bounds the
 curvature and the crossing signs, and covers \(\mathcal R\) by
 256 closed boxes for the position and support estimates.
-It verifies the two normalized area inequalities with rational
-bounds. Passing from the retained arcs to smooth closed ovals
-uses the analytic completion arguments.
+It checks the area bounds by rational inequalities; completion to
+smooth closed ovals is analytic.
 
 \paragraph{Spatial turns and repeated reflections.}
 The same program checks the data in Section~\ref{sec:explicit}
@@ -2852,38 +3397,31 @@ over \(\mathbb Q(\sqrt2)\), including the weighted coefficient
 equations and two evaluations of the complete position system.
 The switch identity of Section~\ref{sec:circular} is checked by
 Laurent polynomials. Angular spacing, frame transport and the
-allocation of the action are tested for \(d=2,3,4,5,8,13\).
-A separate rational example tests projection, drift over 17 laps
-and the repeated action correction. These are finite tests of the
-individual calculations. The construction in all dimensions, existence of fractional
-iterates, convergence in all derivatives, first hits and openness
-are established in Sections~\ref{sec:assembly}--\ref{sec:approx}.
+interval balances of the action are tested for both parities in
+\(d=2,3,4,5,8,13\), as are the short-block frame products and counts.
+Rational examples test projection, drift over 17 laps, the repeated
+action correction and insertion of 2, 8 and 32 planar turns in
+Section~\ref{sec:filling}. The general constructions and estimates
+are proved in Sections~\ref{sec:assembly}--\ref{sec:approx}.
 
 \paragraph{Triangles and quadrics.}
 The routine \texttt{triangle()} checks the cyclic scalar elimination
 and the identities giving both bounds in \eqref{eq:slope}.
-A separate consistency check takes truncated series in a slope
-variable \(\ell\) as inputs. It compares constant and linear
-coefficients and simplifies two further supplied expressions,
-\(v(1-r)-3r\) and \(-3ru+(2-ru)(-v-3)\), in formal variables
-\(r,u,v\). It does not derive these inputs or prove \(ru\to0\).
-The proof in Section~\ref{sec:grazing} uses the angular expansion
-\eqref{eq:expand}, whose algebra is checked in the third program.
+The separate slope-series check only compares supplied coefficients
+and simplifies two expressions; it neither derives its inputs nor
+proves a limit. Section~\ref{sec:grazing} uses the angular expansion
+\eqref{eq:expand} checked in the third program.
 In the second program \texttt{rigidity()} verifies the normalized
 frame equations in Section~\ref{sec:conic}, the conic form,
-the Vandermonde determinant and the jet count. The formal
-density-point argument, analytic continuation of the jets and
-the genericity and ideal stabilization arguments are analytic
-or algebraic proofs in Section~\ref{sec:generic}.
-
-The twelve checks in the third program use rational
-arithmetic and sparse Laurent polynomials.
+the Vandermonde determinant and the dimension inequality
+\(36<3(12+1)\) for the unreduced fourth-jet list. It checks the
+mixed cubic determinant at \((1,2,3)\) and the final dimension
+arithmetic in Section~\ref{sec:residual}, not the parameter reductions.
+The third program uses rational arithmetic and sparse Laurent polynomials.
 
 \begin{itemize}
 \item Checks 1--3 compute the cyclic scalar Hessian elimination, the two signed
 curvature bounds, the variation of the opposite flight and the circle identity.
-Check 3 represents \(i\sin\theta\) and \(\cos\theta\) by Laurent polynomials in
-\(e^{i\theta}\).
 \item Checks 4--7 integrate the leading weights of \eqref{eq:ea}, differentiate the
 regularized kernel and its first-order term along the fixed-contact path, and
 eliminate the free scaled curvature derivative in the two limiting equations. The
@@ -2906,33 +3444,68 @@ arbitrarily close norms follows from the analytic family as \(b\to0\).
 quadratic root and its involution, and the first-order tangency calculation.
 \end{itemize}
 
-The uniform remainder estimates, the limiting arguments, the
-hypersurface cover, duality and the complex chord lemma are proved
-in the text. The programs verify finite identities and inequalities.
+These are finite checks. The proofs of the uniform estimates, the
+jet and genericity arguments and the complex chord lemma are in the text.
 
 \subsection{Formal verification in Lean 4}
 
-The accompanying formalization proves Theorems~1--5 and
-Corollary~1. The outgoing section is represented by position and
+The accompanying Lean development proves the following statements.
+The outgoing section is represented by position and
 unit velocity, with momentum given by \(p=\dd F(v)\).
 Regularity includes transverse first hits and the reflection law
 at every contact, and periods are least periods. Closeness of
 norms is expressed by uniform bounds on the derivatives of their
 homogeneous extensions along the Euclidean unit sphere.
 Collision nullity is expressed as Lebesgue nullity in every
-smooth regular chart, which is equivalent to nullity for the
-smooth positive collision density. The area bounds in
-Theorem~2(i) use arclength and tangential momentum directly.
-The proof of Theorem~2(iii) uses a separate rational
-construction of the \(44\)-flight example. In Theorem~4 the
-initial patches are restricted to an open product on which the
-rational formulas are defined. For Theorem~5 the formalization
-includes fourth-jet determination, analyticity on an open subset
-of full relative area in an open family, both residual assertions
-and the obstruction through order twelve. The convergence
-argument at general density points, the subsequent perturbation
-corollary and Proposition~\ref{prop:criterion} are proved in
-the text.
+smooth regular chart, equivalently for the smooth positive collision
+density.
+
+\begin{itemize}
+\item For Theorem~\ref{thm:smooth} (\texttt{V4.theorem\_1}), in every
+dimension \(d\ge2\) the formalization constructs a single sequence of
+smooth strongly convex reversible norms with uniform sphere-jet rate
+\(O_{d,k}(Q^{-1/2})\) at every finite order \(k\) realizing every period
+\(q\ge Q\) on a smooth bounded convex table (simply connected in the plane;
+the table may depend on \(q\)).
+\item For Theorem~\ref{thm:examples} (\texttt{V4.theorem\_2}), the
+formalization proves: (i)~the planar nonagon construction with 18 disjoint
+open families of least period~9 and normalized collision area exceeding
+\(1/650\) (\texttt{V4.theorem\_2i}; time reversal is proved inside the
+construction, while the public proposition asserts disjointness, regularity
+and the area bounds); (ii)~all odd periods \(q\ge9\) in the \(C^2(S^1)\)
+Euclidean limit (\texttt{V4.theorem\_2ii}); and (iii)~the linear-period
+tails \(q\ge13(d-1)+4\) and same-parity \(q\ge13(d-1)-4\) together with
+the existence of a three-dimensional period-\(44\) family over
+\(\mathbb{Q}(\sqrt{2})\) (\texttt{V4.theorem\_2iii}; certifying existence
+over that field via an alternate witness rather than the printed polygon
+data).
+\item Theorem~\ref{thm:triangle} and Corollary~\ref{cor:dual}
+(\texttt{V3.theorem\_3}, \texttt{V3.corollary\_1}), together with
+Proposition~\ref{prop:threshold} (\texttt{V4.proposition\_1},
+sharp \(C^{3,\alpha}\) planar and \(C^{2,\alpha}\) higher-dimensional
+thresholds), and Theorem~\ref{thm:rational} (\texttt{V4.\allowbreak theorem\_\allowbreak 4},
+excluding non-null rational propagation in any period) are formally proved.
+\item Theorem~\ref{thm:generic} (\texttt{V4.\allowbreak theorem\_5}, all
+seven conjuncts including fourth-jet determination, analyticity, generic
+order-four obstruction and sharpness), the perturbation corollary
+(\texttt{V4.\allowbreak corollary\_2}), Proposition~\ref{prop:criterion}
+(\texttt{V4.\allowbreak proposition\_2}, the finite 36-coordinate semialgebraic
+equivalence, without claiming a decision of feasibility), and the
+curvature-rank lower bound and planar two-curved-impact consequence of
+Section~\ref{sec:remarks}
+(\texttt{V4.\allowbreak curvature\_\allowbreak rank\_\allowbreak bound},
+\texttt{V4.\allowbreak planar\_\allowbreak two\_\allowbreak curved}) are also
+formally proved.
+\end{itemize}
+All formal proofs compile with zero \texttt{sorry}, zero custom axioms and
+zero \texttt{native\_decide}, depending only on the standard Lean axioms
+\texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}, and
+are independently checked across four kernels (\texttt{lake build --wfail},
+\texttt{leanchecker}, \texttt{leanchecker-paranoid} and Rust
+\texttt{nanoda\_bin}, checking 85{,}167 declarations with no errors),
+together with ten native definitional (\texttt{rfl}) specification gates in
+\texttt{V4/SpecGate.lean}. The standalone numerical verification scripts
+referenced above remain separate finite checks outside the Lean kernel.
 
 \section{Final remarks}\label{sec:remarks}
 
@@ -2945,39 +3518,58 @@ reversible strongly convex planar norms and positively curved tables, the
 remaining triangular existence question reduces to the finite
 system in Proposition~\ref{prop:criterion}.
 
-\paragraph{Why the flat contacts matter.}
-With \(\II>0\) the pair of momenta on the two sides of a collision gives local
-coordinates on the section. From \((p_{\rm in},p_{\rm out})\) one recovers the
-contact by applying the local inverse Gauss map of the table to the unit vector
-along \(p_{\rm in}-p_{\rm out}\). Conversely the incoming momentum depends smoothly
-on the outgoing state by the other transverse intersection on the dual body. These
-two maps are smooth inverses near the reference pair.
+\paragraph{How much curvature is needed?}
+At any regular fixed point of \(B^q\) with \(dB^q=I\), let
+\(r_j=\operatorname{rank}\II_{X_j}\). Then for every \(i\)
+\[
+                 \sum_{j\ne i}r_j\ge d-1 .
+\]
+Indeed fix \(X_i\) and vary the outgoing momentum. The resulting
+\((d-1)\)-dimensional space of variations satisfies the linearized
+cyclic reflection equations, hence lies in the kernel of the cyclic
+length Hessian. If all \(\II_{X_j}\delta X_j=0\), its quadratic
+form on this variation reduces, as in \eqref{eq:hessian}, to
+\[
+ \sum_j D^2 F(X_{j+1}-X_j)
+ [\delta X_{j+1}-\delta X_j,\delta X_{j+1}-\delta X_j]=0 .
+\]
+Thus each displacement variation is parallel to its chord. Starting
+at \(\delta X_i=0\), transversality forces every variation to vanish,
+including that of the initial momentum. This proves the inequality by
+injectivity. In particular a planar open family needs at least two
+curved contacts on every orbit; the nonagon attains this minimum.
 
-It follows that two consecutive planar momenta cannot both depend on the same
-scalar label throughout an open family. Similarly two consecutive
-higher-dimensional momenta cannot both depend only on the same \((d-1)\)-tuple. Thus retaining the
-block labels of the construction of Section~\ref{sec:bounded} while bending the
-intermediate walls already fails locally. Allowing both parameters in every planar
-flight would remove this rank obstruction. If all those formulas stayed rational in
-a birational initial chart, Theorem~\ref{thm:rational} would still apply. In the
-nonagon the initial parabolic momentum has a linear inverse coordinate and the
-cubic switch has coordinates recovering \(U^2,U^3\), hence \(U\) near \(U=1\). Its
-initial chart has exactly this birational feature.
+At the other extreme, if \(\II>0\), two consecutive momenta are
+local coordinates: their difference gives the wall normal and the
+inverse Gauss map gives the point. They cannot both depend on a
+single block tuple. Simply bending the flat walls while retaining
+the labels therefore fails. Even abandoning the labels would not
+suffice if propagation remained rational in a birational initial
+chart, by Theorem~\ref{thm:rational}. The initial nonagon chart is
+of this kind: the parabola recovers \(t\) linearly and the switch
+recovers \(U^2,U^3\), hence \(U\) near one.
 
-\paragraph{Open problem.}
-Can a smooth bounded convex table with \(\II>0\) everywhere
-admit an open family of regular periodic orbits of least period
-\(q\ge4\) for a smooth reversible strongly convex norm?
-This remains open for genuinely nonrational propagation. Even with
-algebraic initial patches, later intersections may depend on the
-initial state through nonrational algebraic branches or
-transcendental functions.
+\paragraph{Open problem (positive curvature).}
+Do there exist \(d\ge2\), a smooth bounded convex table in \(\R^d\)
+with \(\II>0\) everywhere, and a smooth reversible strongly convex
+norm for which the billiard admits an open family of least period
+\(q\ge4\)?
 
 \section*{Author contributions and use of AI}
 Peiwei Wu and Qian Peng conceived the research program, shaped the mathematical framework and proof strategy, and take responsibility for the content of the paper. An AI assistant (Antigravity) contributed to proof exploration, Lean 4 formalization, verification scripting, and manuscript drafting.
 
 \clearpage
 \begin{thebibliography}{99}
+\bibitem{ACT}
+P.~Albers, A.~Chavez Caliz and S.~Tabachnikov,
+\href{https://arxiv.org/abs/2607.05986}{Symplectic billiards as
+Minkowski billiards}, preprint, arXiv:2607.05986 (2026).
+
+\bibitem{ALW}
+P.~Albers, F.~Lander and J.~M. Westermann,
+\href{https://arxiv.org/abs/2402.12244v2}{Symplectic billiards for
+pairs of polygons}, arXiv:2402.12244v2 (2026).
+
 \bibitem{Fthesis}
 C.~Fierobe, \href{https://arxiv.org/abs/2107.01888}{\emph{Projective
 and complex billiards, periodic orbits and Pfaffian systems}},
@@ -3024,9 +3616,9 @@ Nonlinearity \textbf{25} (2012), no.~7, 1947--1954.
 
 \bibitem{PW}
 Q.~Peng and P.~Wu,
-\href{https://github.com/zxcipo753/ivrii-conjecture-smooth-euclidean-billiards}{Finite-order
+\href{https://hexagonmath.org/pdf/2612.02351v1}{Finite-order
 nondegeneracy and measure-zero periodic trajectories for smooth
-Euclidean billiards}, preprint (2026).
+Euclidean billiards}, preprint, Hexagon 2612.02351 (December 2026).
 
 \bibitem{Rychlik}
 M.~R. Rychlik,

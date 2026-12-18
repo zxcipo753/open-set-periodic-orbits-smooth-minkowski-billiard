@@ -1,0 +1,18 @@
+# Verification Manifest — Open sets of periodic orbits in smooth Minkowski billiards (v4.0.0)
+Toolchain: leanprover/lean4:v4.35.0
+Mathlib commit: 56a005855ea17e0b0958f73ec801ae140b0a1679
+Scale: 593 .lean files (143,451 lines), 590 compiled modules, 20,451 declarations, 16,101 theorems
+Integrity: 0 sorry, 0 custom axioms, 0 native_decide; standard axioms only: [propext, Classical.choice, Quot.sound]
+Kernel 1 (lake build --wfail MinkowskiBilliardLean Audit): PASS (exit 0, 3,875 jobs, 0 errors, 0 warnings)
+Kernel 2 (lake env leanchecker MinkowskiBilliardLean Audit): PASS (exit 0, 11m43s)
+Kernel 3 (lake env leanchecker-paranoid MinkowskiBilliardLean Audit): PASS (exit 0, 13m50s)
+Kernel 4 (leanexport 3.1.0 + nanoda_bin 0.4.19, unpermitted_axiom_hard_error=true): PASS (exit 0, 85,167 declarations checked with no errors, 12m14s)
+
+Key Artifact SHA-256 Digests:
+  a5e41bb9ca371d28630918f3f8b46ea67bc48deec8174f9263575a0bbac8bac7  main.tex
+  6570d0c02f484a84019044bd7c48397cc91b4125df4bb11eb3152f37e93ee2d5  main.pdf
+  9cbc079319e9da870a0bbd53a0951283523c79700bb9418ef0fbc92ee3214ec8  lean/Audit.lean
+  a3c5f3ad31a9cca1d38f903f51580095239cb12250ac1f2cb04a8778e492e7b4  lean/MinkowskiBilliardLean/V4/SpecGate.lean
+  9c10262aac3154b8d0269eeac5035971f09fcd57e289b1dd4301cbe18aec433b  lean/MinkowskiBilliardLean/V4.lean
+  5ff5a5127ffbcaae289c30e9618b6f2952d96d014d0b71f48b7a6ab74a916d81  lean/audit/nanoda_config.json
+  a4a93f79a53d058d96bdada1b76fdf540085206adc05d985b4225f06a08276d6  lean/audit/kernel4_nanoda.log

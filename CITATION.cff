@@ -1,5 +1,5 @@
-cff-version: "3.1.0"
-message: "Please cite the paper when using the constructions or the accompanying verification programs."
+cff-version: "1.2.0"
+message: "Please cite this paper when using the constructions, proofs, or Lean 4 formalization."
 title: "Open sets of periodic orbits in smooth Minkowski billiards"
 authors:
   - family-names: "Wu"
@@ -9,8 +9,8 @@ authors:
     given-names: "Qian"
     email: "qianpeng@student.unimelb.edu.au"
     orcid: "https://orcid.org/0009-0009-2486-2485"
-version: "3.1.0"
-date-released: "2026-12-17"
+version: "4.0.0"
+date-released: "2026-12-18"
 repository-code: "https://github.com/zxcipo753/open-set-periodic-orbits-smooth-minkowski-billiard"
 keywords:
   - Minkowski billiards
@@ -20,17 +20,4 @@ keywords:
   - smooth approximation
   - triangular orbits
   - positive curvature
-preferred-citation:
-  type: unpublished
-  title: "Open sets of periodic orbits in smooth Minkowski billiards"
-  authors:
-    - family-names: "Wu"
-      given-names: "Peiwei"
-      orcid: "https://orcid.org/0009-0008-3096-1669"
-    - family-names: "Peng"
-      given-names: "Qian"
-      email: "qianpeng@student.unimelb.edu.au"
-      orcid: "https://orcid.org/0009-0009-2486-2485"
-  year: 2026
-  version: "3.1.0"
-  url: "https://github.com/zxcipo753/open-set-periodic-orbits-smooth-minkowski-billiard"
+  - Lean 4

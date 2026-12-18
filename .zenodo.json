@@ -1,9 +1,10 @@
 {
   "title": "Open sets of periodic orbits in smooth Minkowski billiards",
-  "version": "3.1.0",
-  "publication_date": "2026-12-17",
+  "version": "4.0.0",
+  "publication_date": "2026-12-18",
   "upload_type": "publication",
   "publication_type": "preprint",
+  "publisher": "Zenodo",
   "creators": [
     {
       "name": "Wu, Peiwei",
@@ -16,14 +17,21 @@
       "affiliations": []
     }
   ],
-  "description": "<p>In every dimension d ≥ 2 there are smooth bounded convex billiard tables with nonempty open sets of regular periodic states for smooth reversible strongly convex norms converging to the Euclidean norm in C<sup>∞</sup>(S<sup>d−1</sup>). The tables and periods vary. In the plane the tables are simply connected. Repeated visits to the same supporting planes accumulate small changes of momentum coordinates, while a constant signed action enforces closure.</p><p>On a convex planar table an open family of least period nine and Minkowski perimeter nine occupies more than 1/12000 of the normalized collision area on one branch and more than 1/1300 on all nine branches together. For d ≥ 3 a separate construction gives least period at most 2(d−1)(4d+3), including a 44-flight example over ℚ(√2) in dimension three.</p><p>Among smooth reversible strongly convex norms, closeness to the Euclidean norm in C<sup>4</sup>(S<sup>1</sup>) in the plane and C<sup>3</sup>(S<sup>d−1</sup>) in higher dimensions guarantees that regular three-periodic states have collision measure zero on every smooth convex table. The sharp upper bounds on the order of the third return minus the identity are three and two, respectively, even for tables of everywhere positive curvature. Position–momentum duality gives the same bounds for arbitrary smooth reversible strongly convex norms when the table is centrally symmetric, positively curved and its support function is sufficiently close to one in the corresponding topology after centering and a linear change of coordinates.</p><p>For arbitrary smooth reversible strongly convex planar norms and positively curved tables, fourth jets determine all six analytic contact germs at almost every orbit of an open triangular family. In every dimension, suppose the initial position and outgoing momentum range over algebraic patches of the table boundary and dual unit sphere. On tables of everywhere positive curvature we exclude open families of any period in which all positions and momenta are rational functions of the Cartesian coordinates of this initial pair.</p>",
+  "description": "<p>The measure-zero conclusion of Ivrii's conjecture fails for Minkowski billiards, even for reversible flat Finsler metrics arbitrarily close to Euclidean in C<sup>&infin;</sup>. In every dimension d &ge; 2, a single smooth strongly convex reversible norm arbitrarily close to Euclidean at all orders (with quantitative O<sub>d,k</sub>(Q<sup>&minus;1/2</sup>) sphere-jet rate) realizes every sufficiently large integer q &ge; Q as the least period on a nonempty open set of regular states on a smooth bounded convex table (simply connected in the plane; the table may depend on q). Without the closeness requirement, every q &ge; 13(d&minus;1)+4 (and same-parity q &ge; 13(d&minus;1)&minus;4) is realized, with an explicit three-dimensional period-44 family over Q(&radic;2); on a single planar table, regular states of least period 9 occupy more than 1/650 of the normalized collision area, and all odd periods q &ge; 9 are realized in the C<sup>2</sup>(S<sup>1</sup>) Euclidean limit. In contrast, for smooth norms close to Euclidean in C<sup>4</sup> in the plane and C<sup>3</sup> in higher dimensions, the third return minus the identity has order at most three and two, respectively, at every periodic triangle on every smooth convex table; both orders and the integer differentiability thresholds (sharp in C<sup>3,&alpha;</sup> and C<sup>2,&alpha;</sup>) are sharp. In the plane, a residual set of norms gives order at most four on all smooth convex tables (sharp generically), fourth-jet determination and analyticity hold on full-area subsets of open families, a perturbation corollary upgrades positive-area triangular sets to open families, and positive-measure families with rational propagation from algebraic patches are excluded in every period on positively curved tables, alongside a 36-coordinate semialgebraic criterion for triangular families and a curvature-rank lower bound.</p><p><strong>Lean 4 Formal Verification (v4.0.0):</strong> The accompanying Lean 4 package (593 files, 143,451 lines; 0 sorry, 0 custom axioms, 0 native_decide; standard axioms [propext, Classical.choice, Quot.sound] only) formally proves all 13 V4 headline theorems (Theorems 1, 2(i)–(iii), 4, 5, Propositions 1–2, Corollary 2, the curvature-rank lower bound and its planar two-curved-impact consequence) together with Theorem 3 and Corollary 1 (V3), accompanied by 10 native definitional (rfl) specification gates in V4/SpecGate.lean. The development is verified across four independent kernels: lake build --wfail (0 errors, 0 warnings), leanchecker, leanchecker-paranoid, and stock Rust nanoda_bin 0.4.19 (85,167 declarations checked with no errors; unpermitted_axiom_hard_error enabled). Scope notes: Theorem 1 fixes one norm per threshold Q while allowing the smooth convex table to depend on q (matching the paper); Theorem 2(i) proves time reversal inside the construction while the public proposition asserts disjointness, regularity, and the strict area bounds &gt; 1/650; Theorem 2(iii) certifies existence of a period-44 family over Q(&radic;2) via an alternate witness rather than the printed polygon data; and Proposition 2 formalizes the finite semialgebraic equivalence without claiming a decision of feasibility.</p>",
   "keywords": [
     "Minkowski billiards",
     "periodic orbits",
-    "convex geometry",
     "Ivrii's conjecture",
-    "smooth approximation",
-    "triangular orbits",
-    "positive curvature"
+    "Finsler geometry",
+    "convex geometry",
+    "Lean 4"
+  ],
+  "license": "cc-by-4.0",
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/zxcipo753/open-set-periodic-orbits-smooth-minkowski-billiard/releases/tag/v4.0.0",
+      "relation": "isSupplementedBy",
+      "resource_type": "software"
+    }
   ]
 }

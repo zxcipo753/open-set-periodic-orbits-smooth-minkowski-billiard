@@ -184,3 +184,4 @@ public import MinkowskiBilliardLean.Theorem1c
 public import MinkowskiBilliardLean.Theorem1d
 public import MinkowskiBilliardLean.Main
 public import MinkowskiBilliardLean.V3
+public import MinkowskiBilliardLean.V4
